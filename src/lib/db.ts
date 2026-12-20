@@ -1,0 +1,168 @@
+import Dexie, { type Table } from 'dexie';
+import type {
+  AppSettings,
+  Assessment,
+  AssessmentTemplate,
+  Benchmark,
+  InterventionPlan,
+  MetaRecord,
+  ReadingGroup,
+  Resource,
+  SessionLog,
+  Skill,
+  SkillCategory,
+  SkillRecord,
+  Student,
+} from './types';
+import { defaultSettings } from './defaults';
+
+export const DB_NAME = 'ReadingInterventionManager';
+
+export class RimDatabase extends Dexie {
+  students!: Table<Student, string>;
+  assessments!: Table<Assessment, string>;
+  templates!: Table<AssessmentTemplate, string>; // custom templates only
+  benchmarks!: Table<Benchmark, string>;
+  skillCategories!: Table<SkillCategory, string>; // custom categories only
+  skills!: Table<Skill, string>; // custom skills only
+  skillRecords!: Table<SkillRecord, string>;
+  plans!: Table<InterventionPlan, string>;
+  sessions!: Table<SessionLog, string>;
+  groups!: Table<ReadingGroup, string>;
+  resources!: Table<Resource, string>;
+  meta!: Table<MetaRecord, string>;
+
+  constructor(name = DB_NAME) {
+    super(name);
+    this.version(1).stores({
+      students: 'id, lastName, grade, status, interventionStatus, isSample',
+      assessments: 'id, studentId, templateId, category, date, isSample',
+      templates: 'id, category, isSample',
+      benchmarks: 'id, templateId, isSample',
+      skillCategories: 'id, isSample',
+      skills: 'id, categoryId, isSample',
+      skillRecords: 'id, studentId, skillId, date, [studentId+skillId], isSample',
+      plans: 'id, studentId, status, reviewDate, isSample',
+      sessions: 'id, studentId, date, groupId, groupSessionId, planId, isSample',
+      groups: 'id, isSample',
+      resources: 'id, type, category, isSample',
+      meta: 'key',
+    });
+  }
+}
+
+/** Tables that hold user records (everything except meta). Order matters for backups. */
+export const DATA_TABLES = [
+  'students',
+  'templates',
+  'benchmarks',
+  'skillCategories',
+  'skills',
+  'assessments',
+  'skillRecords',
+  'plans',
+  'sessions',
+  'groups',
+  'resources',
+] as const;
+
+export type DataTableName = (typeof DATA_TABLES)[number];
+
+export let db = new RimDatabase();
+
+/** Test hook: swap the database instance (used with fake-indexeddb). */
+export function useDatabase(instance: RimDatabase) {
+  db = instance;
+}
+
+export function newId(): string {
+  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
+    try {
+      return crypto.randomUUID();
+    } catch {
+      /* fall through */
+    }
+  }
+  return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+}
+
+export function nowISO(): string {
+  return new Date().toISOString();
+}
+
+// ---------- meta helpers ----------
+
+export async function getMeta<T>(key: string, fallback: T): Promise<T> {
+  const rec = await db.meta.get(key);
+  return rec === undefined ? fallback : (rec.value as T);
+}
+
+export async function setMeta(key: string, value: unknown): Promise<void> {
+  await db.meta.put({ key, value });
+}
+
+/** Merge stored settings with defaults so new settings fields always exist. */
+export function normalizeSettings(stored: Partial<AppSettings> | undefined | null): AppSettings {
+  const d = defaultSettings();
+  if (!stored || typeof stored !== 'object') return d;
+  const merged: AppSettings = {
+    ...d,
+    ...stored,
+    report: { ...d.report, ...(stored.report ?? {}) },
+  };
+  // Ensure every default rating scale exists (users may rename labels).
+  const scales = Array.isArray(stored.ratingScales) ? stored.ratingScales : [];
+  merged.ratingScales = d.ratingScales.map((def) => {
+    const s = scales.find((x) => x && x.id === def.id);
+    return s && Array.isArray(s.labels) && s.labels.length >= 2 ? { ...def, ...s, labels: [...s.labels] } : def;
+  });
+  for (const s of scales) {
+    if (s && !merged.ratingScales.some((x) => x.id === s.id)) merged.ratingScales.push(s);
+  }
+  if (!Array.isArray(merged.grades) || !merged.grades.length) merged.grades = d.grades;
+  if (!Array.isArray(merged.concernOptions)) merged.concernOptions = d.concernOptions;
+  if (!Array.isArray(merged.hiddenSkillIds)) merged.hiddenSkillIds = [];
+  return merged;
+}
+
+export async function loadSettings(): Promise<AppSettings> {
+  return normalizeSettings(await getMeta<Partial<AppSettings> | null>('settings', null));
+}
+
+export async function saveSettings(s: AppSettings): Promise<void> {
+  await setMeta('settings', s);
+}
+
+// ---------- change tracking ----------
+
+type Listener = () => void;
+const saveListeners = new Set<Listener>();
+let lastSavedAt: string | null = null;
+
+export function getLastSavedAt() {
+  return lastSavedAt;
+}
+
+export function onSaved(fn: Listener) {
+  saveListeners.add(fn);
+  return () => {
+    saveListeners.delete(fn);
+  };
+}
+
+/** Called after every successful write transaction. */
+export function markSaved() {
+  lastSavedAt = nowISO();
+  for (const fn of saveListeners) fn();
+}
+
+let trackingInstalled = false;
+/**
+ * Dexie fires `storagemutated` after write transactions commit. We use it to
+ * drive the "Saved" indicator and to schedule the recovery snapshot.
+ */
+export function installChangeTracking() {
+  if (trackingInstalled) return;
+  trackingInstalled = true;
+  Dexie.on('storagemutated', () => markSaved());
+}

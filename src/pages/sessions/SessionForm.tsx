@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useLayoutEffect, useMemo, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../lib/db';
 import { useSettings, useUi } from '../../app/context';
@@ -167,7 +167,7 @@ export function SessionFormModal({
     };
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return;
     setErrors({});
     if (session) {
@@ -394,7 +394,7 @@ export function GroupSessionModal({ open, onClose, group }: { open: boolean; onC
     lists: useFieldId('g-list'),
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return;
     setDate(todayISO());
     setStartTime('');

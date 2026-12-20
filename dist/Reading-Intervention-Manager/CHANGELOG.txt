@@ -1,0 +1,32 @@
+READING INTERVENTION MANAGER - CHANGELOG
+======================================================================
+
+Version 1.0.0 (2026-12-20)
+----------------------------------------------------------------------
+First release.
+
+  - Students: add, edit, archive, restore and permanently delete (with
+    confirmation); search, grade filter and sorting.
+  - Assessments: phonics, fluency, comprehension and general reading
+    types; custom assessment types and fields; teacher-defined
+    benchmarks; dated history that is never overwritten; side-by-side
+    comparison across dates.
+  - Fluency: words correct per minute and accuracy calculated from
+    words attempted, errors and reading time, with input validation and
+    trend charts.
+  - Comprehension and rating scales with customizable labels.
+  - Phonics Skill Tracker: 14 categories, six statuses, dated history
+    with notes, custom skills and categories, class view.
+  - Intervention plans with multiple goals, goal progress records,
+    timeline and printable plan.
+  - Session logs with quick entry, group sessions, filters, and weekly
+    and monthly summaries.
+  - Reading groups with multiple memberships, weekly schedules, group
+    sessions and printable rosters.
+  - Progress monitoring with date ranges and clear labeling of
+    measured results, teacher ratings and observations.
+  - Eight printable US Letter reports with page numbers.
+  - Resource library.
+  - Automatic saving, recovery copy, JSON backup and validated restore
+    (merge or replace, with undo), CSV exports, sample data, clear all.
+  - Light and dark themes, welcome tour, built-in help.

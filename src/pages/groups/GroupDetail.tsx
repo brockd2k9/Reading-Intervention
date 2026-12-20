@@ -83,7 +83,7 @@ export function GroupDetail({ id }: { id: string }) {
             {group.isSample && <SampleBadge />}
           </span>
         }
-        description={`${members.filter((m) => m.status === 'active').length} students · ${groupSessionCount} group sessions recorded`}
+        description={(() => { const n = members.filter((m) => m.status === 'active').length; return `${n} student${n === 1 ? '' : 's'} · ${groupSessionCount} group session${groupSessionCount === 1 ? '' : 's'} recorded`; })()}
         actions={
           <>
             <Button icon={Printer} onClick={() => navigate(`/reports?type=group&group=${group.id}`)}>

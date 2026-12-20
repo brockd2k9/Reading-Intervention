@@ -187,7 +187,7 @@ export function WeeklySchedule({ groups }: { groups: ReadingGroup[] }) {
                         </p>
                         <p className="mt-0.5 text-[13px] leading-snug font-semibold text-heading">{g.name}</p>
                         <p className="text-[12px] text-muted">
-                          {memberCount(g)} students{g.location ? ` · ${g.location}` : ''}
+                          {memberCount(g)} student{memberCount(g) === 1 ? '' : 's'}{g.location ? ` · ${g.location}` : ''}
                         </p>
                       </a>
                     </li>

@@ -448,6 +448,8 @@ export function Modal({
     lastFocus.current = document.activeElement;
     const el = ref.current;
     const t = window.setTimeout(() => {
+      // Do not steal focus if the user has already moved into the dialog.
+      if (el && el.contains(document.activeElement) && document.activeElement !== el) return;
       const target =
         (initialFocus && el?.querySelector<HTMLElement>(initialFocus)) ||
         el?.querySelector<HTMLElement>('input:not([type=hidden]):not([disabled]), select, textarea, button[data-autofocus]') ||

@@ -64,7 +64,7 @@ export function App() {
       page = <ProgressPage query={route.query} />;
       break;
     case 'assessments':
-      if (id === 'new') page = <AssessmentEditor query={route.query} />;
+      if (id === 'new') page = <AssessmentEditor key={`new?${route.query.toString()}`} query={route.query} />;
       else if (id && sub === 'edit') page = <AssessmentEditor id={id} query={route.query} />;
       else if (id) page = <AssessmentDetail id={id} />;
       else page = <AssessmentsPage query={route.query} />;
@@ -73,7 +73,7 @@ export function App() {
       page = <SkillTracker query={route.query} />;
       break;
     case 'plans':
-      if (id === 'new') page = <PlanEditor query={route.query} />;
+      if (id === 'new') page = <PlanEditor key={`new?${route.query.toString()}`} query={route.query} />;
       else if (id && sub === 'edit') page = <PlanEditor id={id} query={route.query} />;
       else if (id) page = <PlanDetail id={id} />;
       else page = <PlansPage query={route.query} />;

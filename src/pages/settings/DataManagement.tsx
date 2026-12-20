@@ -21,6 +21,8 @@ import {
   countRecords,
   hasPreRestoreBackup,
   readRecoverySnapshot,
+  lastRecoverySnapshotResult,
+  SNAPSHOT_EVENT,
   removeSampleData,
   restoreBackup,
   tableLabel,
@@ -62,6 +64,15 @@ export function DataManagement() {
   const preRestore = useLiveQuery(() => hasPreRestoreBackup(), []);
   const [estimate, setEstimate] = useState<{ usage?: number; quota?: number; persisted?: boolean }>({});
   const [snapshot, setSnapshot] = useState(() => readRecoverySnapshot()?.info ?? null);
+  const [snapshotResult, setSnapshotResult] = useState(lastRecoverySnapshotResult);
+  useEffect(() => {
+    const onSnap = () => {
+      setSnapshot(readRecoverySnapshot()?.info ?? null);
+      setSnapshotResult(lastRecoverySnapshotResult());
+    };
+    window.addEventListener(SNAPSHOT_EVENT, onSnap);
+    return () => window.removeEventListener(SNAPSHOT_EVENT, onSnap);
+  }, []);
   const [excludeSample, setExcludeSample] = useState(false);
 
   // restore flow
@@ -181,7 +192,11 @@ export function DataManagement() {
             {snapshot ? <CheckCircle2 size={15} className="text-sage" aria-hidden /> : <AlertTriangle size={15} className="text-amber" aria-hidden />}
             {snapshot
               ? `A local recovery copy was updated ${relativeTime(snapshot.savedAt)} (${snapshot.records} records). It is used only if the main database is found empty.`
-              : 'No local recovery copy is available (it is skipped when records exceed about 4 MB). Download backups regularly.'}
+              : snapshotResult === 'too-large'
+                ? 'No local recovery copy: your records are larger than the recovery copy allows (about 4 MB). Download backup files regularly.'
+                : snapshotResult === 'unavailable'
+                  ? 'A local recovery copy cannot be saved in this browser. Download backup files regularly.'
+                  : 'A local recovery copy is created automatically a few seconds after changes.'}
           </p>
           <p className="flex items-center gap-2">
             {estimate.persisted ? <CheckCircle2 size={15} className="text-sage" aria-hidden /> : <Database size={15} className="text-muted" aria-hidden />}

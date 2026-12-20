@@ -327,9 +327,25 @@ function storage(): Storage | null {
   }
 }
 
+export const SNAPSHOT_EVENT = 'rim:recovery-snapshot';
+let lastSnapshotResult: 'saved' | 'too-large' | 'unavailable' | null = null;
+/** Result of the most recent snapshot attempt in this tab (null if none yet). */
+export function lastRecoverySnapshotResult() {
+  return lastSnapshotResult;
+}
+function announce(result: 'saved' | 'too-large' | 'unavailable') {
+  lastSnapshotResult = result;
+  try {
+    window.dispatchEvent(new CustomEvent(SNAPSHOT_EVENT, { detail: result }));
+  } catch {
+    /* non-browser environment */
+  }
+  return result;
+}
+
 export async function writeRecoverySnapshot(): Promise<'saved' | 'too-large' | 'unavailable'> {
   const ls = storage();
-  if (!ls) return 'unavailable';
+  if (!ls) return announce('unavailable');
   const backup = await createBackup();
   const text = JSON.stringify(backup);
   if (text.length > SNAPSHOT_MAX_CHARS) {
@@ -338,13 +354,13 @@ export async function writeRecoverySnapshot(): Promise<'saved' | 'too-large' | '
     } catch {
       /* ignore */
     }
-    return 'too-large';
+    return announce('too-large');
   }
   try {
     ls.setItem(SNAPSHOT_KEY, text);
-    return 'saved';
+    return announce('saved');
   } catch {
-    return 'too-large';
+    return announce('too-large');
   }
 }
 

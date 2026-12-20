@@ -12,7 +12,8 @@ import { GroupFormModal, formatSlotTime, slotEnd } from './GroupForm';
 
 export function GroupsPage({ query }: { query: URLSearchParams }) {
   const groups = useLiveQuery(() => db.groups.toArray(), []);
-  const [tab, setTab] = useState<'groups' | 'schedule'>(query.get('tab') === 'schedule' ? 'schedule' : 'groups');
+  const tab: 'groups' | 'schedule' = query.get('tab') === 'schedule' ? 'schedule' : 'groups';
+  const setTab = (t: 'groups' | 'schedule') => navigate(t === 'schedule' ? '/groups?tab=schedule' : '/groups', { replace: true });
   const [formOpen, setFormOpen] = useState(false);
   const [showInactive, setShowInactive] = useState(false);
 

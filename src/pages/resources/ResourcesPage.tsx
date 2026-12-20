@@ -114,11 +114,11 @@ export function ResourcesPage({ query }: { query: URLSearchParams }) {
             {all.length ? 'Try a different search, type or category.' : 'Save reading passages you have permission to use, activity ideas, intervention strategies, notes and reference links.'}
           </EmptyState>
         ) : (
-          <ul className="grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-3">
+          <div className="overflow-hidden"><ul className="-mr-px -mb-px grid sm:grid-cols-2 xl:grid-cols-3">
             {rows.map((r) => {
               const Icon = TYPE_ICON[r.type] ?? FolderOpen;
               return (
-                <li key={r.id} className="flex flex-col bg-surface p-4">
+                <li key={r.id} className="flex flex-col border-r border-b border-line bg-surface p-4">
                   <div className="flex items-start gap-3">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-blue-soft text-blue-ink">
                       <Icon size={16} aria-hidden />
@@ -160,7 +160,7 @@ export function ResourcesPage({ query }: { query: URLSearchParams }) {
                 </li>
               );
             })}
-          </ul>
+          </ul></div>
         )}
       </div>
 

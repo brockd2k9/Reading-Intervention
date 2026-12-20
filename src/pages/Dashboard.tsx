@@ -215,7 +215,7 @@ export function Dashboard() {
       <div className="mt-3 grid gap-3 md:grid-cols-3">
         <StatCard label="Students requiring review" value={derived.reviewStudents.size} icon={AlertCircle} tone={derived.reviewStudents.size ? 'amber' : 'neutral'} hint="Overdue plan reviews, skills marked Needs review, or assessments past due" />
         <StatCard label="Students making progress" value={derived.progressing.size} icon={TrendingUp} tone="sage" hint="Latest recorded goal value is closer to the target than the baseline, or a goal is met" />
-        <StatCard label="Goals needing an update" value={derived.staleGoals.length} icon={Flag} tone={derived.staleGoals.length ? 'blue' : 'neutral'} hint={`${derived.staleStudents.size} students · no progress recorded in ${settings.goalUpdateDays} days`} />
+        <StatCard label="Goals needing an update" value={derived.staleGoals.length} icon={Flag} tone={derived.staleGoals.length ? 'blue' : 'neutral'} hint={`${derived.staleStudents.size} ${derived.staleStudents.size === 1 ? "student" : "students"} · no progress recorded in ${settings.goalUpdateDays} days`} />
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-3">

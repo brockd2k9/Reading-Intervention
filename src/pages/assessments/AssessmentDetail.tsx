@@ -115,7 +115,7 @@ export function AssessmentDetail({ id }: { id: string }) {
                     {g.title} <NatureTag nature={g.nature} />
                   </span>
                 }
-                bodyClassName="!p-0"
+                bodyClassName="p-0"
               >
                 <table className="table-base [&_tbody_tr:last-child_th]:!border-b-0">
                   <tbody>
@@ -184,7 +184,7 @@ export function AssessmentDetail({ id }: { id: string }) {
               ]}
             />
           </Card>
-          <Card title="History" description={`${sameTemplate.length} ${t?.name ?? ''} assessment${sameTemplate.length === 1 ? '' : 's'} for this student`} bodyClassName="!p-0">
+          <Card title="History" description={`${sameTemplate.length} ${t?.name ?? ''} assessment${sameTemplate.length === 1 ? '' : 's'} for this student`} bodyClassName="p-0">
             <ul className="divide-y divide-line">
               {sameTemplate.map((h) => (
                 <li key={h.id}>

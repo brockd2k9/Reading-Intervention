@@ -81,7 +81,7 @@ export function SectionTitle({ children, nature, right }: { children: ReactNode;
 
 // ---------- Fluency ----------
 
-export function FluencySection({ data, from, to, print }: { data: StudentData; from?: string; to?: string; print?: boolean }) {
+export function FluencySection({ data, from, to, print, charts = true }: { data: StudentData; from?: string; to?: string; print?: boolean; charts?: boolean }) {
   const { fmt } = useSettings();
   const rows = oldestFirst(filterRange(data.assessments, from, to).filter((a) => a.category === 'fluency' && a.fluency));
   const chartData = rows.map((a) => ({ date: a.date, wcpm: a.fluency!.wcpm, accuracy: a.fluency!.accuracy }));
@@ -105,7 +105,7 @@ export function FluencySection({ data, from, to, print }: { data: StudentData; f
         <Metric label="Change" value={rows.length > 1 && first?.wcpm != null && last?.wcpm != null ? fmtChange(last.wcpm - first.wcpm) : '—'} sub={`${rows.length} assessment${rows.length === 1 ? '' : 's'}`} />
         <Metric label="Most recent accuracy" value={last?.accuracy != null ? `${last.accuracy}%` : '—'} sub={rows.length > 1 && first?.accuracy != null && last?.accuracy != null ? `${fmtChange(last.accuracy - first.accuracy, ' pts')} since baseline` : undefined} />
       </div>
-      {rows.length >= 2 ? (
+      {!charts ? null : rows.length >= 2 ? (
         <TrendChart
           data={chartData}
           series={[{ key: 'wcpm', label: 'Words correct per minute', color: CHART_COLORS[0] }]}
@@ -173,6 +173,7 @@ export function ScoreSection({
   from,
   to,
   print,
+  charts = true,
 }: {
   data: StudentData;
   categories: string[];
@@ -180,6 +181,7 @@ export function ScoreSection({
   from?: string;
   to?: string;
   print?: boolean;
+  charts?: boolean;
 }) {
   const { fmt } = useSettings();
   const rows = oldestFirst(filterRange(data.assessments, from, to).filter((a) => categories.includes(a.category)));
@@ -265,7 +267,7 @@ export function ScoreSection({
           </tbody>
         </table>
       </div>
-      {chartFields.length > 0 && (
+      {charts && chartFields.length > 0 && (
         <div className="mt-4">
           <p className="mb-1 text-[12px] text-muted">Percent correct over time (skills with two or more results)</p>
           <TrendChart
@@ -409,7 +411,7 @@ export function RatingDots({ value, max }: { value: number; max: number }) {
 
 // ---------- Goals ----------
 
-export function GoalsSection({ data, print, planIds }: { data: StudentData; print?: boolean; planIds?: string[] }) {
+export function GoalsSection({ data, print, planIds, charts = true }: { data: StudentData; print?: boolean; planIds?: string[]; charts?: boolean }) {
   const { fmt } = useSettings();
   const plans = data.plans
     .filter((p) => (planIds ? planIds.includes(p.id) : p.status !== 'discontinued'))
@@ -473,7 +475,7 @@ export function GoalsSection({ data, print, planIds }: { data: StudentData; prin
                 </div>
               )}
               {latest === null && <p className="mt-2 text-[12.5px] text-muted">No progress values recorded yet.</p>}
-              {chartData.length >= 2 && (
+              {charts && chartData.length >= 2 && (
                 <div className="mt-3">
                   <TrendChart
                     data={chartData}

@@ -80,6 +80,7 @@ export function TrendChart({
           y={r.y}
           stroke={r.color ?? '#B7893A'}
           strokeDasharray="5 4"
+          ifOverflow="extendDomain"
           label={{ value: r.label, position: 'insideTopRight', fontSize: 11, fill: r.color ?? '#85611F' }}
         />
       ))}

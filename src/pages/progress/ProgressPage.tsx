@@ -9,6 +9,8 @@ import { addDays, todayISO } from '../../lib/dates';
 import { fullName } from '../../lib/insights';
 import { useSettings } from '../../app/context';
 
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
 type Preset = 'all' | '30' | '90' | '180' | 'custom';
 
 export function ProgressPage({ query }: { query: URLSearchParams }) {
@@ -122,7 +124,7 @@ function ProgressBody({ studentId, from, to, setQ }: { studentId: string; from: 
             </div>
             <InterventionBadge status={data.student.interventionStatus} />
             <p className="text-[13px] text-soft">
-              {data.assessments.length} assessments · {data.sessions.filter((s) => s.attendance !== 'absent').length} sessions · {data.plans.length} plans
+              {plural(data.assessments.length, 'assessment')} · {plural(data.sessions.filter((s) => s.attendance !== 'absent').length, 'session')} · {plural(data.plans.length, 'plan')}
             </p>
             <p className="ml-auto text-[12.5px] text-muted">
               {from || to ? `Showing ${from ? fmt(from) : 'earliest'} to ${to ? fmt(to) : 'today'}` : 'Showing all dates'}

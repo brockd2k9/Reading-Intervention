@@ -289,18 +289,18 @@ export function SkillTracker({ query }: { query: URLSearchParams }) {
                     </h2>
                     {!isCollapsed && (
                       <div className="overflow-x-auto border-t border-line">
-                        <table className="table-base">
+                        <table className="table-base lg:table-fixed">
                           <thead>
                             <tr>
-                              <th scope="col">Skill</th>
-                              <th scope="col">Status</th>
-                              <th scope="col" className="hidden sm:table-cell">
+                              <th scope="col" className="lg:w-[28%]">Skill</th>
+                              <th scope="col" className="lg:w-[200px]">Status</th>
+                              <th scope="col" className="hidden sm:table-cell lg:w-[130px]">
                                 Observed
                               </th>
                               <th scope="col" className="hidden md:table-cell">
                                 Note
                               </th>
-                              <th scope="col">
+                              <th scope="col" className="lg:w-[190px]">
                                 <span className="sr-only">Actions</span>
                               </th>
                             </tr>

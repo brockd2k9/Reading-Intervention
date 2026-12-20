@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>User Guide - Reading Intervention Manager</title>
+    <style>
+      /*FONTS*/
+      /*GUIDE_CSS*/
+    </style>
+  </head>
+  <body>
+    <p class="eyebrow">Version {{VERSION}}</p>
+    <h1>Reading Intervention Manager<br />User Guide</h1>
+    <p class="lede">An offline application for organizing reading intervention records: students, assessments, phonics skills, intervention plans, session logs, reading groups, progress monitoring and printable reports.</p>
+    <hr class="rule" />
+
+    <h3>Contents</h3>
+    <ol class="toc">
+      <li>About this application</li>
+      <li>Installing and opening</li>
+      <li>How your records are stored</li>
+      <li>First run and sample data</li>
+      <li>Finding your way around</li>
+      <li>Dashboard</li>
+      <li>Students</li>
+      <li>Assessments</li>
+      <li>Fluency calculations</li>
+      <li>Comprehension and rating scales</li>
+      <li>Skill Tracker</li>
+      <li>Intervention plans</li>
+      <li>Session logs</li>
+      <li>Reading groups</li>
+      <li>Progress monitoring</li>
+      <li>Reports and printing</li>
+      <li>Resources</li>
+      <li>Settings</li>
+      <li>Backups, restoring and exports</li>
+      <li>Moving to a new computer</li>
+      <li>Troubleshooting</li>
+      <li>Privacy</li>
+      <li>Keyboard use and accessibility</li>
+    </ol>
+
+    <h2>1. About this application</h2>
+    <p>Reading Intervention Manager helps reading specialists, interventionists, classroom teachers and tutors keep intervention records organized in one place. It works entirely offline in Google Chrome or Microsoft Edge. There is no account, subscription or installation.</p>
+    <div class="box">
+      <p><strong>What it is and is not.</strong> This is a record-keeping and organization tool. It does not provide standardized or validated assessments, does not diagnose reading difficulties or disabilities, does not set mastery thresholds, and does not recommend specific interventions. Every result, status and rating shown comes from information you entered. Use the assessment materials, criteria and decision processes your school has chosen.</p>
+    </div>
+
+    <h2>2. Installing and opening</h2>
+    <ol class="steps">
+      <li><strong>Unzip the download.</strong> On Windows, right-click the ZIP file and choose <em>Extract All</em>. On a Mac, double-click it.</li>
+      <li><strong>Keep the folder in a permanent place</strong>, such as Documents.</li>
+      <li><strong>Open ReadingInterventionManager.html in Chrome or Edge.</strong> Right-click the file and choose <em>Open with</em>. If Chrome or Edge is your default browser, double-click the file.</li>
+      <li><strong>Bookmark it</strong> with <span class="key">Ctrl</span> + <span class="key">D</span> (<span class="key">Cmd</span> + <span class="key">D</span> on a Mac).</li>
+    </ol>
+    <p><strong>Supported browsers:</strong> current versions of Google Chrome and Microsoft Edge on Windows and macOS. Firefox and Safari are not supported. Chromebooks have not been tested.</p>
+    <p>The application is a single file. It loads no fonts, scripts or images from the internet and works with no connection at all.</p>
+
+    <h2>3. How your records are stored</h2>
+    <p>Each change is saved automatically as soon as you make it, using the browser's built-in database (IndexedDB) on your computer. The top bar shows when your records were last saved. There is no Save button to remember.</p>
+    <ul>
+      <li><strong>Records belong to the browser, not the file.</strong> If you open the application in Chrome, your records are kept in Chrome on this computer. Edge, a different Chrome profile, or another computer will show an empty workspace.</li>
+      <li><strong>Moving or renaming the application file is safe.</strong> Chrome and Edge keep the records for local files together, so the same records appear after you move the file to another folder.</li>
+      <li><strong>Clearing browsing data erases records.</strong> Clearing "cookies and other site data" (or "all time" browsing data) removes them. Private, incognito and guest windows also discard records when closed.</li>
+      <li><strong>A recovery copy.</strong> A few seconds after changes, the application keeps an extra recovery copy in a second browser storage area. If the main database is ever found empty while a recovery copy exists, the application offers to restore it when it opens. The recovery copy is skipped when records grow beyond about 4 MB, so it does not replace backup files.</li>
+      <li><strong>Storage problems are never silent.</strong> If the browser refuses to store records (for example, because site data is blocked), the application shows a clear message instead of continuing without saving, and lets you download any recovery copy it has.</li>
+    </ul>
+    <div class="box warn">
+      <p><strong>Your backups are your safety net.</strong> Download a backup file at least once a week (Settings &gt; Data &amp; backups). The top bar reminds you when a backup is due; change the reminder interval in Settings &gt; General.</p>
+    </div>
+
+    <h2>4. First run and sample data</h2>
+    <p>The first time you open the application, a short welcome tour explains how records are stored and lets you choose <strong>Start with my own students</strong> (an empty workspace) or <strong>Explore with sample data</strong>. You can skip the tour and view it again from Settings &gt; General.</p>
+    <p>Sample data adds five fictional students with assessments, skill records, plans, sessions, two reading groups and a few resources. Sample records carry an amber <strong>Sample</strong> label and a banner appears at the top of the screen while they are loaded. Remove them at any time in Settings &gt; Data &amp; backups; removing sample data never affects your own records.</p>
+    <figure>{{SHOT:dashboard}}<figcaption>The dashboard with sample data loaded.</figcaption></figure>
+
+    <h2>5. Finding your way around</h2>
+    <p>The sidebar on the left lists every area: Dashboard, Students, Assessments, Skill Tracker, Intervention Plans, Session Logs, Reading Groups, Reports, Resources and Settings. Collapse it with <strong>Collapse sidebar</strong> to gain space. Below it are <strong>Help &amp; guide</strong> and <strong>Privacy &amp; data</strong>.</p>
+    <p>The top bar shows the last-saved time and backup reminders. The <strong>New</strong> button adds a student, assessment, session or plan, or opens reports, from anywhere. Breadcrumbs above page titles show where you are and link back.</p>
+    <p>On narrow screens such as tablets, the sidebar opens from the menu button at the top left.</p>
+
+    <h2>6. Dashboard</h2>
+    <p>The dashboard summarizes your current records: active students, active intervention plans, assessments, sessions, students requiring review, students making progress and goals needing an update. Every number comes from your records; nothing is estimated.</p>
+    <ul>
+      <li><strong>Students requiring review</strong>: an overdue plan review date, a skill marked Needs review, or a scheduled assessment date that has passed.</li>
+      <li><strong>Students making progress</strong>: the most recent recorded goal value is closer to the target than the baseline was, or a goal is marked Met.</li>
+      <li><strong>Goals needing an update</strong>: no progress value recorded within the number of days set in Settings (21 by default).</li>
+    </ul>
+    <p>Below are quick actions, a list of items needing attention, upcoming assessments and reviews, recent activity, and charts for student progress, assessment trends, skill development and intervention activity.</p>
+
+    <h2>7. Students</h2>
+    <p>Add a student with <strong>Add student</strong>. Only a first name and grade level are required. Optional fields: last name, student ID, date of birth, date added, intervention status, current reading level, primary reading concerns, target skills, next assessment due and teacher notes. Enter only what your school's policies allow and what you need.</p>
+    <p>Intervention status options are Not started, Monitoring, Targeted support, Intensive support, Paused and Exited intervention. They are labels for your own organization, not determinations made by the application.</p>
+    <p>Search by name or ID, filter by grade, and sort by name, grade or intervention status. Open a student to see their profile, with tabs for overview, assessments, skills, plans, sessions and progress.</p>
+    <ul>
+      <li><strong>Archive</strong> hides a student from everyday lists but keeps every record. Restore them from the Archived tab.</li>
+      <li><strong>Delete permanently</strong> is available only for archived students. It removes the student and all of their records, shows exactly how many records will be removed, and asks you to type <code>DELETE</code> to confirm.</li>
+    </ul>
+    <figure>{{SHOT:student}}<figcaption>A student profile.</figcaption></figure>
+
+    <h2>8. Assessments</h2>
+    <p>Choose <strong>Record assessment</strong>, pick the student and assessment type, set the date and an optional description such as "Benchmark - Fall" or "Progress monitoring", and enter only the results you assessed. Built-in types:</p>
+    <table>
+      <tr><th style="width: 24%">Type</th><th>Includes</th></tr>
+      <tr><td>Phonics</td><td>Letter identification, letter sounds, beginning and ending sounds, short and long vowels, consonant blends, digraphs, vowel teams, syllable recognition, decoding, word recognition and multisyllabic decoding (each as items correct out of items given)</td></tr>
+      <tr><td>Reading Fluency</td><td>Passage, reading time, words attempted, errors, and teacher ratings for expression, phrasing and overall prosody. WCPM and accuracy are calculated for you.</td></tr>
+      <tr><td>Reading Comprehension</td><td>Text or passage used, questions answered correctly, and teacher ratings for main idea, supporting details, sequencing, making inferences, vocabulary understanding, retelling, literal comprehension and inferential comprehension</td></tr>
+      <tr><td>General Reading</td><td>Sight word recognition, vocabulary, reading level, reading confidence and teacher observations</td></tr>
+    </table>
+    <p>Every assessment is saved as its own dated record. New results never overwrite older ones, and editing an assessment changes only that record. Use <strong>Compare assessments</strong> to place results from different dates side by side.</p>
+    <p><strong>Custom assessment types:</strong> in Settings &gt; Assessments &amp; scoring you can create your own types with custom fields. Field kinds are items correct out of items given, a number, a rating on one of your scales, short text and long notes.</p>
+    <p><strong>Benchmarks:</strong> add your own reference values, such as a district goal, in the same place. They appear as dashed reference lines on charts. The application does not supply benchmark values.</p>
+    <figure>{{SHOT:assessment}}<figcaption>Recording a fluency assessment. WCPM and accuracy update as you type.</figcaption></figure>
+
+    <h2>9. Fluency calculations</h2>
+    <p>Enter the reading time as minutes:seconds (such as <code>1:30</code>) or as seconds (such as <code>90</code>), the number of words attempted and the number of errors.</p>
+    <ul>
+      <li><strong>Words correct per minute (WCPM)</strong> = (words attempted − errors) ÷ reading time in minutes</li>
+      <li><strong>Accuracy</strong> = (words attempted − errors) ÷ words attempted × 100</li>
+    </ul>
+    <p>Example: 50 words attempted with 4 errors in 60 seconds gives 46 WCPM and 92% accuracy. Values are rounded to one decimal place. The calculation is not shown, and the assessment cannot be saved, when the time is zero, a value is negative or not a number, or errors exceed words attempted.</p>
+    <p>Reading rate is one indicator of reading development, not a measure of reading ability on its own. Consider it together with accuracy, expression, comprehension and your own observations.</p>
+
+    <h2>10. Comprehension and rating scales</h2>
+    <p>Comprehension skills are rated on a configurable scale. The default labels are Not demonstrated, Beginning, Developing, Proficient and Advanced. Other scales cover fluency quality, general ratings, reading confidence and session performance. Rename, add or remove levels in Settings &gt; Assessments &amp; scoring. Renaming a level changes how existing ratings are displayed; the stored ratings are kept.</p>
+    <p>Ratings are marked as <strong>Teacher rating</strong> throughout the application to distinguish them from measured results.</p>
+
+    <h2>11. Skill Tracker</h2>
+    <p>Track phonics skills across 14 categories, from alphabet knowledge, letter sounds and phonemic awareness through vowel patterns, syllables, decoding and word recognition. Each skill has one of six statuses: <strong>Not introduced, Introduced, Developing, Practicing, Mastered</strong> or <strong>Needs review</strong>.</p>
+    <ul>
+      <li>Every change is saved with a date and an optional note. Open a skill's history to see each change.</li>
+      <li>Statuses are always set by you. The application never marks a skill mastered automatically.</li>
+      <li><strong>Manage skills</strong> adds custom skills and categories and hides skills you do not teach.</li>
+      <li><strong>Class view</strong> shows one category for all students.</li>
+    </ul>
+    <figure>{{SHOT:skills}}<figcaption>The Skill Tracker for one student.</figcaption></figure>
+
+    <h2>12. Intervention plans</h2>
+    <p>A plan records the student, target skill, baseline, intervention strategy, frequency, duration, start date, review date, progress monitoring method, notes and status (Planned, Active, On hold, Completed or Discontinued).</p>
+    <p>Add as many goals as you need. Each goal can have a measure, a numeric baseline and target, a target date and a status (In progress, Met, Not met or Revised). Record goal progress from the plan page; the progress bar shows how much of the distance from baseline to target the most recent recorded value covers. The timeline lists the plan start, progress records, goal target dates, linked sessions and the review date. Print a plan from the plan page or from Reports.</p>
+    <p>Plans record your professional decisions. The application does not recommend or prescribe interventions.</p>
+    <figure>{{SHOT:plan}}<figcaption>An intervention plan with goal progress.</figcaption></figure>
+
+    <h2>13. Session logs</h2>
+    <p>Log a session in under a minute: press <strong>New &gt; Log session</strong>, choose the student, tap a duration, enter the skill and activity, choose how the student performed, and save. Press <span class="key">Ctrl</span> + <span class="key">Enter</span> (<span class="key">Cmd</span> + <span class="key">Enter</span> on a Mac) to save from the keyboard. Your last duration is remembered.</p>
+    <p>Optional fields include start time, intervention strategy, notes, next steps and a linked plan. Tick <em>Log another after saving</em> to record several sessions in a row. For a group, choose <strong>Log group session</strong> to record attendance and performance for every member at once.</p>
+    <p>Filter sessions by student, group, skill or activity, and dates. The Weekly summary and Monthly summary tabs show session counts, minutes, charts and per-student totals. Edit or delete any session.</p>
+
+    <h2>14. Reading groups</h2>
+    <p>Create groups with members, target skills, frequency, duration, location and weekly time slots. A student can belong to more than one group. The <strong>Weekly schedule</strong> tab shows all group times by day. Open a group to see members, attendance and group sessions, and to print a roster.</p>
+
+    <h2>15. Progress monitoring</h2>
+    <p>Open a student's <strong>Progress</strong> tab, or Students &gt; Progress monitoring. Choose a date range (preset or custom) to see fluency trends, phonics and other scored results, ratings, goal progress and skill development for that period.</p>
+    <ul>
+      <li>Results are labeled <strong>Measured</strong> (counted results such as WCPM or items correct), <strong>Teacher rating</strong> (your judgement on a scale) or <strong>Observation</strong> (notes).</li>
+      <li>The baseline is the earliest result in the selected range and the most recent is the latest.</li>
+      <li>Nothing is estimated or projected. If there is not enough information for a chart, the page says so.</li>
+    </ul>
+    <figure>{{SHOT:progress}}<figcaption>Progress monitoring for one student.</figcaption></figure>
+
+    <h2>16. Reports and printing</h2>
+    <p>Open <strong>Reports</strong> and choose one of eight reports:</p>
+    <table>
+      <tr><th style="width: 36%">Report</th><th>Contents</th></tr>
+      <tr><td>Individual student reading report</td><td>Profile, plans and goals, fluency, phonics, comprehension, sessions, observations and next steps</td></tr>
+      <tr><td>Phonics progress report</td><td>Phonics results over time and skill status development</td></tr>
+      <tr><td>Fluency progress report</td><td>WCPM, accuracy and expression ratings</td></tr>
+      <tr><td>Comprehension report</td><td>Comprehension ratings and question results</td></tr>
+      <tr><td>Intervention session summary</td><td>Sessions, minutes and skills practiced for one or all students</td></tr>
+      <tr><td>Intervention plan report</td><td>The plan with goals and progress records</td></tr>
+      <tr><td>Reading group report</td><td>A group roster with attendance, or the weekly schedule for all groups</td></tr>
+      <tr><td>Assessment history report</td><td>Every assessment for a student with detailed results</td></tr>
+    </table>
+    <p>Choose the student, plan or group and an optional date range. Choose whether to include progress graphs, notes, your name and your school name (set these in Settings &gt; General). A print preview appears below the options.</p>
+    <p>Click <strong>Print or save as PDF</strong>. In the print dialog, choose a printer, or choose <strong>Save as PDF</strong> as the destination to create a PDF file. Reports are laid out for US Letter paper with page numbers and the date generated. For the cleanest result, open <em>More settings</em> and turn off <em>Headers and footers</em>.</p>
+    <figure>{{SHOT:reports}}<figcaption>Choosing a report.</figcaption></figure>
+
+    <h2>17. Resources</h2>
+    <p>Keep a library of reading passages, activities, intervention strategies, notes, teaching resources and links, each with a category and tags. Search and filter by type and category. Add only materials you have the right to use. Links open in your browser only when you click them; the application itself never connects to the internet.</p>
+
+    <h2>18. Settings</h2>
+    <table>
+      <tr><th style="width: 26%">Tab</th><th>What you can change</th></tr>
+      <tr><td>General</td><td>Your name, school or organization, academic year, default grade, theme (Light, Dark or Match computer), date format, goal update and backup reminders, and the welcome tour</td></tr>
+      <tr><td>Assessments &amp; scoring</td><td>Rating scale labels, custom assessment types, benchmarks, grade levels and reading concern options</td></tr>
+      <tr><td>Reports</td><td>Default report options and a footer note</td></tr>
+      <tr><td>Data &amp; backups</td><td>Storage status, backups, restore, CSV exports, sample data and clearing all data</td></tr>
+      <tr><td>Privacy</td><td>How the application handles information</td></tr>
+    </table>
+
+    <h2>19. Backups, restoring and exports</h2>
+    <h3>Download a backup</h3>
+    <p>Settings &gt; Data &amp; backups &gt; <strong>Download backup file</strong> saves a file named like <code>RIM-Backup-2026-09-15-1530.json</code> to your Downloads folder. It contains every student, assessment, skill record, plan, session, group, resource, custom setting and preference. Tick <em>Leave out sample data</em> to exclude sample records. Move the file to a safe location approved by your school, such as an encrypted or school-managed drive.</p>
+    <h3>Restore from a backup</h3>
+    <ol>
+      <li>Choose <strong>Choose backup file</strong> and select a backup.</li>
+      <li>The file is checked before anything changes. You see when it was created and how many records of each kind it contains. Damaged, incomplete or unrelated files are rejected with an explanation, and nothing is changed.</li>
+      <li>Choose <strong>Add missing records</strong> to add records you do not already have without changing any existing record, or <strong>Replace all records</strong> to make the application match the backup exactly. Replacing asks you to type <code>REPLACE</code> to confirm.</li>
+      <li>Before a restore, a copy of your current records is kept. <strong>Undo last restore</strong> puts them back.</li>
+    </ol>
+    <p>A restore is all or nothing: if anything goes wrong part way through, no records are changed.</p>
+    <h3>CSV exports</h3>
+    <p>Export spreadsheets of students, assessments, detailed assessment results, the session log, skill status history, and plans and goals. CSV files open in Excel, Google Sheets or Numbers. They are for reporting and analysis; use backup files to restore records.</p>
+    <h3>Sample data file</h3>
+    <p>SAMPLE-DATA.json in the download folder is a backup file containing the fictional sample records. Its dates are fixed at the time this version was produced; sample data loaded from inside the application uses dates relative to today.</p>
+    <h3>Clear all data</h3>
+    <p>Clear all data permanently removes every record from this browser. You can keep your settings. It asks you to type <code>DELETE ALL</code> to confirm. Download a backup first.</p>
+
+    <h2>20. Moving to a new computer or browser</h2>
+    <ol>
+      <li>On the old computer, download a backup file.</li>
+      <li>Copy the application folder and the backup file to the new computer, for example with a school-approved drive.</li>
+      <li>Open ReadingInterventionManager.html in Chrome or Edge on the new computer.</li>
+      <li>Skip the welcome tour, go to Settings &gt; Data &amp; backups and restore the backup.</li>
+    </ol>
+
+    <h2>21. Troubleshooting</h2>
+    <table>
+      <tr><th style="width: 34%">Problem</th><th>What to do</th></tr>
+      <tr><td>My records are missing</td><td>Open the application in the same browser and profile you used before. Do not use a private or incognito window. If browser data was cleared, the application may offer a recovery copy when it opens; otherwise restore your most recent backup.</td></tr>
+      <tr><td>"Local storage is not available"</td><td>The browser is blocking storage. Use a normal Chrome or Edge window, and check that the browser is not set to block site data or clear it when closed. Use <em>Download recovery copy</em> on that screen if offered.</td></tr>
+      <tr><td>The file opens in another program</td><td>Right-click the file, choose <em>Open with</em>, then Chrome or Edge.</td></tr>
+      <tr><td>A blank page appears</td><td>Make sure JavaScript is allowed and that the file was extracted from the ZIP. Try opening it again in Chrome or Edge.</td></tr>
+      <tr><td>Reports print with extra headers or at the wrong size</td><td>In the print dialog, open More settings, turn off Headers and footers, set Paper size to Letter and Margins to Default, and turn on Background graphics.</td></tr>
+      <tr><td>A backup file will not restore</td><td>Make sure the file is a Reading Intervention Manager backup (.json) and has not been edited. The message on screen explains what is wrong. Try an earlier backup.</td></tr>
+      <tr><td>Records disappear every time I sign out</td><td>Some managed computers clear browser data on sign-out. Restore your backup at the start of each session and download a new one before signing out, or ask your IT team.</td></tr>
+    </table>
+
+    <h2>22. Privacy</h2>
+    <ul>
+      <li>All records stay on your computer, in your browser. There are no accounts and no cloud storage.</li>
+      <li>The application makes no network connections, and contains no analytics, tracking, advertising or third-party services.</li>
+      <li>Backup files and CSV exports are saved where you choose, and contain the information you entered. Store and share them according to your school's policies.</li>
+      <li>The application does not make claims about compliance with any privacy law or regulation. You are responsible for following your school or district's policies for student information.</li>
+    </ul>
+
+    <h2>23. Keyboard use and accessibility</h2>
+    <ul>
+      <li>Every control can be reached with <span class="key">Tab</span> and activated with <span class="key">Enter</span> or <span class="key">Space</span>. A visible outline shows where you are.</li>
+      <li><span class="key">Esc</span> closes dialogs and menus. Focus returns to where you were.</li>
+      <li><span class="key">Ctrl</span> + <span class="key">Enter</span> saves the session form.</li>
+      <li>Status information always uses text labels as well as color. Browser zoom (<span class="key">Ctrl</span> + <span class="key">+</span>) enlarges everything.</li>
+    </ul>
+    <p class="small" style="margin-top: 18pt">Reading Intervention Manager version {{VERSION}}. See PRIVACY-AND-LICENSE.txt for license terms and third-party notices.</p>
+  </body>
+</html>

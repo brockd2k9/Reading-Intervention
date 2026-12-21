@@ -1,10 +1,10 @@
 // Builds the customer download from build/index.html (run `npm run build` first; `npm run package` does everything).
 //
 // Output:
-//   dist/Reading-Intervention-Manager/
+//   dist/v<version>/Reading-Intervention-Manager/
 //     ReadingInterventionManager.html  START-HERE.pdf  USER-GUIDE.pdf  README.txt
 //     PRIVACY-AND-LICENSE.txt  SAMPLE-DATA.json  CHANGELOG.txt
-//   dist/Reading-Intervention-Manager-v<version>.zip
+//   dist/v<version>/Reading-Intervention-Manager-v<version>.zip
 //
 // Needs Chromium via Playwright (for PDFs and user-guide screenshots) and the `zip` command.
 import { createRequire } from 'module';
@@ -226,6 +226,39 @@ async function takeScreenshots(context) {
   shots.plan = await shot('plans/sample-plan-marcus');
   shots.progress = await shot('progress?student=sample-student-theo');
   shots.reports = await shot('reports?type=student&student=sample-student-marcus');
+
+  // Assessment Importer: recognize a blank (synthetic) phonics check, then grade a scanned copy.
+  const FX = path.join(root, 'e2e/fixtures');
+  const choose = async (file) => {
+    await page.goto(`${url}#/importer`);
+    await page.getByLabel('Choose an assessment file').setInputFiles(path.join(FX, file));
+    await page.getByText('What is this document?').waitFor({ timeout: 20000 });
+  };
+  await choose('phonics-blank.pdf');
+  await page.getByText('A blank assessment', { exact: true }).click();
+  await page.getByRole('button', { name: 'Recognize structure' }).click();
+  await page.getByRole('heading', { name: 'Review the recognized template' }).waitFor({ timeout: 60000 });
+  for (const [k, v] of Object.entries({ 1: 'cat', 2: 'dog', 3: 'sun', 4: 'map' })) {
+    const i = page.getByLabel(`Question ${k} correct answer`);
+    await i.fill(v);
+    await i.blur();
+  }
+  for (const [k, v] of Object.entries({ 5: 'A', 6: 'A', 7: 'B', 8: 'A' })) await page.getByLabel(`Question ${k} correct choice`).selectOption(v);
+  await dismissToasts();
+  await page.waitForTimeout(500);
+  shots.template = await page.screenshot({ type: 'jpeg', quality: 82 });
+  await page.getByRole('button', { name: 'Save template' }).first().click();
+  await page.waitForURL(/importer\?tab=templates/);
+  await choose('phonics-completed-scan.pdf');
+  await page.getByText('A completed student assessment', { exact: true }).click();
+  await page.locator('#imp-template').waitFor();
+  await page.waitForTimeout(1500);
+  if (!(await page.locator('#imp-template').inputValue())) await page.locator('#imp-template').selectOption({ index: 1 });
+  await page.getByRole('button', { name: 'Read and grade' }).click();
+  await page.getByRole('button', { name: 'Finalize and save' }).waitFor({ timeout: 180000 });
+  await dismissToasts();
+  await page.waitForTimeout(500);
+  shots.grading = await page.screenshot({ type: 'jpeg', quality: 82 });
   await page.close();
   log(`screenshots taken (${Object.keys(shots).length})`);
   return shots;

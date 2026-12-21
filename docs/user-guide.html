@@ -11,7 +11,7 @@
   <body>
     <p class="eyebrow">Version {{VERSION}}</p>
     <h1>Reading Intervention Manager<br />User Guide</h1>
-    <p class="lede">An offline application for organizing reading intervention records: students, assessments, phonics skills, intervention plans, session logs, reading groups, progress monitoring and printable reports.</p>
+    <p class="lede">An offline application for organizing reading intervention records: students, assessments, phonics skills, intervention plans, session logs, reading groups, progress monitoring and printable reports. Version 1.1 adds the Assessment Importer, which turns PDF assessments into templates and grades completed copies for your review.</p>
     <hr class="rule" />
 
     <h3>Contents</h3>
@@ -32,6 +32,7 @@
       <li>Reading groups</li>
       <li>Progress monitoring</li>
       <li>Reports and printing</li>
+      <li>Assessment Importer (new in 1.1)</li>
       <li>Resources</li>
       <li>Settings</li>
       <li>Backups, restoring and exports</li>
@@ -160,7 +161,7 @@
     <figure>{{SHOT:progress}}<figcaption>Progress monitoring for one student.</figcaption></figure>
 
     <h2>16. Reports and printing</h2>
-    <p>Open <strong>Reports</strong> and choose one of eight reports:</p>
+    <p>Open <strong>Reports</strong> and choose one of fourteen reports. The last six use results saved with the Assessment Importer (chapter 17).</p>
     <table>
       <tr><th style="width: 36%">Report</th><th>Contents</th></tr>
       <tr><td>Individual student reading report</td><td>Profile, plans and goals, fluency, phonics, comprehension, sessions, observations and next steps</td></tr>
@@ -171,25 +172,80 @@
       <tr><td>Intervention plan report</td><td>The plan with goals and progress records</td></tr>
       <tr><td>Reading group report</td><td>A group roster with attendance, or the weekly schedule for all groups</td></tr>
       <tr><td>Assessment history report</td><td>Every assessment for a student with detailed results</td></tr>
+      <tr><td>Imported assessment report</td><td>One imported result: total, percent, sections and tasks, and how answers were graded</td></tr>
+      <tr><td>Question-level grading report</td><td>Every answer, the answer key, the points, and whether it was graded automatically or by you</td></tr>
+      <tr><td>Phonics assessment report</td><td>Imported phonics results across the 13 phonics skill sets, first and latest</td></tr>
+      <tr><td>Spelling assessment report</td><td>Spelling results over time and the words to practise</td></tr>
+      <tr><td>Assessment comparison report</td><td>Attempts of the same assessment side by side, with the form of each</td></tr>
+      <tr><td>Student progress report</td><td>First and most recent imported result for each assessment</td></tr>
     </table>
     <p>Choose the student, plan or group and an optional date range. Choose whether to include progress graphs, notes, your name and your school name (set these in Settings &gt; General). A print preview appears below the options.</p>
     <p>Click <strong>Print or save as PDF</strong>. In the print dialog, choose a printer, or choose <strong>Save as PDF</strong> as the destination to create a PDF file. Reports are laid out for US Letter paper with page numbers and the date generated. For the cleanest result, open <em>More settings</em> and turn off <em>Headers and footers</em>.</p>
     <figure>{{SHOT:reports}}<figcaption>Choosing a report.</figcaption></figure>
 
-    <h2>17. Resources</h2>
+    <h2>17. Assessment Importer</h2>
+    <p>The Assessment Importer reads PDF assessments on this computer. Use it to turn a blank assessment into a reusable <strong>template</strong>, and then to <strong>grade completed copies</strong> with that template. Open <strong>Assessment Importer</strong> in the sidebar and drag a PDF onto the page, or click <em>Browse for a file</em>. PNG and JPEG scans also work.</p>
+    <div class="box">
+      <p><strong>Private and offline.</strong> Documents are read inside your browser by a PDF reader and text-recognition engine built into the application file. Nothing is uploaded. An imported PDF is discarded after processing unless you choose to keep a copy.</p>
+    </div>
+
+    <h3>Create a template from a blank assessment</h3>
+    <ol class="steps">
+      <li>Choose the blank PDF and select <em>A blank assessment</em>, then <em>Recognize structure</em>.</li>
+      <li>The review screen shows the page beside everything that was found: the title, assessment type, form (for example Form A), sections, phonics skill sets, tasks, questions, points and answer spaces. Items the importer is unsure of are highlighted and labelled <em>Please confirm</em> or <em>Check this</em>.</li>
+      <li>Correct anything that is wrong. You can rename, reorder, add and delete sections and questions, change a question's type and points, link a section to one of the 13 phonics skill sets or a custom category, and add instructions.</li>
+      <li>Enter the answer key. The importer uses an answer key only if one is printed in the document or you enter it; it never invents one. Questions without a key are scored by you. For spelling you can list alternative spellings and choose whether capitals and punctuation count; number answers can allow a tolerance; written answers can have a rubric.</li>
+      <li>Check the scoring rules (partial credit, how unanswered questions count, percentage rounding), then click <strong>Save template</strong>. Nothing is saved before this.</li>
+    </ol>
+    <figure>{{SHOT:template}}<figcaption>Reviewing a recognized template beside the page.</figcaption></figure>
+
+    <h3>Grade a completed copy</h3>
+    <ol class="steps">
+      <li>Choose the student's completed PDF and select <em>A completed student assessment</em>. Templates are listed by how closely they match the copy; check that the form is the same.</li>
+      <li>Click <em>Read and grade</em>. Typed answers and filled-in PDF forms are read exactly. Scans and handwriting are read with text recognition; circled, ticked or shaded choices are detected, and rotated or slightly crooked pages are straightened. A scanned page takes a few seconds; you can cancel at any time.</li>
+      <li>Choose the <strong>student</strong>. The name on the paper is shown with possible matches, but the student is never chosen for you. Check the date.</li>
+      <li>Review the answers. Each one shows the image of the answer area, what was read, an estimated confidence, the answer key and the proposed score. Answers marked <strong>Needs review</strong> must be resolved: <em>Accept</em>, <em>Correct the answer</em>, <em>Mark correct</em>, <em>Mark incorrect</em>, give a partial score, mark it unanswered, or skip it.</li>
+      <li>Click <strong>Finalize and save</strong>. The result is added to the student's history. It never replaces an earlier result.</li>
+    </ol>
+    <figure>{{SHOT:grading}}<figcaption>Reviewing a graded copy. Uncertain answers must be checked before saving.</figcaption></figure>
+    <p>What is graded automatically: answers typed into a PDF or form that match (or clearly do not match) the key, and answers read from a scan that match the key with a confidence above your threshold (Settings &gt; Assessment Importer). An answer read from a scan that does <em>not</em> match the key is never marked wrong automatically, because it may have been misread. Written answers and oral items are always scored by you.</p>
+    <div class="box warn">
+      <p><strong>Handwriting recognition is an estimate.</strong> Neat printing in pen on a straight, clean scan reads best. Faint pencil, joined-up writing, crossings-out and shadows are often misread. Check every answer marked Needs review, and look over automatic results too.</p>
+    </div>
+
+    <h3>After saving</h3>
+    <ul>
+      <li>Open the result from the student's Assessments tab to see section, task and question-level results. Use <strong>Adjust scores</strong> to change a score later; the result is marked as adjusted.</li>
+      <li>After a phonics assessment you may be offered a <strong>Skill Tracker update</strong>. Every skill starts at <em>Don't change</em>; statuses change only if you choose one. You can turn the offer off in Settings.</li>
+      <li>Different forms of an assessment (Form A, Form B) are never assumed to be equally difficult. Comparisons and reports show the form of every result.</li>
+    </ul>
+
+    <h3>Template library</h3>
+    <p>The <strong>Templates</strong> tab lists your templates. From there you can grade a copy, edit, duplicate, export a template file to share with a colleague, import a template file, archive, or delete. A template that has saved results cannot be deleted (it explains those results); archive it instead. Templates contain no student information and are included in backups.</p>
+
+    <h3>Tips for good results</h3>
+    <ul>
+      <li>Import the original PDF of the blank assessment when you can, rather than a scan of it.</li>
+      <li>Scan completed copies at 300 dpi in grayscale or black and white, one student per PDF, with pages in order and upright.</li>
+      <li>Ask students to write inside the answer spaces and to circle choices clearly.</li>
+      <li>Use <em>Settings &gt; Assessment Importer &gt; Test document engines</em> to check that importing works in your browser.</li>
+    </ul>
+
+    <h2>18. Resources</h2>
     <p>Keep a library of reading passages, activities, intervention strategies, notes, teaching resources and links, each with a category and tags. Search and filter by type and category. Add only materials you have the right to use. Links open in your browser only when you click them; the application itself never connects to the internet.</p>
 
-    <h2>18. Settings</h2>
+    <h2>19. Settings</h2>
     <table>
       <tr><th style="width: 26%">Tab</th><th>What you can change</th></tr>
       <tr><td>General</td><td>Your name, school or organization, academic year, default grade, theme (Light, Dark or Match computer), date format, goal update and backup reminders, and the welcome tour</td></tr>
       <tr><td>Assessments &amp; scoring</td><td>Rating scale labels, custom assessment types, benchmarks, grade levels and reading concern options</td></tr>
+      <tr><td>Assessment Importer</td><td>Confidence needed for automatic grading, reviewing every scanned answer, keeping copies of imported PDFs, the page limit, day-first dates, Skill Tracker offers, deleting stored documents, and a test of the document engines</td></tr>
       <tr><td>Reports</td><td>Default report options and a footer note</td></tr>
       <tr><td>Data &amp; backups</td><td>Storage status, backups, restore, CSV exports, sample data and clearing all data</td></tr>
       <tr><td>Privacy</td><td>How the application handles information</td></tr>
     </table>
 
-    <h2>19. Backups, restoring and exports</h2>
+    <h2>20. Backups, restoring and exports</h2>
     <h3>Download a backup</h3>
     <p>Settings &gt; Data &amp; backups &gt; <strong>Download backup file</strong> saves a file named like <code>RIM-Backup-2026-09-15-1530.json</code> to your Downloads folder. It contains every student, assessment, skill record, plan, session, group, resource, custom setting and preference. Tick <em>Leave out sample data</em> to exclude sample records. Move the file to a safe location approved by your school, such as an encrypted or school-managed drive.</p>
     <h3>Restore from a backup</h3>
@@ -207,7 +263,7 @@
     <h3>Clear all data</h3>
     <p>Clear all data permanently removes every record from this browser. You can keep your settings. It asks you to type <code>DELETE ALL</code> to confirm. Download a backup first.</p>
 
-    <h2>20. Moving to a new computer or browser</h2>
+    <h2>21. Moving to a new computer or browser</h2>
     <ol>
       <li>On the old computer, download a backup file.</li>
       <li>Copy the application folder and the backup file to the new computer, for example with a school-approved drive.</li>
@@ -215,7 +271,7 @@
       <li>Skip the welcome tour, go to Settings &gt; Data &amp; backups and restore the backup.</li>
     </ol>
 
-    <h2>21. Troubleshooting</h2>
+    <h2>22. Troubleshooting</h2>
     <table>
       <tr><th style="width: 34%">Problem</th><th>What to do</th></tr>
       <tr><td>My records are missing</td><td>Open the application in the same browser and profile you used before. Do not use a private or incognito window. If browser data was cleared, the application may offer a recovery copy when it opens; otherwise restore your most recent backup.</td></tr>
@@ -224,18 +280,22 @@
       <tr><td>A blank page appears</td><td>Make sure JavaScript is allowed and that the file was extracted from the ZIP. Try opening it again in Chrome or Edge.</td></tr>
       <tr><td>Reports print with extra headers or at the wrong size</td><td>In the print dialog, open More settings, turn off Headers and footers, set Paper size to Letter and Margins to Default, and turn on Background graphics.</td></tr>
       <tr><td>A backup file will not restore</td><td>Make sure the file is a Reading Intervention Manager backup (.json) and has not been edited. The message on screen explains what is wrong. Try an earlier backup.</td></tr>
+      <tr><td>The importer found the wrong structure</td><td>Correct it on the review screen before saving. PDFs created from a word processor are recognized best; scanned blank forms need more checking.</td></tr>
+      <tr><td>Many answers need review on a scan</td><td>Rescan at 300 dpi in grayscale with the page straight and no shadows. Typed and filled-in PDFs are read exactly.</td></tr>
+      <tr><td>"Test document engines" fails</td><td>Use the latest Chrome or Edge. Some managed computers block parts of the browser the importer needs; the rest of the application still works.</td></tr>
       <tr><td>Records disappear every time I sign out</td><td>Some managed computers clear browser data on sign-out. Restore your backup at the start of each session and download a new one before signing out, or ask your IT team.</td></tr>
     </table>
 
-    <h2>22. Privacy</h2>
+    <h2>23. Privacy</h2>
     <ul>
       <li>All records stay on your computer, in your browser. There are no accounts and no cloud storage.</li>
       <li>The application makes no network connections, and contains no analytics, tracking, advertising or third-party services.</li>
+      <li>Imported PDFs and scans are read on your computer and are never uploaded. They are discarded after processing unless you choose to keep a copy. Kept copies stay in this browser, are not included in backups, and can be deleted in Settings &gt; Assessment Importer.</li>
       <li>Backup files and CSV exports are saved where you choose, and contain the information you entered. Store and share them according to your school's policies.</li>
       <li>The application does not make claims about compliance with any privacy law or regulation. You are responsible for following your school or district's policies for student information.</li>
     </ul>
 
-    <h2>23. Keyboard use and accessibility</h2>
+    <h2>24. Keyboard use and accessibility</h2>
     <ul>
       <li>Every control can be reached with <span class="key">Tab</span> and activated with <span class="key">Enter</span> or <span class="key">Space</span>. A visible outline shows where you are.</li>
       <li><span class="key">Esc</span> closes dialogs and menus. Focus returns to where you were.</li>

@@ -22,6 +22,7 @@ This file is for developers. Customers never need Node.js or any build tools. Th
 - **Single file**: `vite-plugin-singlefile` inlines every script, stylesheet and font into `build/index.html`, with `removeViteModuleLoader` enabled and `assetsInlineLimit` set very high. The output makes no external requests. `scripts/package.mjs` rejects any build that references a remote resource.
 - **Content Security Policy** (in `index.html`): `connect-src 'none'`, `frame-src 'none'`, `object-src 'none'`. Images and fonts load only from `self`, `data:` and `blob:`. This blocks network access even if a future change tried to add it.
 - **Routing**: a hash router (`src/app/router.ts`, URLs like `#/students/<id>?tab=skills`). It works on `file://` and survives reloads.
+- **Document engines (1.1)**: PDF.js (legacy build) and Tesseract.js run fully offline. `scripts/embedded-assets.mjs` (a Vite plugin) embeds their workers, wasm decoders, PDF standard fonts, the Tesseract core and the English `best_int` traineddata as inert `<script type="text/plain">` / `application/octet-stream` blocks (`id="rim-asset-…"`). `src/lib/importer/engines.ts` turns them into blob URLs at run time. This is why the 1.1 HTML is about 12.7 MB instead of about 1.5 MB.
 
 ### Source layout
 
@@ -49,11 +50,37 @@ src/
     sample.ts           five fictional students, with dates relative to today
     exports.ts, csv.ts  CSV exports (BOM, CRLF, formula-injection guard)
   components/           ui.tsx (design system), domain.tsx, charts.tsx
-  pages/                one folder per section; reports/reportDocs.tsx holds the 8 printable reports
+    importer/           Smart Assessment Importer (1.1), framework-free
+      types.ts          ImportTemplate, ImportedDetails, review statuses
+      engines.ts        PDF.js + Tesseract loaders from embedded blocks; nothing is fetched
+      document.ts       PDF / image sources, page-normalized coordinates
+      analyze.ts        page-by-page text or OCR, orientation check, progress, cancellation
+      layout.ts         lines and answer blanks from text runs or OCR words
+      imageprep.ts      contrast, speck removal, skew estimation
+      recognize.ts      draft template from a blank assessment (every element has a certainty)
+      extract.ts        reads a completed copy: typed text, form fields, handwriting, marks
+      grading.ts        pure grading and calculations (no key = teacher scores it)
+      skillSets.ts      the 13 phonics skill sets
+      store.ts          template library, stored documents, saving results as Assessments
+      selftest.ts       "Test document engines"
+  pages/                one folder per section; reports/reportDocs.tsx holds the 8 v1.0 printable
+                        reports, reports/importedReports.tsx the 6 importer reports;
+                        importer/ holds the importer screens (library, template editor, grading review)
 docs/                   customer documents (HTML for the PDFs, and TXT templates)
-scripts/package.mjs     builds dist/
-tests/                  Vitest unit and data tests
-e2e/                    run-e2e.mjs (E2E suite) and screens.mjs (screenshot helper)
+scripts/package.mjs     builds dist/v<version>/
+scripts/embedded-assets.mjs  embeds the offline document engines into the HTML
+tests/                  Vitest unit and data tests; tests/importer/ runs the real PDF.js and
+                        Tesseract in Node (@napi-rs/canvas) against generated PDFs
+e2e/                    run-e2e.mjs (E2E suite) and screens.mjs (screenshot helper);
+                        e2e/fixtures/ holds synthetic assessment PDFs (fictional content only)
+```
+
+The E2E fixture PDFs are regenerated with
+`RIM_FIXTURES_OUT=e2e/fixtures npx vitest run tests/importer/fixtures.gen.test.ts`.
+"Handwriting" in them is a handwriting-style font, and "scans" are rendered images with noise,
+skew and rotation. They are synthetic; no real student work is in the repository.
+
+```
 ```
 
 ### Data model rules
@@ -63,6 +90,9 @@ e2e/                    run-e2e.mjs (E2E suite) and screens.mjs (screenshot help
 - **Built-in templates and skills live in code**, so they can be improved in later versions without migrations. Only custom templates, benchmarks, skill categories and skills are stored. Hidden built-in skills are kept in settings.
 - **Sample records** have `isSample: true`. Removing sample data deletes only flagged records and cleans group memberships.
 - **Deleting a student** is allowed only after archiving and cascades to all of that student's records. Templates and skills in use cannot be deleted.
+- **Imported results (1.1)** are normal `Assessment` records with an `imported` block (question-level detail and a snapshot of the template). Each import template has a linked `AssessmentTemplate` with id `imp-<templateId>` (one score field per section plus `total`), so history, charts and the v1.0 reports keep working.
+- **Importer safety rules** are enforced in code, not only in the UI: a result cannot be finalized while any item is `uncertain`; an OCR read that disagrees with the key is always `uncertain`; auto-accept uses the stricter of the template's and the settings' threshold; no key means the teacher scores it; skill statuses change only when the teacher ticks them.
+- **Database version 2** adds `importTemplates` (included in backups) and `importDocuments` (stored source PDFs, never included in backups). Version 1.0 backups still validate and restore.
 
 ## Storage strategy (and what was verified)
 
@@ -116,7 +146,7 @@ Charts in reports use a fixed width with animation off, so the first print frame
 ## Release checklist
 
 1. `npm run package`. It stops on any typecheck, test, self-containment, sample-data validation, console-error, network-request or folder-content problem.
-2. `npm run e2e dist/Reading-Intervention-Manager/ReadingInterventionManager.html`.
+2. `npm run e2e dist/v<version>/Reading-Intervention-Manager/ReadingInterventionManager.html`.
 3. Manual pass on real **Windows + Chrome**, **Windows + Edge** and **macOS + Chrome**:
    - open by double-click / Open with;
    - complete onboarding with sample data;
@@ -126,7 +156,8 @@ Charts in reports use a fixed width with animation off, so the first print frame
    - download a backup, clear all data, then restore it;
    - export a CSV and open it in Excel.
 4. Update `docs/CHANGELOG.txt`, the `version` in `package.json` (used for document and ZIP names) and `APP_VERSION` in `src/lib/backup.ts` (shown in the app and written into backups). Keep them the same.
-5. Upload `dist/Reading-Intervention-Manager-v<version>.zip`.
+5. Run the E2E suite against the packaged HTML and check the new screenshots in the USER-GUIDE.pdf.
+6. Upload `dist/v<version>/Reading-Intervention-Manager-v<version>.zip`. Never rebuild into an earlier version's folder; `scripts/package.mjs` refuses to package 1.0.0, so the 1.0 release in `dist/` stays as shipped.
 
 ## Conventions
 

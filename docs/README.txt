@@ -5,6 +5,8 @@ Version {{VERSION}}
 An offline application for organizing reading intervention records:
 students, assessments, phonics skills, intervention plans, session
 logs, reading groups, progress monitoring and printable reports.
+Version 1.1 adds the Assessment Importer, which turns PDF assessments
+into templates and grades completed copies for your review.
 
 For the full guide, open USER-GUIDE.pdf. For a one-page introduction,
 open START-HERE.pdf.
@@ -55,6 +57,34 @@ WORKING OFFLINE
 The application is a single self-contained file. It loads nothing from
 the internet and works with no connection at all. It never sends your
 information anywhere.
+
+
+ASSESSMENT IMPORTER (NEW IN 1.1)
+----------------------------------------------------------------------
+Open "Assessment Importer" in the sidebar and drop in a PDF.
+
+  1. A blank assessment: the importer recognizes the title, sections,
+     questions, points and answer spaces. Check them beside the page,
+     add or correct the answer key, and save the template.
+  2. A completed copy: choose the matching template. The importer reads
+     the name, date and answers (typed, form fields, scans or
+     handwriting) and proposes scores. Review every answer marked
+     "Needs review", choose the student, and save.
+
+Good to know:
+  - Everything is processed on this computer. Nothing is uploaded.
+  - Handwriting recognition is an estimate. Uncertain answers must be
+    reviewed before a result can be saved, and the student is always
+    chosen by you.
+  - Answer keys are never invented: a question without a key is scored
+    by you. Written answers are always scored by you.
+  - For scans, use 300 dpi, keep pages straight, and scan each student
+    as a separate PDF. Up to 20 pages per document are processed by
+    default (Settings > Assessment Importer).
+  - Uploaded PDFs are not kept unless you choose to keep a copy. Kept
+    copies are not included in backups.
+  - Use Settings > Assessment Importer > Test document engines to check
+    that the PDF reader and text recognition work in your browser.
 
 
 WHERE YOUR RECORDS ARE KEPT
@@ -118,6 +148,23 @@ Reports print with extra headers or the wrong size
   Paper size Letter, Margins Default, turn on Background graphics.
   Choose "Save as PDF" as the destination to create a PDF.
 
+The importer finds the wrong structure or misses questions
+  Correct it on the review screen before saving: rename, add, delete
+  or reorder sections and questions and change the points. PDFs made
+  from a word processor work best; scans of blank forms are read with
+  text recognition and need more checking.
+
+Many answers are marked "Needs review" on a scan
+  Rescan at 300 dpi in grayscale, keep the page straight and avoid
+  shadows. Faint pencil and joined-up handwriting are hard to read;
+  correct those answers yourself. Typed or filled-in PDFs are read
+  exactly.
+
+Importing a large document is slow
+  Text recognition runs on this computer and takes a few seconds per
+  scanned page. Close other tabs, import one student per PDF, and use
+  Cancel if you need to stop.
+
 A backup will not restore
   Use an unedited Reading Intervention Manager backup (.json). The
   on-screen message explains the problem. Try an earlier backup.
@@ -131,7 +178,8 @@ Records disappear when I sign out of a school computer
 PRIVACY
 ----------------------------------------------------------------------
 No accounts, no cloud, no analytics, no tracking and no network
-connections. All records stay in your browser on your computer. Follow
+connections. All records stay in your browser on your computer.
+Imported documents are read on your computer and are not uploaded. Follow
 your school or district's policies for student information; the
 application makes no claims of compliance with any privacy law or
 regulation. See PRIVACY-AND-LICENSE.txt.

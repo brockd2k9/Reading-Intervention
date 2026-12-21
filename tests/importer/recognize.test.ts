@@ -214,4 +214,15 @@ describe('structure recognition from a text PDF', () => {
     expect(task).toBeDefined();
     expect(t.questions.filter((q) => q.taskId === task!.id).map((q) => q.label)).toEqual(['2a', '2b']);
   });
+
+  it('keeps the Date field on its own line when a score blank sits just below it', async () => {
+    const r = await recognize(
+      pdf(page([['Phonics Skills Check', 20, true, 200], 'Name: ____________________   Date: ______________', ['Skill Set 3: VC and CVC   Score: ____ / 4', 13, true], '1. Write the word: cat   ____________________'])),
+    );
+    const name = r.template.formLabels.find((f) => f.key === 'name')!.region;
+    const date = r.template.formLabels.find((f) => f.key === 'date')!.region;
+    expect(Math.abs(date.y - name.y)).toBeLessThan(0.005);
+    expect(date.w).toBeGreaterThan(0.1);
+    expect(r.template.sections[0].statedMax).toBe(4);
+  });
 });

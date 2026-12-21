@@ -1,4 +1,5 @@
 import type { Assessment, AssessmentTemplate, RatingScale } from '../../lib/types';
+import { formLabel } from '../../lib/importer/store';
 import { formatDuration, isScore, scorePercent, wordsPerMinute } from '../../lib/calc';
 
 export interface SummaryItem {
@@ -53,7 +54,7 @@ export function assessmentSummaryItems(
 export function assessmentHeadline(a: Assessment, t: AssessmentTemplate | undefined, scale: (id: string) => RatingScale): string {
   if (a.imported) {
     const x = a.imported.totals;
-    return `${x.score}/${x.max}${x.percent !== null ? ` (${x.percent}%)` : ''}${a.imported.form ? ` · Form ${a.imported.form}` : ''}`;
+    return `${x.score}/${x.max}${x.percent !== null ? ` (${x.percent}%)` : ''}${a.imported.form ? ` · ${formLabel(a.imported.form)}` : ''}`;
   }
   if (a.category === 'fluency' && a.fluency) {
     const f = a.fluency;

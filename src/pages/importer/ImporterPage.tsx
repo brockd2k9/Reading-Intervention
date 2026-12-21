@@ -30,6 +30,7 @@ import { rankTemplates } from '../../lib/importer/extract';
 import {
   TYPE_LABELS,
   deleteImportTemplate,
+  templateResultCount,
   duplicateImportTemplate,
   exportTemplatesJson,
   parseTemplatesJson,
@@ -420,6 +421,19 @@ function TemplateLibrary({ templates }: { templates: ImportTemplate[] | undefine
   if (!templates) return <Spinner />;
 
   const onDelete = async (t: ImportTemplate) => {
+    const inUse = await templateResultCount(t.id);
+    if (inUse > 0) {
+      const archive = await confirm({
+        title: `“${t.name}” cannot be deleted`,
+        confirmLabel: t.archived ? 'OK' : 'Archive instead',
+        message: `${inUse} saved result${inUse === 1 ? ' uses' : 's use'} this template, so it is kept to explain those results. Archive it to hide it from the list; it can be restored at any time.`,
+      });
+      if (archive && !t.archived) {
+        await setTemplateArchived(t.id, true);
+        toast('Template archived');
+      }
+      return;
+    }
     const ok = await confirm({ title: `Delete “${t.name}”?`, tone: 'danger', confirmLabel: 'Delete template', message: 'The template and any stored copy of its blank PDF will be removed. Saved student results are not affected.' });
     if (!ok) return;
     const r = await deleteImportTemplate(t.id);

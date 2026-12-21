@@ -2,6 +2,7 @@
 // Every number is taken from the teacher-reviewed records; nothing is estimated.
 
 import type { ReactNode } from 'react';
+import { formLabel } from '../../lib/importer/store';
 import type { AppSettings, Assessment } from '../../lib/types';
 import type { GradedItem, ImportedDetails } from '../../lib/importer/types';
 import { useSettings } from '../../app/context';
@@ -186,7 +187,7 @@ export function PhonicsAssessmentReport({ data, opts, settings }: { data: Studen
               <SmallTable
                 head={['Date', 'Assessment', 'Section', 'Score', 'Percent']}
                 align={['left', 'left', 'left', 'right', 'right']}
-                rows={custom.map(({ a, s }) => [fmt(a.date), a.imported.templateName + (a.imported.form ? ` (Form ${a.imported.form})` : ''), s.category ? `${s.name} · ${s.category}` : s.name, sc(s.score, s.max), pct(s.percent)])}
+                rows={custom.map(({ a, s }) => [fmt(a.date), a.imported.templateName + (a.imported.form ? ` (${formLabel(a.imported.form)})` : ''), s.category ? `${s.name} · ${s.category}` : s.name, sc(s.score, s.max), pct(s.percent)])}
               />
             </RSection>
           )}
@@ -259,7 +260,7 @@ export function SpellingAssessmentReport({ data, opts, settings }: { data: Stude
               <div key={a.id} className="mb-3">
                 <p className="mb-1 text-[12px] font-semibold text-[#24364B]">
                   {fmt(a.date)} · {a.imported.templateName}
-                  {a.imported.form ? ` (Form ${a.imported.form})` : ''}
+                  {a.imported.form ? ` (${formLabel(a.imported.form)})` : ''}
                 </p>
                 <SectionTable d={a.imported} />
               </div>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { formLabel } from '../../lib/importer/store';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   BookOpen,
@@ -120,7 +121,9 @@ export function ReportsPage({ query }: { query: URLSearchParams }) {
   const importedList = sd ? importedOf(sd) : [];
   const importedTemplates = [...new Map(importedList.map((a) => [a.imported.importTemplateId, a.imported.templateName])).entries()];
   const chosenImported = importedList.find((a) => a.id === assessmentId) ?? importedList[importedList.length - 1];
-  const chosenTemplate = importedTemplates.some(([id]) => id === itemplateId) ? itemplateId : (chosenImported?.imported.importTemplateId ?? '');
+  // Default comparison: the most recently used assessment that has at least two results.
+  const comparable = [...importedList].reverse().find((a) => importedList.filter((b) => b.imported.importTemplateId === a.imported.importTemplateId).length >= 2);
+  const chosenTemplate = importedTemplates.some(([id]) => id === itemplateId) ? itemplateId : ((comparable ?? chosenImported)?.imported.importTemplateId ?? '');
   const reportOpts: ReportOptions = { ...opts, from: from || undefined, to: to || undefined };
 
   const docTitle = useMemo(() => {
@@ -233,7 +236,7 @@ export function ReportsPage({ query }: { query: URLSearchParams }) {
                     {[...importedList].reverse().map((a) => (
                       <option key={a.id} value={a.id}>
                         {a.date} · {a.imported.templateName}
-                        {a.imported.form ? ` (Form ${a.imported.form})` : ''} · {a.imported.totals.score}/{a.imported.totals.max}
+                        {a.imported.form ? ` (${formLabel(a.imported.form)})` : ''} · {a.imported.totals.score}/{a.imported.totals.max}
                       </option>
                     ))}
                   </Select>

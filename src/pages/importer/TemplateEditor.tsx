@@ -11,7 +11,7 @@ import { parseAccepted } from '../../lib/importer/recognize';
 import { TYPE_LABELS, saveImportTemplate, sectionMax, storeDocument, templateMax, validateTemplate } from '../../lib/importer/store';
 import { openDocument } from '../../lib/importer/document';
 import { canvasToDataUrl, releaseCanvas } from '../../lib/importer/analyze';
-import { setTemplateDraft, useImportSession, type TemplateDraft } from './session';
+import { clearFile, setTemplateDraft, useImportSession, type TemplateDraft } from './session';
 import { CertaintyBadge, PagePreview, type Highlight } from './parts';
 
 export const KIND_LABELS: Record<QuestionKind, string> = {
@@ -180,7 +180,10 @@ function TemplateEditor({ draft, isNew }: { draft: TemplateDraft; isNew: boolean
         rec2 = { ...t, sourceDocumentId: doc.id };
       }
       await saveImportTemplate(rec2);
-      if (isNew) setTemplateDraft(null);
+      if (isNew) {
+        setTemplateDraft(null);
+        clearFile(); // the processed PDF is no longer needed in memory
+      }
       toast(isNew ? 'Template saved' : 'Template updated');
       navigate('/importer?tab=templates');
     } catch (e) {
@@ -210,7 +213,10 @@ function TemplateEditor({ draft, isNew }: { draft: TemplateDraft; isNew: boolean
             <Button
               onClick={async () => {
                 if (isNew && !(await confirm({ title: 'Discard this template?', confirmLabel: 'Discard', tone: 'danger', message: 'The recognized structure will be lost. Nothing has been saved.' }))) return;
-                if (isNew) setTemplateDraft(null);
+                if (isNew) {
+                  setTemplateDraft(null);
+                  clearFile();
+                }
                 navigate(isNew ? '/importer' : '/importer?tab=templates');
               }}
             >

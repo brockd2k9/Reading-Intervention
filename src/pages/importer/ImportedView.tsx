@@ -6,7 +6,7 @@ import { useSettings, useUi } from '../../app/context';
 import type { Assessment } from '../../lib/types';
 import type { GradedItem, ImportedDetails } from '../../lib/importer/types';
 import { applyAction, calculate, type ReviewAction } from '../../lib/importer/grading';
-import { updateImportedItems } from '../../lib/importer/store';
+import { formLabel, updateImportedItems } from '../../lib/importer/store';
 import { skillSetName } from '../../lib/importer/skillSets';
 import { Badge, Button, Card, Input, Notice, cx } from '../../components/ui';
 import { OUTCOME_LABEL, StatusBadge } from './parts';
@@ -105,7 +105,7 @@ export function ImportedResultView({ a }: { a: Assessment }) {
         title={
           <span className="flex flex-wrap items-center gap-2">
             <FileScan size={16} aria-hidden /> {d.templateName}
-            {d.form && <Badge tone="navy">Form {d.form}</Badge>}
+            {d.form && <Badge tone="navy">{formLabel(d.form)}</Badge>}
             {d.adjustedAt && <Badge tone="amber">Adjusted {fmt(d.adjustedAt)}</Badge>}
           </span>
         }

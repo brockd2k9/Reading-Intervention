@@ -1,6 +1,60 @@
 READING INTERVENTION MANAGER - CHANGELOG
 ======================================================================
 
+Version 1.1.0 ({{DATE}})
+----------------------------------------------------------------------
+Adds the Assessment Importer. Everything from version 1.0 works as
+before, and existing records, backups and settings carry over.
+
+  - Assessment Importer (new section): drag in or browse for a PDF
+    (or a PNG/JPEG scan). Documents are read on this computer by a
+    built-in PDF reader and text-recognition engine; nothing is sent
+    over the internet.
+  - Blank assessments become templates: the importer finds the title,
+    assessment type, sections, phonics skill sets (1-13), tasks,
+    questions, maximum scores, answer spaces, multiple-choice options,
+    name/date/form labels and any printed answer key. Uncertain items
+    are highlighted beside the page, and nothing is saved until you
+    review and save the template.
+  - Template editor: rename, reorder, add and remove sections, tasks
+    and questions; change question types and points; enter answer keys
+    with alternative spellings, case and punctuation rules, numeric
+    tolerances and rubrics; choose scoring rules.
+  - Template library: grade a copy, edit, duplicate, archive, delete
+    (refused while results use it), and export/import templates as a
+    file to share with colleagues. Templates are kept separately from
+    student records.
+  - Completed copies are graded with a template: typed PDFs, fillable
+    PDF forms, scans and handwriting are read; circled, ticked and
+    shaded choices are detected; pages that are rotated or slightly
+    crooked are straightened.
+  - Teacher review before saving: every answer shows the image, what
+    was read, an estimated confidence, the answer key and the proposed
+    score. Answers the importer is unsure of are marked "Needs review"
+    and must be resolved before saving. You can accept, correct the
+    answer, mark correct or incorrect, give partial credit, mark
+    unanswered or skip.
+  - The student is never chosen automatically; similar names are
+    suggested. Written answers and oral items are always scored by
+    you. Answer keys are never invented.
+  - Results are added to the student's history (never overwriting an
+    earlier result) with section, task and question-level detail, the
+    form used, and how each answer was graded. Scores can be adjusted
+    later and are marked as adjusted.
+  - Optional Skill Tracker update after a phonics import. Statuses are
+    never changed automatically.
+  - New reports: Imported assessment, Question-level grading, Phonics
+    assessment (13 skill sets), Spelling assessment, Assessment
+    comparison (shows forms; forms are not assumed to be equivalent)
+    and Student progress.
+  - New assessment category: Spelling.
+  - Settings > Assessment Importer: confidence needed for automatic
+    grading, review every scanned answer, whether to keep copies of
+    PDFs, page limit, day-first dates, Skill Tracker offers, stored
+    document clean-up and an offline engine self-test.
+  - Backups now include assessment templates. Stored PDF copies are not
+    included in backups.
+
 Version 1.0.0 ({{DATE}})
 ----------------------------------------------------------------------
 First release.

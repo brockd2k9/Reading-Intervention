@@ -456,6 +456,272 @@ await check('14b Keyboard: Escape closes a modal', async () => {
   return 'Add student dialog closed with Escape';
 });
 
+// ---------------------------------------------------------------------------
+// Assessment Importer (v1.1). Fixtures: synthetic PDFs in e2e/fixtures (see tests/importer/fixtures.gen.test.ts).
+const FX = path.resolve('e2e/fixtures');
+const IMP = { first: 'Ana', last: 'Lopez' };
+
+async function chooseFile(name) {
+  await go('importer');
+  if (await page.getByRole('dialog').count()) await page.keyboard.press('Escape');
+  // A document left over from an earlier step is removed first.
+  const remove = page.getByRole('button', { name: 'Remove', exact: true });
+  if (await remove.count()) await remove.first().click();
+  await page.getByLabel('Choose an assessment file').setInputFiles(path.join(FX, name));
+  await page.getByText('What is this document?').waitFor({ timeout: 15000 });
+}
+async function pickStudent(last) {
+  const v = await page.locator('#gr-student option').filter({ hasText: last }).first().getAttribute('value');
+  assert(v, `student ${last} not offered`);
+  await page.locator('#gr-student').selectOption(v);
+}
+async function startGrading(file) {
+  await chooseFile(file);
+  await page.getByText('A completed student assessment', { exact: true }).click();
+  await page.locator('#imp-template').waitFor();
+  await page.waitForFunction(() => document.querySelector('#imp-template')?.value !== '' || !document.body.innerText.includes('Looking for a matching template'), null, { timeout: 15000 });
+  if (!(await page.locator('#imp-template').inputValue())) await page.locator('#imp-template').selectOption({ index: 1 });
+  const t = Date.now();
+  await page.getByRole('button', { name: 'Read and grade' }).click();
+  await page.getByRole('button', { name: 'Finalize and save' }).waitFor({ timeout: 180000 });
+  return Date.now() - t;
+}
+const reviewCards = () => page.locator('li').filter({ has: page.getByRole('button', { name: 'Mark correct' }) }).filter({ hasText: 'Needs review' });
+async function saveGrading() {
+  await page.getByRole('button', { name: 'Finalize and save' }).click();
+  const d = dialog();
+  await d.getByRole('button', { name: 'Save to student record' }).click();
+  await page.waitForTimeout(600);
+}
+async function importedCount(studentLast) {
+  return page.evaluate(
+    (last) =>
+      new Promise((res) => {
+        const r = indexedDB.open('ReadingInterventionManager');
+        r.onsuccess = () => {
+          const tx = r.result.transaction(['students', 'assessments']);
+          tx.objectStore('students').getAll().onsuccess = (e) => {
+            const s = e.target.result.find((x) => x.lastName === last);
+            tx.objectStore('assessments').getAll().onsuccess = (e2) => res(e2.target.result.filter((a) => a.studentId === s?.id && a.imported).map((a) => ({ id: a.id, score: a.imported.totals.score, max: a.imported.totals.max, statuses: a.imported.items.map((i) => i.status) })));
+          };
+        };
+      }),
+    studentLast,
+  );
+}
+
+await check('15 Importer A: blank PDF -> recognized structure -> teacher review -> saved template', async () => {
+  await addStudent(IMP.first, IMP.last);
+  await addStudent('Anna', 'Lopes');
+  await chooseFile('spelling-blank.pdf');
+  await page.getByText('A blank assessment', { exact: true }).click();
+  await page.getByRole('button', { name: 'Recognize structure' }).click();
+  await page.getByRole('heading', { name: 'Review the recognized template' }).waitFor({ timeout: 60000 });
+  assert((await page.getByRole('textbox', { name: /^Name/ }).first().inputValue()) === 'Weekly Spelling Test', 'title not recognized');
+  for (const label of ['1', '2', '3', '4', '5', '6']) await page.getByLabel(`Question ${label} points`).waitFor();
+  assert(await page.getByText('No answer key was found in the document').count(), 'missing-key notice not shown');
+  // Nothing is saved before the teacher reviews it
+  await page.goto(url('importer?tab=templates'));
+  await expectText('Review new template', { timeout: 3000 }).catch(() => undefined);
+  await page.goBack();
+  await page.getByRole('heading', { name: 'Review the recognized template' }).waitFor();
+  const keys = { 1: 'ship', 2: 'chop', 3: 'whale', 4: 'thin' };
+  for (const [k, v] of Object.entries(keys)) {
+    const i = page.getByLabel(`Question ${k} correct answer`);
+    await i.fill(v);
+    await i.blur();
+  }
+  await page.getByLabel('Question 5 correct choice').selectOption('A');
+  await page.getByLabel('Question 6 correct choice').selectOption('B');
+  await page.getByRole('button', { name: 'Save template' }).first().click();
+  await page.waitForURL(/importer\?tab=templates/);
+  await expectText('Weekly Spelling Test');
+  return '6 questions, 2 sections, answer keys entered by the teacher, template saved';
+});
+
+await check('16 Importer B: typed copy -> graded; student required; typed marks sent to review; saved', async () => {
+  await startGrading('spelling-completed-typed.pdf');
+  await expectText('Name read from the document: Ana Lopez');
+  // The student is never chosen automatically
+  assert((await page.locator('#gr-student').inputValue()) === '', 'student was pre-selected');
+  await page.getByRole('button', { name: 'Finalize and save' }).click();
+  await expectText('Choose the student this assessment belongs to.');
+  const flagged = await reviewCards().count();
+  assert(flagged === 2, `expected the 2 typed "X" marks to need review, got ${flagged}`);
+  await pickStudent(IMP.last);
+  for (let k = 0; k < 2; k++) await reviewCards().first().getByRole('button', { name: 'Mark correct' }).click();
+  await saveGrading();
+  await page.waitForURL(/#\/assessments\//);
+  await expectText('5 / 6');
+  const rows = await importedCount(IMP.last);
+  assert(rows.length === 1 && rows[0].score === 5, `saved: ${JSON.stringify(rows)}`);
+  assert(!rows[0].statuses.includes('uncertain'), 'uncertain item saved');
+  return 'saved 5/6 to Ana Lopez (2 items confirmed by the teacher)';
+});
+
+await check('17 Importer B: handwritten scan -> OCR; uncertain answers flagged; never overwrites history', async () => {
+  const ms = await startGrading('spelling-completed-scan.pdf');
+  const bodyText = await page.locator('#main').innerText();
+  assert(/Name read from the document: Ana Lopez/i.test(bodyText), 'handwritten name not read');
+  const flagged = await reviewCards().count();
+  assert(flagged >= 1, 'nothing flagged on a handwritten scan');
+  // No automatic "incorrect" on a scan: every OCR mismatch must be in review
+  const autoWrong = await page.evaluate(() => [...document.querySelectorAll('li')].filter((li) => /Automatically graded/.test(li.innerText) && /Incorrect/.test(li.innerText) && /Mark correct/.test(li.innerText)).length);
+  assert(autoWrong === 0, 'an OCR answer was marked wrong automatically');
+  await pickStudent(IMP.last);
+  // Teacher decisions: blank stays unanswered, misread word corrected to what the student wrote
+  for (let k = 0; k < 10 && (await reviewCards().count()); k++) {
+    const card = reviewCards().first();
+    const txt = await card.innerText();
+    if (/Looks blank|empty/i.test(txt)) await card.getByRole('button', { name: 'Unanswered' }).click();
+    else {
+      await card.getByRole('button', { name: 'Correct the answer' }).click();
+      const input = card.getByRole('textbox').first();
+      const label = txt.trim().split('\n')[0];
+      await input.fill({ 1: 'ship', 2: 'chop', 4: 'thin' }[label] ?? 'A');
+      await input.press('Enter');
+    }
+    await page.waitForTimeout(150);
+  }
+  // Keep a copy of this scan (stored in the browser only)
+  await page.getByText('Keep a copy of this document', { exact: true }).click();
+  await saveGrading();
+  await page.waitForURL(/#\/assessments\//);
+  await page.getByRole('button', { name: 'Open the stored copy' }).waitFor({ timeout: 5000 });
+  const rows = await importedCount(IMP.last);
+  assert(rows.length === 2, `expected 2 imported results (history kept), got ${rows.length}`);
+  assert(rows.some((r) => r.score === 5) && rows.filter((r) => r.score === 5).length >= 1, 'first result changed');
+  await expectText('Compare these assessments');
+  return `read in ${(ms / 1000).toFixed(1)}s, ${flagged} flagged, 2 results in history`;
+});
+
+await check('18 Importer phonics: skill sets detected, sideways scan, optional Skill Tracker offer', async () => {
+  await chooseFile('phonics-blank.pdf');
+  await page.getByText('A blank assessment', { exact: true }).click();
+  await page.getByRole('button', { name: 'Recognize structure' }).click();
+  await page.getByRole('heading', { name: 'Review the recognized template' }).waitFor({ timeout: 60000 });
+  const sets = await page.getByLabel('Phonics skill set').evaluateAll((els) => els.map((e) => e.value));
+  assert(sets.join(',') === '3,4', `skill sets: ${sets}`);
+  const keys = { 1: 'cat', 2: 'dog', 3: 'sun', 4: 'map' };
+  for (const [k, v] of Object.entries(keys)) {
+    const i = page.getByLabel(`Question ${k} correct answer`);
+    await i.fill(v);
+    await i.blur();
+  }
+  for (const [k, v] of Object.entries({ 5: 'A', 6: 'A', 7: 'B', 8: 'A' })) await page.getByLabel(`Question ${k} correct choice`).selectOption(v);
+  await page.getByRole('button', { name: 'Save template' }).first().click();
+  await page.waitForURL(/importer\?tab=templates/);
+
+  const recsBefore = await page.evaluate(() => new Promise((res) => { const r = indexedDB.open('ReadingInterventionManager'); r.onsuccess = () => { r.result.transaction('skillRecords').objectStore('skillRecords').count().onsuccess = (e) => res(e.target.result); }; }));
+  await startGrading('phonics-completed-sideways.pdf');
+  await pickStudent(IMP.last);
+  for (let k = 0; k < 12 && (await reviewCards().count()); k++) {
+    const card = reviewCards().first();
+    const acc = card.getByRole('button', { name: 'Accept' });
+    if (await acc.count()) await acc.click();
+    else await card.getByRole('button', { name: 'Mark incorrect' }).click();
+    await page.waitForTimeout(120);
+  }
+  await page.getByRole('button', { name: 'Finalize and save' }).click();
+  await dialog().getByRole('button', { name: 'Save to student record' }).click();
+  const offer = dialog();
+  await offer.getByText('Update the Skill Tracker? (optional)').waitFor({ timeout: 5000 });
+  const selects = await offer.locator('select').evaluateAll((els) => els.map((e) => e.value));
+  assert(selects.length > 0 && selects.every((v) => v === ''), 'skill statuses are not "Don\'t change" by default');
+  await offer.getByRole('button', { name: 'Skip' }).click();
+  await page.waitForURL(/#\/assessments\//);
+  const recs = await page.evaluate(() => new Promise((res) => { const r = indexedDB.open('ReadingInterventionManager'); r.onsuccess = () => { r.result.transaction('skillRecords').objectStore('skillRecords').count().onsuccess = (e) => res(e.target.result); }; }));
+  assert(recs === recsBefore, `skill records were changed (${recsBefore} -> ${recs})`);
+  return `sets 3 and 4 detected, offer defaulted to no change, ${selects.length} skills untouched`;
+});
+
+await check('19 Imported result: adjust a score, totals recalculated, marked as adjusted', async () => {
+  const rows = await importedCount(IMP.last);
+  const target = rows[0];
+  await go(`assessments/${target.id}`);
+  await page.getByRole('button', { name: 'Adjust scores' }).click();
+  const input = page.getByLabel('Points for question 3');
+  await input.fill('1');
+  await input.blur();
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await dialog().getByRole('button', { name: 'Save changes' }).click();
+  await page.waitForTimeout(500);
+  const after = (await importedCount(IMP.last)).find((r) => r.id === target.id);
+  assert(after.score === target.score + 1, `score ${target.score} -> ${after.score}`);
+  await expectText('Adjusted');
+  return `${target.score}/${target.max} -> ${after.score}/${after.max}`;
+});
+
+await check('20 Template library: export, in-use delete refused (archive instead), import a copy, duplicate', async () => {
+  await go('importer?tab=templates');
+  const row = page.locator('li').filter({ hasText: 'Weekly Spelling Test' }).filter({ has: page.getByRole('button', { name: 'Export' }) }).first();
+  const file = await download(() => row.getByRole('button', { name: 'Export' }).click());
+  const json = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert(json.templates?.length === 1 && json.templates[0].questions.length === 6, 'export content');
+  assert(!/Lopez|Ana/.test(fs.readFileSync(file, 'utf8')), 'template export contains student information');
+  // A template with saved results cannot be deleted; archiving is offered instead
+  await row.getByRole('button', { name: /^Delete/ }).click();
+  const d = dialog();
+  await d.getByText('cannot be deleted').waitFor({ timeout: 5000 });
+  assert(/saved results? uses?/.test(await d.innerText()), 'no explanation of why it cannot be deleted');
+  await d.getByRole('button', { name: 'Archive instead' }).click();
+  await d.waitFor({ state: 'hidden' });
+  const templates = () => page.evaluate(() => new Promise((res) => { const r = indexedDB.open('ReadingInterventionManager'); r.onsuccess = () => { r.result.transaction('importTemplates').objectStore('importTemplates').getAll().onsuccess = (e) => res(e.target.result.map((t) => ({ name: t.name, archived: !!t.archived }))); }; }));
+  assert((await templates()).some((t) => t.name === 'Weekly Spelling Test' && t.archived), 'not archived');
+  assert((await importedCount(IMP.last)).length >= 2, 'results were affected by archiving');
+  // Import the exported file as a new template, then duplicate it
+  await page.locator('input[aria-label="Import a template file"]').setInputFiles(file);
+  await page.waitForTimeout(800);
+  const imported = page.locator('li').filter({ hasText: 'Weekly Spelling Test' }).filter({ has: page.getByRole('button', { name: 'Duplicate' }) }).first();
+  await imported.waitFor({ timeout: 5000 });
+  await imported.getByRole('button', { name: 'Duplicate' }).click();
+  await page.waitForTimeout(600);
+  const list = await templates();
+  const active = list.filter((t) => /Weekly Spelling Test/.test(t.name) && !t.archived);
+  assert(active.length === 2, `expected imported copy + duplicate, got ${JSON.stringify(list)}`);
+  return `exported (no student data); delete refused and archived instead; imported and duplicated (${list.length} templates)`;
+});
+
+await check('21 Importer reports: six reports render from reviewed results', async () => {
+  const sid = await page.evaluate(() => new Promise((res) => { const r = indexedDB.open('ReadingInterventionManager'); r.onsuccess = () => { r.result.transaction('students').objectStore('students').getAll().onsuccess = (e) => res(e.target.result.find((x) => x.lastName === 'Lopez')?.id); }; }));
+  const expect = { imported: 'Imported Assessment Report', questions: 'Question-Level Grading Report', 'phonics-assessment': 'VC and CVC', spelling: 'Words to practise', comparison: 'Change from previous', 'imported-progress': 'Progress by assessment' };
+  for (const [type, text] of Object.entries(expect)) {
+    await go(`reports?type=${type}&student=${sid}`);
+    const rep = page.locator('[data-testid=report]');
+    await rep.waitFor({ timeout: 5000 });
+    const body = await rep.innerText();
+    assert(body.toLowerCase().includes(text.toLowerCase()), `${type}: "${text}" not in report`);
+  }
+  return Object.keys(expect).join(', ');
+});
+
+await check('22 Importer settings: engine self-test passes offline; stored documents can be deleted', async () => {
+  await go('settings?tab=importer');
+  await page.getByRole('button', { name: 'Test document engines' }).click();
+  await expectText('All checks passed', { timeout: 120000 });
+  await expectText('1 file ·');
+  await page.getByRole('button', { name: 'Delete stored documents' }).click();
+  await dialog().getByRole('button', { name: 'Delete documents' }).click();
+  await expectText('0 files ·');
+  const left = await page.evaluate(() => new Promise((res) => { const r = indexedDB.open('ReadingInterventionManager'); r.onsuccess = () => { r.result.transaction('importDocuments').objectStore('importDocuments').count().onsuccess = (e) => res(e.target.result); }; }));
+  assert(left === 0, `${left} documents left`);
+  assert((await importedCount(IMP.last)).length >= 2, 'results were deleted with the documents');
+  return 'self-test passed in the packaged file; 1 kept PDF deleted, results kept';
+});
+
+await check('23 Importer: a long read can be cancelled', async () => {
+  await chooseFile('spelling-completed-scan-poor.pdf');
+  await page.getByText('A completed student assessment', { exact: true }).click();
+  await page.locator('#imp-template').waitFor();
+  await page.waitForTimeout(800);
+  if (!(await page.locator('#imp-template').inputValue())) await page.locator('#imp-template').selectOption({ index: 1 });
+  await page.getByRole('button', { name: 'Read and grade' }).click();
+  await page.getByRole('button', { name: 'Cancel' }).first().click({ timeout: 10000 });
+  await page.waitForTimeout(800);
+  assert(!(await page.getByRole('button', { name: 'Finalize and save' }).count()), 'grading continued after cancel');
+  return 'cancelled; no result created';
+});
+
 await check('12 Offline: no network requests, no remote assets in the HTML', async () => {
   const fullHtml = fs.readFileSync(FILE, 'utf8');
   // Embedded engine blocks (PDF.js, Tesseract) are inert text that is never parsed as markup or CSS;

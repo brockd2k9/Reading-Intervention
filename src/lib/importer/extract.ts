@@ -268,6 +268,69 @@ export function detectMark(inks: Record<string, number>): { choice: string | nul
   return { choice: marked[0][0], confidence: Math.round(70 + 28 * strength), flags: [] };
 }
 
+/** Like inkRatio, but ignoring pixels inside the given word boxes (printed text of a typed PDF). */
+export function inkOutside(g: { width: number; height: number; gray: Uint8Array }, box: NormBox, words: NormBox[], threshold = 150): number {
+  const x0 = Math.max(0, Math.floor(box.x * g.width));
+  const y0 = Math.max(0, Math.floor(box.y * g.height));
+  const x1 = Math.min(g.width, Math.ceil((box.x + box.w) * g.width));
+  const y1 = Math.min(g.height, Math.ceil((box.y + box.h) * g.height));
+  if (x1 <= x0 || y1 <= y0) return 0;
+  const pad = 2;
+  const masks = words
+    .filter((w) => w.x < box.x + box.w && w.x + w.w > box.x && w.y < box.y + box.h && w.y + w.h > box.y)
+    .map((w) => [Math.floor(w.x * g.width) - pad, Math.floor(w.y * g.height) - pad, Math.ceil((w.x + w.w) * g.width) + pad, Math.ceil((w.y + w.h) * g.height) + pad]);
+  let dark = 0;
+  for (let y = y0; y < y1; y++) {
+    const row = y * g.width;
+    for (let x = x0; x < x1; x++) {
+      if (g.gray[row + x] >= threshold) continue;
+      if (masks.some(([a, b, c, d]) => x >= a && x < c && y >= b && y < d)) continue;
+      dark++;
+    }
+  }
+  return dark / ((x1 - x0) * (y1 - y0));
+}
+
+/**
+ * Ink in a narrow strip just left of each choice, where students often tick. Returns the choice whose strip
+ * clearly stands out from the others (a likely mark beside it), or null.
+ */
+export function besideMarks(g: { width: number; height: number; gray: Uint8Array }, boxes: Record<string, NormBox>, words: NormBox[] = []): string | null {
+  const entries = Object.entries(boxes);
+  if (entries.length < 2) return null;
+  const inks = entries.map(([k, b]) => {
+    const strip = { x: b.x - 0.022, y: b.y, w: 0.02, h: b.h };
+    return [k, words.length ? inkOutside(g, strip, words, 140) : inkRatio(g, strip, 140)] as const;
+  });
+  const sorted = [...inks].sort((a, b) => b[1] - a[1]);
+  const values = inks.map(([, v]) => v).sort((a, b) => a - b);
+  const base = values[Math.floor((values.length - 1) / 2)];
+  const top = sorted[0][1] - base;
+  const next = (sorted[1]?.[1] ?? base) - base;
+  return top > Math.max(0.03, base * 0.6) && top > next * 2 ? sorted[0][0] : null;
+}
+
+/** Text on the question's option line in a typed copy that the blank form did not print (e.g. a typed "X"). */
+export function addedText(lines: Line[], span: NormBox, q: TemplateQuestion): string | null {
+  // The single printed line that runs through the choices (the line whose middle is closest to theirs).
+  const mid = span.y + span.h / 2;
+  const near = lines.filter((l) => Math.abs(l.y + l.h / 2 - mid) < Math.max(span.h, l.h) * 0.6);
+  if (!near.length) return null;
+  const best = near.sort((a, b) => Math.abs(a.y + a.h / 2 - mid) - Math.abs(b.y + b.h / 2 - mid))[0];
+  const band = near.filter((l) => Math.abs(l.y + l.h / 2 - (best.y + best.h / 2)) < best.h * 0.35);
+  let text = ' ' + band.map((l) => l.text).join(' ') + ' ';
+  const expected = [q.label, ...(q.prompt ?? '').split(/\s+/), ...(q.options ?? Object.keys(q.optionRegions ?? {})), ...Object.values(q.optionText ?? {}).flatMap((t) => t.split(/\s+/))]
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length);
+  for (const tok of expected) {
+    const at = text.indexOf(tok);
+    if (at >= 0) text = text.slice(0, at) + ' ' + text.slice(at + tok.length);
+  }
+  const left = text.replace(/[\s_.,:;()?!-]+/g, '');
+  return left ? left.slice(0, 12) : null;
+}
+
 function fieldFor(fields: FormFieldValue[], region: NormBox): FormFieldValue | undefined {
   return fields.filter((f) => overlap(f, region) > 0).sort((a, b) => overlap(b, region) / area(b) - overlap(a, region) / area(a))[0];
 }
@@ -371,13 +434,26 @@ export async function extractResponses(src: DocumentSource, template: ImportTemp
         }
         // 3) Marks on choices (circled, ticked or shaded)
         if (optionBoxes && Object.keys(optionBoxes).length >= 2) {
-          const inks = Object.fromEntries(Object.entries(optionBoxes).map(([key, b]) => [key, inkRatio(g, b, 140)]));
+          // In a typed PDF the printed words are known exactly: leave them out so only added marks count.
+          const words = layout.source === 'text' ? layout.lines.flatMap((l) => l.words) : [];
+          const inks = Object.fromEntries(Object.entries(optionBoxes).map(([key, b]) => [key, words.length ? inkOutside(g, b, words, 140) : inkRatio(g, b, 140)]));
           const m = detectMark(inks);
           const all = Object.values(optionBoxes);
           const span = { x: Math.min(...all.map((b) => b.x)), y: Math.min(...all.map((b) => b.y)), w: 0, h: 0 };
           span.w = Math.max(...all.map((b) => b.x + b.w)) - span.x;
           span.h = Math.max(...all.map((b) => b.y + b.h)) - span.y;
-          responses[q.id] = { source: 'mark-detection', recognized: m.choice, confidence: m.confidence, blank: !m.choice, flags: m.flags.length ? m.flags : undefined, crop: cropUrl(work, span, 0.01) };
+          const flags = [...m.flags];
+          if (!m.choice) {
+            // Nothing stands out on the choices themselves. Before calling the question unanswered, look for
+            // marks next to the choices (a tick or X just left of a letter) and, in typed PDFs, for added text.
+            const beside = besideMarks(g, optionBoxes, words);
+            if (beside) flags.push(`There is a mark next to choice ${beside} rather than on it. Check which choice the student meant.`);
+            else if (layout.source === 'text') {
+              const extra = addedText(layout.lines, span, q);
+              if (extra) flags.push(`Something was added on this question's line (“${extra}”). Check which choice the student marked.`);
+            }
+          }
+          responses[q.id] = { source: 'mark-detection', recognized: m.choice, confidence: m.confidence, blank: !m.choice, flags: flags.length ? flags : undefined, crop: cropUrl(work, { x: span.x - 0.04, y: span.y, w: span.w + 0.04, h: span.h }, 0.01) };
           regions[q.id] = { ...span, page: i };
           sources.add(layout.source === 'ocr' ? 'scan' : 'text');
           continue;

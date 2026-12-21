@@ -10,6 +10,7 @@ import { Badge, Button, Card, KeyValue, Notice, PageHeader, SampleBadge, Spinner
 import { NatureTag, gradeLabel } from '../../components/domain';
 import { TrendChart, ChartEmpty } from '../../components/charts';
 import { ImportedResultView } from '../importer/ImportedView';
+import { TYPE_LABELS } from '../../lib/importer/store';
 import { assessmentHeadline, assessmentSummaryItems, type SummaryItem } from './summary';
 
 const REPORT_TYPE: Record<string, string> = { phonics: 'phonics', fluency: 'fluency', comprehension: 'comprehension' };
@@ -189,7 +190,7 @@ export function AssessmentDetail({ id }: { id: string }) {
                 { label: 'Grade', value: student ? gradeLabel(student.grade) : '' },
                 { label: 'Date', value: fmt(a.date) },
                 { label: 'Assessment type', value: a.assessmentType },
-                { label: 'Category', value: <Badge>{t?.builtIn === false ? 'Custom' : (t?.name ?? a.category)}</Badge> },
+                { label: 'Category', value: <Badge>{a.imported ? `${TYPE_LABELS[a.imported.templateType]} (imported)` : t?.builtIn === false ? 'Custom' : (t?.name ?? a.category)}</Badge> },
                 { label: 'Recorded', value: fmt(a.createdAt) + (a.updatedAt !== a.createdAt ? ` · edited ${fmt(a.updatedAt)}` : '') },
               ]}
             />

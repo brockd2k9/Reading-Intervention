@@ -224,7 +224,11 @@ export function recognizeStructure(input: { pages: PageLayout[]; fileName: strin
       found = true;
       const labelFrac = (m.index + m[0].length) / Math.max(1, l.text.length);
       const startX = l.x + l.w * labelFrac;
-      const sameLine = blanks.filter((b) => b.page === l.page && Math.abs(b.y + b.h / 2 - (l.y + l.h)) < l.h * 1.2 && b.x >= startX - 0.01).sort((a, b) => a.x - b.x);
+      const dy = (b: Blank) => Math.abs(b.y + b.h / 2 - (l.y + l.h));
+      const near = blanks.filter((b) => b.page === l.page && dy(b) < l.h * 1.2 && b.x >= startX - 0.01);
+      // Prefer blanks on this very line over one on the next line that happens to start further left.
+      const closest = Math.min(...near.map(dy));
+      const sameLine = near.filter((b) => dy(b) <= closest + l.h * 0.35).sort((a, b) => a.x - b.x);
       const lh = Math.max(l.h, 0.012);
       const region: PageBox = sameLine[0]
         ? { page: l.page, x: sameLine[0].x, y: sameLine[0].y - lh * 1.4, w: sameLine[0].w, h: lh * 1.4 + sameLine[0].h + 0.003 }

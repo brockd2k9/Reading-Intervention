@@ -119,6 +119,23 @@ describe('reading completed copies', () => {
     expect(gradeItem(q('2'), got['2'], template.rules)).toMatchObject({ status: 'auto', outcome: 'incorrect' });
     expect(gradeItem(q('4'), got['4'], template.rules)).toMatchObject({ status: 'auto', outcome: 'correct' });
     expect(res.header.name?.text).toBe('Ben Ortiz');
+    // Untouched choice questions in a typed copy are plainly unanswered (no false "faint mark").
+    expect(gradeItem(q('5'), got['5'], template.rules)).toMatchObject({ status: 'auto', outcome: 'unanswered' });
+  });
+
+  it('never scores a typed mark beside a choice as unanswered', async () => {
+    const typed: PdfLine[] = [...page(blankRows)];
+    for (const [label, choice] of [['5', 'A'], ['6', 'B']] as const) {
+      const o = q(label).optionRegions![choice];
+      // An "X" typed just before the choice letter, outside the choice area.
+      typed.push({ text: 'X', x: o.x * 612 - 9, y: (o.y + o.h) * 792 - 3, size: 11, bold: true });
+    }
+    const res = await extractResponses(await openDocument(makeTextPdf(typed), 'typed-x.pdf'), template, {});
+    for (const label of ['5', '6']) {
+      const g = gradeItem(q(label), res.responses[q(label).id], template.rules);
+      expect(g.status).toBe('uncertain');
+      expect(g.reasons.join(' ')).toMatch(/added on this question's line|next to choice/);
+    }
   });
 
   it('warns when the copy is a different form or has a different page count', async () => {

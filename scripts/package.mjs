@@ -118,7 +118,30 @@ function thirdPartyNotices() {
   const summary = list.map((x) => `  ${x.name} ${x.version} (${x.license})`).join('\n');
   const full = list.map((x) => `${'-'.repeat(70)}\n${x.name} ${x.version}\nLicense: ${x.license}${x.url ? `\nSource: ${x.url.replace(/^git\+/, '')}` : ''}\n\n${x.text}\n`).join('\n');
   log(`third-party notices: ${list.length} packages`);
-  return `Components:\n${summary}\n\nThe Inter typeface is used under the SIL Open Font License 1.1 (see @fontsource/inter below).\n\n${full}`;
+  // Parts of packages embedded in the application that carry their own license files.
+  const extraFiles = [
+    ['pdfjs-dist/wasm/LICENSE_OPENJPEG', 'OpenJPEG image decoder (embedded in PDF.js)'],
+    ['pdfjs-dist/wasm/LICENSE_PDFJS_OPENJPEG', 'PDF.js OpenJPEG build'],
+    ['pdfjs-dist/wasm/LICENSE_JBIG2', 'JBIG2 image decoder (embedded in PDF.js)'],
+    ['pdfjs-dist/wasm/LICENSE_PDFJS_JBIG2', 'PDF.js JBIG2 build'],
+    ['pdfjs-dist/wasm/LICENSE_QCMS', 'qcms color management (embedded in PDF.js)'],
+    ['pdfjs-dist/wasm/LICENSE_PDFJS_QCMS', 'PDF.js qcms build'],
+    ...fs
+      .readdirSync(path.join(root, 'node_modules/pdfjs-dist/standard_fonts'))
+      .filter((f) => /^LICENSE/i.test(f))
+      .map((f) => [`pdfjs-dist/standard_fonts/${f}`, `PDF.js standard fonts (${f.replace(/^LICENSE_?/i, '').replace(/\..*$/, '') || 'fonts'})`]),
+  ];
+  const lept = `${'-'.repeat(70)}\nLeptonica image library (compiled into tesseract.js-core)\n\n${fs.readFileSync(path.join(DOCS, 'third-party/LEPTONICA-LICENSE.txt'), 'utf8').trim()}\n`;
+  const extras = lept + '\n' + extraFiles
+    .filter(([f]) => fs.existsSync(path.join(root, 'node_modules', f)))
+    .map(([f, title]) => `${'-'.repeat(70)}\n${title}\n(${f.replace(/^.*\//, '')})\n\n${fs.readFileSync(path.join(root, 'node_modules', f), 'utf8').trim()}\n`)
+    .join('\n');
+  const notes = [
+    'The Inter typeface is used under the SIL Open Font License 1.1 (see @fontsource/inter below).',
+    'Text recognition uses Tesseract OCR (Apache License 2.0) compiled to WebAssembly by tesseract.js-core, together with the Leptonica image library (BSD 2-clause license, reproduced below).',
+    'The English recognition data (eng.traineddata, "best_int" model) distributed in @tesseract.js-data/eng comes from the Tesseract OCR project\'s tessdata, licensed under the Apache License 2.0.',
+  ].join('\n');
+  return `Components:\n${summary}\n\n${notes}\n\n${full}\n${extras}`;
 }
 
 // ---------------------------------------------------------------- 5. Screenshots + PDFs

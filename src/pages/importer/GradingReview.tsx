@@ -18,7 +18,7 @@ import { saveImportedAssessment, storeDocument } from '../../lib/importer/store'
 import { PHONICS_SKILL_SETS, skillSetName } from '../../lib/importer/skillSets';
 import type { Assessment, SkillStatus } from '../../lib/types';
 import type { GradedItem, ReviewStatus, TemplateQuestion } from '../../lib/importer/types';
-import { setGrading, updateGradingItems, useImportSession, type GradingDraft } from './session';
+import { clearFile, setGrading, updateGradingItems, useImportSession, type GradingDraft } from './session';
 import { ConfidenceText, OUTCOME_LABEL, StatusBadge } from './parts';
 import { KIND_LABELS } from './TemplateEditor';
 
@@ -121,6 +121,7 @@ function GradingReview({ g }: { g: GradingDraft }) {
   };
   const finish = (id: string) => {
     setGrading(null);
+    clearFile(); // the processed PDF is no longer needed in memory
     navigate(`/assessments/${id}`);
   };
 
@@ -140,6 +141,7 @@ function GradingReview({ g }: { g: GradingDraft }) {
             onClick={async () => {
               if (!(await confirm({ title: 'Discard this grading?', tone: 'danger', confirmLabel: 'Discard', message: 'Your review will be lost. Nothing has been saved.' }))) return;
               setGrading(null);
+              clearFile();
               navigate('/importer');
             }}
           >
@@ -317,6 +319,11 @@ function GradingReview({ g }: { g: GradingDraft }) {
               {calc.totals.score} <span className="text-[16px] font-normal text-muted">/ {calc.totals.max}</span>
             </p>
             <p className="text-[13px] text-soft">{calc.totals.percent !== null ? `${calc.totals.percent}%` : 'No percentage (nothing counted yet)'}</p>
+            {counts('uncertain') > 0 && (
+              <p className="mt-1 text-[12px] text-amber-ink">
+                Provisional: {counts('uncertain')} answer{counts('uncertain') === 1 ? '' : 's'} still need{counts('uncertain') === 1 ? 's' : ''} review. Their proposed scores are included until you decide.
+              </p>
+            )}
             <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-[12.5px]">
               <dt className="text-muted">Correct</dt>
               <dd className="text-right">{calc.totals.correct}</dd>

@@ -156,6 +156,12 @@ export async function setTemplateArchived(id: string, archived: boolean) {
   await db.importTemplates.update(id, { archived, updatedAt: nowISO() });
 }
 
+/** Number of saved results that use this template. */
+export async function templateResultCount(id: string): Promise<number> {
+  const t = await db.importTemplates.get(id);
+  return t ? db.assessments.where('templateId').equals(t.linkedTemplateId).count() : 0;
+}
+
 /** Deletes a template that has no recorded results. Templates with results can be archived instead. */
 export async function deleteImportTemplate(id: string): Promise<{ ok: boolean; inUse: number }> {
   const t = await db.importTemplates.get(id);
@@ -335,4 +341,11 @@ export async function updateImportedItems(assessmentId: string, items: GradedIte
   const next: Assessment = { ...a, values, imported, updatedAt: nowISO() };
   await db.assessments.put(next);
   return next;
+}
+
+/** "Form A" for a form stored as "A" or "Form A" (never "Form Form A"). */
+export function formLabel(form: string | undefined | null): string {
+  const f = (form ?? '').trim();
+  if (!f) return '';
+  return /^(form|version|level|set)\b/i.test(f) ? f : `Form ${f}`;
 }

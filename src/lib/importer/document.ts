@@ -289,6 +289,18 @@ export function rotateCanvas(src: CanvasLike, degrees: number): CanvasLike {
   return out;
 }
 
+/** Rotates a canvas by any angle (degrees, clockwise), keeping the same size and filling corners with white. */
+export function rotateCanvasBy(src: CanvasLike, degrees: number): CanvasLike {
+  const out = createCanvas(src.width, src.height);
+  const ctx = out.getContext('2d')!;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, out.width, out.height);
+  ctx.translate(out.width / 2, out.height / 2);
+  ctx.rotate((degrees * Math.PI) / 180);
+  ctx.drawImage(src as unknown as CanvasImageSource, -src.width / 2, -src.height / 2);
+  return out;
+}
+
 /** Copies a normalized region of a canvas into a new canvas, optionally scaled to a target height. */
 export function cropCanvas(src: CanvasLike, region: NormBox, pad = 0): CanvasLike {
   const x = Math.max(0, Math.floor((region.x - pad) * src.width));

@@ -166,13 +166,19 @@ export function recognizeStructure(input: { pages: PageLayout[]; fileName: strin
   const now = input.now ?? new Date().toISOString();
   const issues: string[] = [];
   const evidence: Record<string, PageBox> = {};
-  const all: Line[] = pages
-    .flatMap((p) => p.lines.flatMap(splitColumns))
-    .sort((a, b) => a.page - b.page || a.y - b.y || a.x - b.x);
+  const rawLines = pages.flatMap((p) => p.lines.flatMap(splitColumns));
+  // OCR lines with very low confidence are usually smudges, stamps or merged rows, not text.
+  // A lone question number next to an answer line is kept even when its confidence is low (flagged below).
+  const garbage = rawLines.filter((l) => l.source === 'ocr' && (l.confidence ?? 100) < 30 && !/^\s*\d{1,3}\s*[.)]?\s*_*\s*$/.test(l.text));
+  const all: Line[] = rawLines.filter((l) => !garbage.includes(l)).sort((a, b) => a.page - b.page || a.y - b.y || a.x - b.x);
   const blanks: Blank[] = pages.flatMap((p) => p.blanks);
   const aspectOf = (page: number) => pages.find((p) => p.page === page)?.aspect ?? 1.29;
   const bodySize = median(all.map((l) => l.size)) || 0.012;
 
+  if (garbage.length) {
+    const pg = [...new Set(garbage.map((l) => l.page + 1))].join(', ');
+    issues.push(`Some areas could not be read (page ${pg}). Check those areas of the page for questions that are missing below.`);
+  }
   for (const p of pages) {
     if (p.source === 'ocr' && p.ocrConfidence !== null && p.ocrConfidence < 60) {
       issues.push(`Page ${p.page + 1} is a scan and its text was hard to read (recognition confidence ${p.ocrConfidence}%). Check every detected item on this page.`);
@@ -246,7 +252,15 @@ export function recognizeStructure(input: { pages: PageLayout[]; fileName: strin
   // ---- Title
   const firstPage = all.filter((l) => l.page === (pages[0]?.page ?? 0));
   const candidates = firstPage.filter(
-    (l) => l.y < 0.4 && !labelLines.has(l) && !QUESTION_RE.test(l.text) && stripBlanks(l.text).length >= 3 && letterShare(l.text) > 0.6 && !KEY_HEADING_RE.test(l.text) && !/^\s*page\s+\d/i.test(l.text),
+    (l) =>
+      l.y < 0.4 &&
+      !labelLines.has(l) &&
+      !QUESTION_RE.test(l.text) &&
+      stripBlanks(l.text).length >= 3 &&
+      letterShare(l.text) > 0.6 &&
+      !KEY_HEADING_RE.test(l.text) &&
+      !/^\s*page\s+\d/i.test(l.text) &&
+      (l.source === 'text' || ((l.confidence ?? 0) >= 50 && l.h < bodySize * 3)),
   );
   let titleLine: Line | null = null;
   let titleDet = det('low', 'No clear title was found; the file name is used. Enter the assessment name.');
@@ -387,7 +401,9 @@ export function recognizeStructure(input: { pages: PageLayout[]; fileName: strin
       continue;
     }
 
-    const qm = text.match(QUESTION_RE) ?? text.match(BARE_NUMBER_BLANK_RE);
+    const bare = text.match(/^\s*(\d{1,3})\s*$/);
+    const bareWithLine = bare && blanks.some((b) => b.page === l.page && b.x > l.x + l.w - 0.005 && b.x < l.x + l.w + 0.12 && Math.abs(b.y - (l.y + l.h)) < Math.max(l.h, 0.012) * 1.2);
+    const qm = text.match(QUESTION_RE) ?? text.match(BARE_NUMBER_BLANK_RE) ?? (bareWithLine ? [text, bare![1], '', ''] : null);
     if (qm) {
       // Avoid treating dates ("12. 2026") or scores as questions: the number should be small and in order.
       const num = Number(qm[1]);

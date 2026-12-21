@@ -53,7 +53,10 @@ export async function restoreStudent(id: string) {
 
 /** Permanently delete a student and every record that belongs to them. */
 export async function deleteStudentPermanently(id: string) {
-  await db.transaction('rw', [db.students, db.assessments, db.skillRecords, db.plans, db.sessions, db.groups], async () => {
+  await db.transaction('rw', [db.students, db.assessments, db.skillRecords, db.plans, db.sessions, db.groups, db.importDocuments], async () => {
+    // Stored copies of this student's imported documents go with their results.
+    const ids = (await db.assessments.where('studentId').equals(id).primaryKeys()) as string[];
+    if (ids.length) await db.importDocuments.where('assessmentId').anyOf(ids).delete();
     await db.assessments.where('studentId').equals(id).delete();
     await db.skillRecords.where('studentId').equals(id).delete();
     await db.plans.where('studentId').equals(id).delete();
@@ -93,7 +96,8 @@ export async function saveAssessment(input: New<Assessment>): Promise<Assessment
 }
 
 export async function deleteAssessment(id: string) {
-  await db.transaction('rw', [db.assessments, db.plans], async () => {
+  await db.transaction('rw', [db.assessments, db.plans, db.importDocuments], async () => {
+    await db.importDocuments.where('assessmentId').equals(id).delete();
     // Unlink as plan baseline (the plan keeps its written baseline summary).
     const linked = await db.plans.filter((p) => p.baselineAssessmentId === id).toArray();
     for (const p of linked) await db.plans.update(p.id, { baselineAssessmentId: undefined });

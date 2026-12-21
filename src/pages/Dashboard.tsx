@@ -137,13 +137,13 @@ export function Dashboard() {
 
   const assessByMonth = fillPeriods([], 'month', today, 6).map((m) => {
     const row: Record<string, unknown> = { period: m.period };
-    for (const cat of ['phonics', 'fluency', 'comprehension', 'general', 'custom']) {
+    for (const cat of ['phonics', 'spelling', 'fluency', 'comprehension', 'general', 'custom']) {
       row[cat] = data.assessments.filter((a) => a.category === cat && startOfMonth(a.date) === m.period).length;
     }
     return row;
   });
-  const usedCats = (['phonics', 'fluency', 'comprehension', 'general', 'custom'] as const).filter((c) => assessByMonth.some((r) => (r[c] as number) > 0));
-  const catLabel = { phonics: 'Phonics', fluency: 'Fluency', comprehension: 'Comprehension', general: 'General', custom: 'Custom' };
+  const usedCats = (['phonics', 'spelling', 'fluency', 'comprehension', 'general', 'custom'] as const).filter((c) => assessByMonth.some((r) => (r[c] as number) > 0));
+  const catLabel = { phonics: 'Phonics', spelling: 'Spelling', fluency: 'Fluency', comprehension: 'Comprehension', general: 'General', custom: 'Custom' };
 
   const fluencyRows = derived.active
     .map((s) => {

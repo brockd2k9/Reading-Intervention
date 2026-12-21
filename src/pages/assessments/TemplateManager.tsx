@@ -34,7 +34,8 @@ export function TemplateManager() {
   const [open, setOpen] = useState(false);
   const scaleName = (id: string) => settings.ratingScales.find((s) => s.id === id)?.name ?? id;
   const builtIn = templates.filter((t) => t.builtIn);
-  const custom = templates.filter((t) => !t.builtIn);
+  // Types created by the Assessment Importer are managed in the importer's template library.
+  const custom = templates.filter((t) => !t.builtIn && !t.importTemplateId);
 
   const onDelete = async (t: AssessmentTemplate) => {
     const ok = await confirm({ title: `Delete "${t.name}"?`, tone: 'danger', confirmLabel: 'Delete', message: 'This custom assessment type and its benchmarks will be removed.' });

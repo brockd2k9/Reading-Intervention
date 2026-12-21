@@ -14,6 +14,7 @@ import type {
   SkillRecord,
   Student,
 } from './types';
+import type { ImportTemplate, StoredDocument } from './importer/types';
 import { defaultSettings } from './defaults';
 
 export const DB_NAME = 'ReadingInterventionManager';
@@ -31,6 +32,8 @@ export class RimDatabase extends Dexie {
   groups!: Table<ReadingGroup, string>;
   resources!: Table<Resource, string>;
   meta!: Table<MetaRecord, string>;
+  importTemplates!: Table<ImportTemplate, string>; // v1.1 assessment structures (in backups)
+  importDocuments!: Table<StoredDocument, string>; // v1.1 stored source PDFs (not in backups)
 
   constructor(name = DB_NAME) {
     super(name);
@@ -48,6 +51,11 @@ export class RimDatabase extends Dexie {
       resources: 'id, type, category, isSample',
       meta: 'key',
     });
+    // Version 2 (app 1.1): Assessment Importer. Adds tables only; existing data is untouched.
+    this.version(2).stores({
+      importTemplates: 'id, type, archived, linkedTemplateId, isSample',
+      importDocuments: 'id, kind, templateId, assessmentId',
+    });
   }
 }
 
@@ -64,6 +72,7 @@ export const DATA_TABLES = [
   'sessions',
   'groups',
   'resources',
+  'importTemplates',
 ] as const;
 
 export type DataTableName = (typeof DATA_TABLES)[number];

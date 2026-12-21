@@ -281,10 +281,10 @@ export function AssessmentEditor({ id, query }: { id?: string; query: URLSearchP
                           </option>
                         ))}
                     </optgroup>
-                    {templates.some((t) => !t.builtIn) && (
+                    {templates.some((t) => !t.builtIn && !t.importTemplateId) && (
                       <optgroup label="Custom">
                         {templates
-                          .filter((t) => !t.builtIn)
+                          .filter((t) => !t.builtIn && !t.importTemplateId)
                           .map((t) => (
                             <option key={t.id} value={t.id}>
                               {t.name}

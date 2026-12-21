@@ -49,6 +49,7 @@ const LABELS: Record<DataTableName, string> = {
   sessions: 'Session logs',
   groups: 'Reading groups',
   resources: 'Resources',
+  importTemplates: 'Imported assessment templates',
 };
 
 export function tableLabel(t: DataTableName) {
@@ -92,6 +93,7 @@ const REQUIRED: Record<DataTableName, string[]> = {
   sessions: ['id', 'studentId', 'date'],
   groups: ['id', 'name'],
   resources: ['id', 'title', 'type'],
+  importTemplates: ['id', 'name', 'type', 'linkedTemplateId'],
 };
 
 const DATE_FIELDS: Partial<Record<DataTableName, string[]>> = {
@@ -261,6 +263,7 @@ export async function restoreBackup(
       });
     }
   });
+  if (mode === 'replace') await removeOrphanDocuments();
   return { added, skipped, replaced: mode === 'replace' };
 }
 
@@ -278,8 +281,9 @@ export async function undoLastRestore(): Promise<boolean> {
 }
 
 export async function clearAllData(opts: { keepSettings?: boolean } = {}): Promise<void> {
-  await db.transaction('rw', [...DATA_TABLES.map((t) => db.table(t)), db.meta], async () => {
+  await db.transaction('rw', [...DATA_TABLES.map((t) => db.table(t)), db.meta, db.importDocuments], async () => {
     for (const t of DATA_TABLES) await db.table(t).clear();
+    await db.importDocuments.clear();
     const keep = opts.keepSettings ? await db.meta.get('settings') : undefined;
     await db.meta.clear();
     if (keep) await db.meta.put(keep);
@@ -403,4 +407,12 @@ export async function databaseRecordCount(): Promise<number> {
 export function backupFileName(date = new Date()): string {
   const p = (n: number) => String(n).padStart(2, '0');
   return `RIM-Backup-${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}-${p(date.getHours())}${p(date.getMinutes())}.json`;
+}
+
+/** Removes stored source PDFs whose template or assessment no longer exists. */
+export async function removeOrphanDocuments(): Promise<number> {
+  const [tpl, asm] = await Promise.all([db.importTemplates.toCollection().primaryKeys(), db.assessments.toCollection().primaryKeys()]);
+  const t = new Set(tpl as string[]);
+  const a = new Set(asm as string[]);
+  return db.importDocuments.filter((d) => (d.templateId ? !t.has(d.templateId) : true) && (d.assessmentId ? !a.has(d.assessmentId) : true)).delete();
 }

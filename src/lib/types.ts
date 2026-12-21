@@ -1,3 +1,5 @@
+import type { ImportedDetails } from './importer/types';
+
 // Core domain model for Reading Intervention Manager.
 // All records are stored locally in IndexedDB. Every record may carry
 // `isSample: true` when it belongs to the fictional demonstration dataset.
@@ -65,9 +67,11 @@ export interface AssessmentTemplate extends BaseRecord {
   builtIn: boolean;
   fields: AssessmentField[];
   order: number;
+  /** Set when this type is managed by the Assessment Importer (v1.1); edited there, not here. */
+  importTemplateId?: ID;
 }
 
-export type AssessmentCategory = 'phonics' | 'fluency' | 'comprehension' | 'general' | 'custom';
+export type AssessmentCategory = 'phonics' | 'spelling' | 'fluency' | 'comprehension' | 'general' | 'custom';
 
 export interface ScoreValue {
   correct: number | null;
@@ -96,6 +100,8 @@ export interface Assessment extends BaseRecord {
   values: Record<string, FieldValue>;
   fluency?: FluencyResult; // present for fluency assessments
   notes?: string;
+  /** Question-level detail for assessments graded with the Assessment Importer (v1.1). */
+  imported?: ImportedDetails;
 }
 
 export interface RatingScale {

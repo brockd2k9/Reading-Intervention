@@ -18,6 +18,7 @@ type CatTab = 'all' | AssessmentCategory;
 const CATS: { value: CatTab; label: string }[] = [
   { value: 'all', label: 'All' },
   { value: 'phonics', label: 'Phonics' },
+  { value: 'spelling', label: 'Spelling' },
   { value: 'fluency', label: 'Fluency' },
   { value: 'comprehension', label: 'Comprehension' },
   { value: 'general', label: 'General' },

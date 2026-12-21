@@ -6,16 +6,31 @@ import { OcrEngine } from './engines';
 import { createCanvas, openDocument } from './document';
 
 /** Builds a minimal one-page PDF (US Letter) with the given lines of Helvetica text. */
-export function makeTextPdf(lines: { text: string; x: number; y: number; size: number }[]): Uint8Array {
+export interface PdfLine {
+  text: string;
+  x: number;
+  y: number;
+  size: number;
+  bold?: boolean;
+}
+
+/** Minimal PDF writer (Helvetica, US Letter). Accepts one page of lines or an array of pages. */
+export function makeTextPdf(input: PdfLine[] | PdfLine[][]): Uint8Array {
+  const pages: PdfLine[][] = Array.isArray(input[0]) ? (input as PdfLine[][]) : [input as PdfLine[]];
   const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
-  const stream = lines.map((l) => `BT /F1 ${l.size} Tf ${l.x} ${792 - l.y} Td (${esc(l.text)}) Tj ET`).join('\n');
-  const objects = [
+  const n = pages.length;
+  // 1 catalog, 2 pages, 3 font regular, 4 font bold, then (page, content) pairs.
+  const objects: string[] = [
     '<< /Type /Catalog /Pages 2 0 R >>',
-    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>',
-    `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
+    `<< /Type /Pages /Kids [${pages.map((_, i) => `${5 + i * 2} 0 R`).join(' ')}] /Count ${n} >>`,
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
   ];
+  pages.forEach((lines, i) => {
+    const stream = lines.map((l) => `BT /${l.bold ? 'F2' : 'F1'} ${l.size} Tf ${l.x} ${792 - l.y} Td (${esc(l.text)}) Tj ET`).join('\n');
+    objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6 + i * 2} 0 R >>`);
+    objects.push(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
+  });
   let out = '%PDF-1.4\n';
   const offsets: number[] = [];
   objects.forEach((o, i) => {

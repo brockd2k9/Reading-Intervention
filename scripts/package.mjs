@@ -20,9 +20,16 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const VERSION = pkg.version;
 const NAME = 'Reading-Intervention-Manager';
-const DIST = path.join(root, 'dist');
+// Each release is written to its own folder, dist/v<version>/, so earlier releases are never
+// overwritten. (Version 1.0.0 was released from dist/Reading-Intervention-Manager/ and
+// dist/Reading-Intervention-Manager-v1.0.0.zip; those files are left untouched.)
+const DIST = path.join(root, 'dist', `v${VERSION}`);
 const OUT = path.join(DIST, NAME);
 const ZIP = path.join(DIST, `${NAME}-v${VERSION}.zip`);
+if (VERSION === '1.0.0') {
+  console.error('[package] Refusing to rebuild version 1.0.0: it has been released. Bump the version first.');
+  process.exit(1);
+}
 const BUILD_HTML = path.join(root, 'build', 'index.html');
 const DOCS = path.join(root, 'docs');
 const MAX_ZIP_BYTES = 20 * 1024 * 1024;
@@ -42,10 +49,12 @@ function fail(msg) {
 if (!fs.existsSync(BUILD_HTML)) fail('build/index.html not found. Run `npm run build` first.');
 const html = fs.readFileSync(BUILD_HTML, 'utf8');
 {
+  // Embedded engine blocks are inert text (never parsed as markup); scan the page without them.
+  const markup = html.replace(/<script type="(?:text\/plain|application\/octet-stream|application\/x-base64-text)" id="rim-asset-[^"]+">[\s\S]*?<\/script>/g, '');
   // The app must be fully self-contained: no external scripts, styles, fonts or images.
-  const external = [...html.matchAll(/<(script|link|img|iframe|source)\b[^>]*\b(?:src|href)\s*=\s*["']?(https?:)?\/\//gi)];
+  const external = [...markup.matchAll(/<(script|link|img|iframe|source)\b[^>]*\b(?:src|href)\s*=\s*["']?(https?:)?\/\//gi)];
   if (external.length) fail(`build references external resources: ${external.map((m) => m[0].slice(0, 80)).join(', ')}`);
-  const cssUrls = [...html.matchAll(/url\(\s*["']?(https?:)?\/\//gi)];
+  const cssUrls = [...markup.matchAll(/url\(\s*["']?(https?:)?\/\//gi)];
   if (cssUrls.length) fail('build contains CSS url() pointing to a remote host');
   if (!/connect-src 'none'/.test(html)) fail('Content-Security-Policy with connect-src none is missing');
   log(`build/index.html OK (${(html.length / 1024).toFixed(0)} KB, self-contained)`);
@@ -211,11 +220,11 @@ execFileSync('zip', ['-r', '-X', '-q', '-9', path.basename(ZIP), NAME], { cwd: D
 const zipSize = fs.statSync(ZIP).size;
 if (zipSize > MAX_ZIP_BYTES) fail(`ZIP is ${(zipSize / 1048576).toFixed(1)} MB, over the 20 MB limit`);
 
-console.log('\nContents of dist/' + NAME + '/');
+console.log(`\nContents of dist/v${VERSION}/${NAME}/`);
 for (const f of EXPECTED) {
   const p = path.join(OUT, f);
   const size = fs.statSync(p).size;
   const sha = crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex').slice(0, 16);
   console.log(`  ${f.padEnd(34)} ${(size / 1024).toFixed(0).padStart(6)} KB  sha256:${sha}…`);
 }
-console.log(`\nZIP: dist/${path.basename(ZIP)}  ${(zipSize / 1048576).toFixed(2)} MB (limit 20 MB)`);
+console.log(`\nZIP: dist/v${VERSION}/${path.basename(ZIP)}  ${(zipSize / 1048576).toFixed(2)} MB (limit 20 MB)`);

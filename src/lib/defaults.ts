@@ -72,6 +72,14 @@ export function defaultSettings(): AppSettings {
     sidebarCollapsed: false,
     hiddenSkillIds: [],
     onboardingComplete: false,
+    importer: {
+      keepSourceDocuments: false,
+      autoAcceptConfidence: 90,
+      reviewAllOcr: false,
+      maxPages: 20,
+      dateDayFirst: false,
+      skillTrackerUpdates: 'offer',
+    },
   };
 }
 

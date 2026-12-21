@@ -4,7 +4,11 @@ import {
   BookOpen,
   CalendarCheck2,
   ClipboardList,
+  FileScan,
   FileText,
+  GitCompareArrows,
+  SpellCheck,
+  TrendingUp,
   Gauge,
   ListChecks,
   MessageSquareText,
@@ -35,10 +39,12 @@ import {
   type AllData,
   type ReportOptions,
 } from './reportDocs';
+import { AssessmentComparisonReport, ImportedAssessmentReport, ImportedProgressReport, PhonicsAssessmentReport, QuestionGradingReport, SpellingAssessmentReport, importedOf } from './importedReports';
 
-type ReportType = 'student' | 'phonics' | 'fluency' | 'comprehension' | 'sessions' | 'plan' | 'group' | 'assessments';
+type ReportType = 'student' | 'phonics' | 'fluency' | 'comprehension' | 'sessions' | 'plan' | 'group' | 'assessments' | 'imported' | 'questions' | 'phonics-assessment' | 'spelling' | 'comparison' | 'imported-progress';
+type Subject = 'student' | 'student-optional' | 'plan' | 'group' | 'student-assessment' | 'student-template';
 
-const TYPES: { value: ReportType; label: string; icon: LucideIcon; description: string; subject: 'student' | 'student-optional' | 'plan' | 'group' }[] = [
+const TYPES: { value: ReportType; label: string; icon: LucideIcon; description: string; subject: Subject; group?: string }[] = [
   { value: 'student', label: 'Individual student reading report', icon: FileText, description: 'Profile, plans and goals, fluency, phonics, comprehension, sessions, observations and next steps.', subject: 'student' },
   { value: 'phonics', label: 'Phonics progress report', icon: ListChecks, description: 'Phonics results over time and skill status development.', subject: 'student' },
   { value: 'fluency', label: 'Fluency progress report', icon: Gauge, description: 'Words correct per minute, accuracy and expression ratings.', subject: 'student' },
@@ -47,6 +53,12 @@ const TYPES: { value: ReportType; label: string; icon: LucideIcon; description: 
   { value: 'plan', label: 'Intervention plan report', icon: Target, description: 'A printable intervention plan with goals and progress records.', subject: 'plan' },
   { value: 'group', label: 'Reading group report', icon: UsersRound, description: 'Group roster with attendance, or the weekly schedule for all groups.', subject: 'group' },
   { value: 'assessments', label: 'Assessment history report', icon: ClipboardList, description: 'Every assessment for a student with detailed results.', subject: 'student' },
+  { value: 'imported', label: 'Imported assessment report', icon: FileScan, description: 'One imported result with section and task scores.', subject: 'student-assessment', group: 'Imported assessments' },
+  { value: 'questions', label: 'Question-level grading report', icon: ListChecks, description: 'Every answer, the answer key, the points and how it was graded.', subject: 'student-assessment', group: 'Imported assessments' },
+  { value: 'phonics-assessment', label: 'Phonics assessment report', icon: BookOpen, description: 'Imported phonics results across the 13 skill sets.', subject: 'student', group: 'Imported assessments' },
+  { value: 'spelling', label: 'Spelling assessment report', icon: SpellCheck, description: 'Spelling results over time and words to practise.', subject: 'student', group: 'Imported assessments' },
+  { value: 'comparison', label: 'Assessment comparison report', icon: GitCompareArrows, description: 'Attempts of the same assessment side by side, with forms.', subject: 'student-template', group: 'Imported assessments' },
+  { value: 'imported-progress', label: 'Student progress report', icon: TrendingUp, description: 'First and latest imported results for each assessment.', subject: 'student', group: 'Imported assessments' },
 ];
 
 export function ReportsPage({ query }: { query: URLSearchParams }) {
@@ -71,6 +83,8 @@ export function ReportsPage({ query }: { query: URLSearchParams }) {
   const studentId = query.get('student') ?? '';
   const planId = query.get('plan') ?? '';
   const groupId = query.get('group') ?? '';
+  const assessmentId = query.get('assessment') ?? '';
+  const itemplateId = query.get('itemplate') ?? '';
   const from = query.get('from') ?? '';
   const to = query.get('to') ?? '';
   const def = TYPES.find((t) => t.value === type)!;
@@ -83,16 +97,16 @@ export function ReportsPage({ query }: { query: URLSearchParams }) {
   });
 
   const setQ = (patch: Record<string, string | undefined>) =>
-    navigate(withQuery('/reports', { type, student: studentId, plan: planId, group: groupId, from, to, ...patch }), { replace: true });
+    navigate(withQuery('/reports', { type, student: studentId, plan: planId, group: groupId, assessment: assessmentId || undefined, itemplate: itemplateId || undefined, from, to, ...patch }), { replace: true });
 
-  const ids = { type: useFieldId('rt'), subject: useFieldId('rs'), from: useFieldId('rf'), to: useFieldId('rto') };
+  const ids = { pick: useFieldId('rp'), type: useFieldId('rt'), subject: useFieldId('rs'), from: useFieldId('rf'), to: useFieldId('rto') };
 
   const activeStudents = useMemo(() => (all?.students ?? []).filter((s) => s.status === 'active' || s.id === studentId).sort(byName), [all, studentId]);
 
   // Default the subject when switching report types.
   useEffect(() => {
     if (!all) return;
-    if (def.subject === 'student' && !studentId && activeStudents.length) setQ({ student: activeStudents[0].id });
+    if (def.subject.startsWith('student') && def.subject !== 'student-optional' && !studentId && activeStudents.length) setQ({ student: activeStudents[0].id });
     if (def.subject === 'plan' && !planId && all.plans.length) {
       const rank = (status: string) => (status === 'active' ? 0 : status === 'planned' ? 1 : 2);
       const p = [...all.plans].sort((a, b) => rank(a.status) - rank(b.status) || b.startDate.localeCompare(a.startDate))[0];
@@ -103,6 +117,10 @@ export function ReportsPage({ query }: { query: URLSearchParams }) {
 
   const plan = all?.plans.find((p) => p.id === planId);
   const sd = all && studentId ? studentData(all, studentId) : null;
+  const importedList = sd ? importedOf(sd) : [];
+  const importedTemplates = [...new Map(importedList.map((a) => [a.imported.importTemplateId, a.imported.templateName])).entries()];
+  const chosenImported = importedList.find((a) => a.id === assessmentId) ?? importedList[importedList.length - 1];
+  const chosenTemplate = importedTemplates.some(([id]) => id === itemplateId) ? itemplateId : (chosenImported?.imported.importTemplateId ?? '');
   const reportOpts: ReportOptions = { ...opts, from: from || undefined, to: to || undefined };
 
   const docTitle = useMemo(() => {
@@ -135,6 +153,16 @@ export function ReportsPage({ query }: { query: URLSearchParams }) {
     else if (type === 'fluency') doc = <FluencyReport data={sd} opts={reportOpts} settings={settings} />;
     else if (type === 'comprehension') doc = <ComprehensionReport data={sd} opts={reportOpts} settings={settings} />;
     else if (type === 'assessments') doc = <AssessmentHistoryReport data={sd} opts={reportOpts} settings={settings} />;
+    else if (type === 'phonics-assessment') doc = <PhonicsAssessmentReport data={sd} opts={reportOpts} settings={settings} />;
+    else if (type === 'spelling') doc = <SpellingAssessmentReport data={sd} opts={reportOpts} settings={settings} />;
+    else if (type === 'imported-progress') doc = <ImportedProgressReport data={sd} opts={reportOpts} settings={settings} />;
+  } else if (def.subject === 'student-assessment' || def.subject === 'student-template') {
+    if (!activeStudents.length) missing = 'Add a student first.';
+    else if (!sd) missing = 'Choose a student.';
+    else if (!importedList.length) missing = 'This student has no imported assessments yet. Use the Assessment Importer to grade one.';
+    else if (type === 'imported' && chosenImported) doc = <ImportedAssessmentReport data={sd} a={chosenImported} opts={reportOpts} settings={settings} />;
+    else if (type === 'questions' && chosenImported) doc = <QuestionGradingReport data={sd} a={chosenImported} opts={reportOpts} settings={settings} />;
+    else if (type === 'comparison') doc = <AssessmentComparisonReport data={sd} templateId={chosenTemplate} opts={reportOpts} settings={settings} />;
   } else if (def.subject === 'student-optional') {
     doc = <SessionReport all={all} studentId={studentId || undefined} opts={reportOpts} settings={settings} />;
   } else if (def.subject === 'plan') {
@@ -163,12 +191,15 @@ export function ReportsPage({ query }: { query: URLSearchParams }) {
         <div className="grid gap-5 lg:grid-cols-[300px_1fr]">
           <nav aria-label="Report types" className="card overflow-hidden">
             <ul>
-              {TYPES.map((t) => (
+              {TYPES.map((t, k) => (
                 <li key={t.value}>
+                  {t.group && t.group !== TYPES[k - 1]?.group && (
+                    <p className="border-b border-line bg-surface-2 px-4 py-2 text-[11px] font-semibold tracking-wide text-muted uppercase">{t.group}</p>
+                  )}
                   <button
                     type="button"
                     aria-current={type === t.value ? 'true' : undefined}
-                    onClick={() => navigate(withQuery('/reports', { type: t.value, student: t.subject.startsWith('student') ? studentId : undefined, from, to }), { replace: true })}
+                    onClick={() => navigate(withQuery('/reports', { type: t.value, student: t.subject.startsWith('student') ? studentId : undefined, assessment: assessmentId || undefined, from, to }), { replace: true })}
                     className={cx(
                       'flex w-full items-start gap-3 border-b border-line px-4 py-3 text-left transition-colors last:border-b-0',
                       type === t.value ? 'bg-blue-soft' : 'hover:bg-surface-2',
@@ -189,6 +220,34 @@ export function ReportsPage({ query }: { query: URLSearchParams }) {
               {def.subject === 'student' && (
                 <Field label="Student" htmlFor={ids.subject}>
                   <StudentSelect id={ids.subject} students={activeStudents} value={studentId} onChange={(id) => setQ({ student: id })} />
+                </Field>
+              )}
+              {(def.subject === 'student-assessment' || def.subject === 'student-template') && (
+                <Field label="Student" htmlFor={ids.subject}>
+                  <StudentSelect id={ids.subject} students={activeStudents} value={studentId} onChange={(id) => setQ({ student: id, assessment: undefined, itemplate: undefined })} />
+                </Field>
+              )}
+              {def.subject === 'student-assessment' && importedList.length > 0 && (
+                <Field label="Imported assessment" htmlFor={ids.pick} className="sm:col-span-3">
+                  <Select id={ids.pick} value={chosenImported?.id ?? ''} onChange={(e) => setQ({ assessment: e.target.value })}>
+                    {[...importedList].reverse().map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {a.date} · {a.imported.templateName}
+                        {a.imported.form ? ` (Form ${a.imported.form})` : ''} · {a.imported.totals.score}/{a.imported.totals.max}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              )}
+              {def.subject === 'student-template' && importedTemplates.length > 0 && (
+                <Field label="Assessment to compare" htmlFor={ids.pick} className="sm:col-span-3">
+                  <Select id={ids.pick} value={chosenTemplate} onChange={(e) => setQ({ itemplate: e.target.value })}>
+                    {importedTemplates.map(([id, name]) => (
+                      <option key={id} value={id}>
+                        {name} ({importedList.filter((a) => a.imported.importTemplateId === id).length} results)
+                      </option>
+                    ))}
+                  </Select>
                 </Field>
               )}
               {def.subject === 'student-optional' && (

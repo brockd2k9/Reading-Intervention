@@ -275,4 +275,6 @@ export interface ImportedDetails {
   comments?: string;
   rules: ScoringRules;
   gradedAt: string;
+  /** Set when the teacher adjusted scores after saving. */
+  adjustedAt?: string;
 }

@@ -22,6 +22,7 @@ import {
   Check,
   HardDriveDownload,
   FlaskConical,
+  FileScan,
 } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useSettings, useNow } from './context';
@@ -33,6 +34,7 @@ export const NAV = [
   { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, href: '#/dashboard' },
   { key: 'students', label: 'Students', icon: Users, href: '#/students' },
   { key: 'assessments', label: 'Assessments', icon: ClipboardList, href: '#/assessments' },
+  { key: 'importer', label: 'Assessment Importer', icon: FileScan, href: '#/importer' },
   { key: 'skills', label: 'Skill Tracker', icon: ListChecks, href: '#/skills' },
   { key: 'plans', label: 'Intervention Plans', icon: Target, href: '#/plans' },
   { key: 'sessions', label: 'Session Logs', icon: CalendarCheck2, href: '#/sessions' },

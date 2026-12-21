@@ -190,6 +190,82 @@ const SECTIONS: { group: string; topics: Topic[] }[] = [
     ],
   },
   {
+    group: 'Assessment Importer',
+    topics: [
+      {
+        id: 'importer-overview',
+        title: 'What the Assessment Importer does',
+        text: 'importer pdf upload blank completed template grade automatically offline scan handwriting',
+        body: (
+          <>
+            <P>The Assessment Importer reads PDF assessments on this computer. It has two jobs:</P>
+            <L
+              items={[
+                <><strong>Create a template from a blank assessment.</strong> Upload an unanswered PDF. The importer finds the title, sections, questions, maximum scores and answer spaces, and shows them next to the page for you to check and correct before anything is saved.</>,
+                <><strong>Grade a completed assessment.</strong> Upload a student's completed copy. The importer reads the name, date, form and answers, grades them with the template's answer key, and shows every answer for review before the result is saved to the student you choose.</>,
+              ]}
+            />
+            <P>Everything happens inside this file in your browser. No PDF, image or answer is sent over the internet.</P>
+          </>
+        ),
+      },
+      {
+        id: 'importer-recognition',
+        title: 'How reliable is the reading of scans and handwriting?',
+        text: 'handwriting ocr recognition confidence uncertain review accuracy scan quality',
+        body: (
+          <>
+            <P>PDFs with typed text or filled-in form fields are read exactly. Scanned pages and handwriting are read with text recognition, which is an estimate and is sometimes wrong, especially with faint, crooked or joined-up writing.</P>
+            <L
+              items={[
+                'Each answer read from a scan has a confidence estimate. Only answers above your threshold that match the answer key are graded automatically; everything else is marked "Needs review".',
+                'Answers that do not match the key are never marked wrong automatically when they came from a scan, because the mismatch may be a reading error.',
+                'You can turn on "Review every answer read from a scan" in Settings > Assessment Importer.',
+                'A result cannot be saved while any answer still needs review.',
+                'The student is never chosen automatically. The importer suggests names that look like the name on the paper; you pick the student.',
+              ]}
+            />
+            <P>For best results scan at 300 dpi in black and white or grayscale, keep pages straight, and ask students to write answers inside the answer spaces.</P>
+          </>
+        ),
+      },
+      {
+        id: 'importer-keys',
+        title: 'Answer keys, written answers and partial credit',
+        text: 'answer key missing rubric written answer partial credit spelling alternative numeric tolerance',
+        body: (
+          <L
+            items={[
+              'The importer never invents an answer key. If a question has no key, it is left for you to score.',
+              'Spelling is marked exactly. You can list alternative accepted spellings and choose whether capitals and punctuation matter.',
+              'Number answers can be exact or allow a tolerance you set.',
+              'Written answers are scored by you, using a rubric if the template has one.',
+              'Partial credit, how unanswered questions count, and percentage rounding are set in each template\'s scoring rules.',
+            ]}
+          />
+        ),
+      },
+      {
+        id: 'importer-results',
+        title: 'Where imported results go',
+        text: 'imported result history student assessments reports skill tracker adjust scores forms comparison',
+        body: (
+          <>
+            <P>A saved result is added to the student's assessment history as a new record; it never replaces an earlier result. It appears in Progress monitoring, the dashboard and reports, including the six importer reports under Reports &gt; Imported assessments.</P>
+            <P>Skill Tracker statuses are not changed from a score. After saving, you can choose to update a skill status yourself, or skip it. To change a score later, open the result and use "Adjust scores".</P>
+            <P>Different forms of an assessment (for example Form A and Form B) are not assumed to be equally difficult. Comparisons show the form for every result.</P>
+          </>
+        ),
+      },
+      {
+        id: 'importer-privacy',
+        title: 'Are uploaded PDFs kept?',
+        text: 'pdf stored kept deleted privacy documents backup',
+        body: <P>By default an uploaded PDF is discarded after it has been processed, and only the template or the reviewed result is saved. You can choose to keep a copy, either for one document or by default in Settings &gt; Assessment Importer. Kept copies stay in this browser only, are not included in backup files, are deleted with the student or result they belong to, and can all be deleted at once in Settings &gt; Assessment Importer.</P>,
+      },
+    ],
+  },
+  {
     group: 'Troubleshooting',
     topics: [
       {

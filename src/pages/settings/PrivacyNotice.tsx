@@ -1,4 +1,4 @@
-import { CloudOff, Database, HardDriveDownload, ShieldCheck, UserCheck, WifiOff } from 'lucide-react';
+import { CloudOff, Database, FileScan, HardDriveDownload, ShieldCheck, UserCheck, WifiOff } from 'lucide-react';
 import { Card } from '../../components/ui';
 
 export function PrivacyNotice() {
@@ -17,6 +17,11 @@ export function PrivacyNotice() {
       icon: CloudOff,
       title: 'Nothing is transmitted',
       text: 'Student information is never sent over the internet by this application. Backups and CSV files are saved only where you choose to save them.',
+    },
+    {
+      icon: FileScan,
+      title: 'Imported documents are read on this computer',
+      text: 'The Assessment Importer reads PDFs and scans inside this browser using built-in components. Nothing is uploaded or sent to a recognition service. An uploaded PDF is discarded after processing unless you choose to keep a copy; kept copies stay in this browser, are not included in backups, and can be deleted in Settings > Assessment Importer.',
     },
     {
       icon: HardDriveDownload,

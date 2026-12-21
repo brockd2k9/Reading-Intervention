@@ -104,11 +104,11 @@ export function ReportFooter({ settings }: { settings: AppSettings }) {
   );
 }
 
-function Empty({ children }: { children: ReactNode }) {
+export function Empty({ children }: { children: ReactNode }) {
   return <p className="rounded border border-dashed border-[#D3D9D5] px-4 py-5 text-center text-[12.5px] text-[#7B858D]">{children}</p>;
 }
 
-function SmallTable({ head, rows, align }: { head: string[]; rows: ReactNode[][]; align?: ('left' | 'right')[] }) {
+export function SmallTable({ head, rows, align }: { head: string[]; rows: ReactNode[][]; align?: ('left' | 'right')[] }) {
   return (
     <table className="table-base text-[12.5px] [&_td]:py-2 [&_th]:py-2">
       <thead>
@@ -135,7 +135,7 @@ function SmallTable({ head, rows, align }: { head: string[]; rows: ReactNode[][]
   );
 }
 
-function studentMeta(s: Student) {
+export function studentMeta(s: Student) {
   return [
     { label: 'Grade', value: gradeLabel(s.grade) },
     { label: 'Intervention status', value: INTERVENTION_STATUS_LABELS[s.interventionStatus] },
@@ -411,7 +411,7 @@ export function StudentReport({ data, all, opts, settings }: { data: StudentData
       <RSection title="Comprehension and general reading">
         <RatingSection data={data} categories={['comprehension']} title="Comprehension ratings" from={opts.from} to={opts.to} includeObservations={false} />
         <div className="mt-5">
-          <ScoreSection data={data} categories={['general', 'comprehension', 'custom']} title="Other scored results" from={opts.from} to={opts.to} print charts={opts.includeCharts} />
+          <ScoreSection data={data} categories={['general', 'spelling', 'comprehension', 'custom']} title="Other scored results (including spelling)" from={opts.from} to={opts.to} print charts={opts.includeCharts} />
         </div>
       </RSection>
       <RSection title="Intervention history">

@@ -23,6 +23,9 @@ import { SettingsPage } from '../pages/settings/SettingsPage';
 import { HelpPage } from '../pages/help/HelpPage';
 import { Onboarding } from '../pages/onboarding/Onboarding';
 import { NotFound } from '../pages/NotFound';
+import { ImporterPage } from '../pages/importer/ImporterPage';
+import { TemplateReviewPage, TemplateEditPage } from '../pages/importer/TemplateEditor';
+import { GradingReviewPage } from '../pages/importer/GradingReview';
 
 export function App() {
   const route = useRoute();
@@ -68,6 +71,12 @@ export function App() {
       else if (id && sub === 'edit') page = <AssessmentEditor id={id} query={route.query} />;
       else if (id) page = <AssessmentDetail id={id} />;
       else page = <AssessmentsPage query={route.query} />;
+      break;
+    case 'importer':
+      if (id === 'review-template') page = <TemplateReviewPage />;
+      else if (id === 'grade') page = <GradingReviewPage />;
+      else if (id === 'templates' && sub) page = <TemplateEditPage key={sub} id={sub} />;
+      else page = <ImporterPage query={route.query} />;
       break;
     case 'skills':
       page = <SkillTracker query={route.query} />;

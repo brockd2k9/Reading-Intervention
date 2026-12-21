@@ -165,7 +165,7 @@ function ProgressBody({ studentId, from, to, setQ }: { studentId: string; from: 
                 <RatingSection data={data} categories={['comprehension']} title="Comprehension ratings" from={from || undefined} to={to || undefined} />
               </Card>
               <Card>
-                <ScoreSection data={data} categories={['general', ...(hasCustom ? ['custom'] : [])]} title="Sight words and other scored results" from={from || undefined} to={to || undefined} />
+                <ScoreSection data={data} categories={['general', 'spelling', 'comprehension', ...(hasCustom ? ['custom'] : [])]} title="Spelling, sight words and other scored results" from={from || undefined} to={to || undefined} />
               </Card>
               <Card>
                 <RatingSection data={data} categories={['general', 'fluency', 'custom']} title="Other ratings" from={from || undefined} to={to || undefined} />

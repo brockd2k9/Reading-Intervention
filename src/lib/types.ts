@@ -275,6 +275,23 @@ export interface AppSettings {
   /** Built-in skills the teacher has chosen to hide from the tracker. */
   hiddenSkillIds: string[];
   onboardingComplete: boolean;
+  /** Assessment Importer options (v1.1). */
+  importer: ImporterSettings;
+}
+
+export interface ImporterSettings {
+  /** Keep a copy of uploaded PDFs in this browser after processing (off = discard after processing). */
+  keepSourceDocuments: boolean;
+  /** Answers read from scans/handwriting at or above this confidence estimate may be graded automatically. */
+  autoAcceptConfidence: number;
+  /** Ask the teacher to look at every answer read from a scan, even confident ones. */
+  reviewAllOcr: boolean;
+  /** Maximum pages processed per document. */
+  maxPages: number;
+  /** Read written dates as day/month/year. */
+  dateDayFirst: boolean;
+  /** After saving phonics results: never touch the Skill Tracker, or offer optional updates for the teacher to choose. */
+  skillTrackerUpdates: 'off' | 'offer';
 }
 
 export interface MetaRecord {

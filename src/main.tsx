@@ -9,5 +9,3 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 );
 
-// TEMP (stage 2 verification): exposes the engine self-test for automated checks.
-(window as unknown as { __rimSelfTest: unknown }).__rimSelfTest = () => import('./lib/importer/selftest').then((m) => m.runEngineSelfTest());

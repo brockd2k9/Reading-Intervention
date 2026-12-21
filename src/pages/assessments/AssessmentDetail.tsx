@@ -9,6 +9,7 @@ import { fluencySeries, fullName, newestFirst } from '../../lib/insights';
 import { Badge, Button, Card, KeyValue, Notice, PageHeader, SampleBadge, Spinner } from '../../components/ui';
 import { NatureTag, gradeLabel } from '../../components/domain';
 import { TrendChart, ChartEmpty } from '../../components/charts';
+import { ImportedResultView } from '../importer/ImportedView';
 import { assessmentHeadline, assessmentSummaryItems, type SummaryItem } from './summary';
 
 const REPORT_TYPE: Record<string, string> = { phonics: 'phonics', fluency: 'fluency', comprehension: 'comprehension' };
@@ -80,17 +81,25 @@ export function AssessmentDetail({ id }: { id: string }) {
         description={`${fullName(student)} · ${fmt(a.date)}${a.assessmentType ? ` · ${a.assessmentType}` : ''}`}
         actions={
           <>
-            {REPORT_TYPE[a.category] && (
-              <Button icon={FileText} onClick={() => navigate(withQuery('/reports', { type: REPORT_TYPE[a.category], student: a.studentId }))}>
+            {(a.imported || REPORT_TYPE[a.category]) && (
+              <Button icon={FileText} onClick={() => navigate(withQuery('/reports', a.imported ? { type: 'imported', student: a.studentId, assessment: a.id } : { type: REPORT_TYPE[a.category], student: a.studentId }))}>
                 Report
               </Button>
             )}
-            <Button icon={Plus} onClick={() => navigate(withQuery('/assessments/new', { student: a.studentId, template: a.templateId }))}>
-              Record another
-            </Button>
-            <Button icon={Pencil} onClick={() => navigate(`/assessments/${a.id}/edit`)}>
-              Edit
-            </Button>
+            {a.imported ? (
+              <Button icon={Plus} onClick={() => navigate(withQuery('/importer', { template: a.imported!.importTemplateId }))}>
+                Import another
+              </Button>
+            ) : (
+              <>
+                <Button icon={Plus} onClick={() => navigate(withQuery('/assessments/new', { student: a.studentId, template: a.templateId }))}>
+                  Record another
+                </Button>
+                <Button icon={Pencil} onClick={() => navigate(`/assessments/${a.id}/edit`)}>
+                  Edit
+                </Button>
+              </>
+            )}
             <Button icon={Trash2} variant="ghost" onClick={onDelete} className="hover:text-danger">
               Delete
             </Button>
@@ -100,12 +109,13 @@ export function AssessmentDetail({ id }: { id: string }) {
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-5">
-          {items.length === 0 && (
+          {a.imported && <ImportedResultView a={a} />}
+          {!a.imported && items.length === 0 && (
             <Card>
               <p className="text-sm text-muted">No results were entered for this assessment.</p>
             </Card>
           )}
-          {groups
+          {!a.imported && groups
             .filter((g) => g.items.length)
             .map((g) => (
               <Card

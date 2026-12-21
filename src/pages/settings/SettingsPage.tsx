@@ -10,11 +10,13 @@ import { RATING_SCALES, DEFAULT_GRADES, DEFAULT_CONCERNS, currentAcademicYear } 
 import type { AppSettings, DateFormat, RatingScale, ThemePref } from '../../lib/types';
 import { formatDate, todayISO } from '../../lib/dates';
 import { PrivacyNotice } from './PrivacyNotice';
+import { ImporterSettingsPanel } from './ImporterSettings';
 
-type Tab = 'general' | 'assessments' | 'reports' | 'data' | 'privacy';
+type Tab = 'general' | 'assessments' | 'importer' | 'reports' | 'data' | 'privacy';
 const TABS: { value: Tab; label: string }[] = [
   { value: 'general', label: 'General' },
   { value: 'assessments', label: 'Assessments & scoring' },
+  { value: 'importer', label: 'Assessment Importer' },
   { value: 'reports', label: 'Reports' },
   { value: 'data', label: 'Data & backups' },
   { value: 'privacy', label: 'Privacy' },
@@ -37,6 +39,7 @@ export function SettingsPage({ tab: tabParam }: { tab?: string }) {
           <ListSettings />
         </div>
       )}
+      {tab === 'importer' && <ImporterSettingsPanel />}
       {tab === 'reports' && <ReportSettings />}
       {tab === 'data' && <DataManagement />}
       {tab === 'privacy' && <PrivacyNotice />}

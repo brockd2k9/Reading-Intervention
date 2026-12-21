@@ -11,6 +11,7 @@ import {
   exportTemplatesJson,
   parseTemplatesJson,
   saveImportedAssessment,
+  updateImportedItems,
   storeDocument,
   deleteAllDocuments,
   validateTemplate,
@@ -127,6 +128,17 @@ describe('saving results', () => {
     expect(linked?.fields.map((f) => f.id)).toEqual(['sec-2', 'total', 'sec-1']);
     // History snapshot is unchanged
     expect((await db.assessments.get(r1.id))?.imported?.sections[0].name).toBe('Words');
+
+    // A teacher adjustment recalculates this record only
+    const saved = (await db.assessments.get(r1.id))!;
+    const items = saved.imported!.items.map((i) => (i.questionId === 'q2' ? { ...i, score: 1, outcome: 'correct' as const, status: 'confirmed' as const, corrected: true } : i));
+    const adj = await updateImportedItems(r1.id, items);
+    expect(adj.values.total).toEqual({ correct: 2, total: 2 });
+    expect(adj.values['sec-1']).toEqual({ correct: 2, total: 2 });
+    expect(adj.imported?.totals.percent).toBe(100);
+    expect(adj.imported?.adjustedAt).toBeTruthy();
+    expect((await db.assessments.get(r2.id))?.imported?.adjustedAt).toBeUndefined();
+    await expect(updateImportedItems(r1.id, items.map((i) => ({ ...i, status: 'uncertain' as const })))).rejects.toThrow(/uncertain/);
   });
 
   it('backs up templates and results, restores them, and never includes stored PDFs', async () => {

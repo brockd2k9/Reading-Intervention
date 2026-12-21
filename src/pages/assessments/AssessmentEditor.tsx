@@ -240,6 +240,17 @@ export function AssessmentEditor({ id, query }: { id?: string; query: URLSearchP
       </>
     );
   }
+  if (existing?.imported) {
+    return (
+      <>
+        <PageHeader title="Imported assessment" crumbs={[{ label: 'Assessments', href: '#/assessments' }, { label: 'Imported assessment' }]} />
+        <Notice tone="blue" icon={AlertTriangle}>
+          This result was graded question by question with the Assessment Importer, so its scores are changed on the result page (use “Adjust scores”).{' '}
+          <a href={`#/assessments/${existing.id}`} className="underline">Open the result</a>
+        </Notice>
+      </>
+    );
+  }
 
   const student = studentOptions.find((s) => s.id === studentId);
 

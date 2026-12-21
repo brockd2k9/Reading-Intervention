@@ -5,8 +5,9 @@
  */
 import { db, newId, nowISO } from '../db';
 import type { Assessment, AssessmentCategory, AssessmentField, AssessmentTemplate } from '../types';
-import type { ImportAssessmentType, ImportTemplate, ImportedDetails, StoredDocument, TemplateQuestion, TemplateSection } from './types';
+import type { GradedItem, ImportAssessmentType, ImportTemplate, ImportedDetails, StoredDocument, TemplateQuestion, TemplateSection } from './types';
 import { DEFAULT_RULES } from './recognize';
+import { calculate, reviewCounts } from './grading';
 
 export const TYPE_LABELS: Record<ImportAssessmentType, string> = {
   phonics: 'Phonics',
@@ -315,4 +316,23 @@ export async function saveImportedAssessment(input: SaveResultInput): Promise<As
     await db.assessments.add(rec);
   });
   return rec;
+}
+
+/**
+ * Teacher adjustment of a saved imported result (e.g. a score changed after a conference).
+ * Recalculates totals from the items and updates only this assessment.
+ */
+export async function updateImportedItems(assessmentId: string, items: GradedItem[]): Promise<Assessment> {
+  const a = await db.assessments.get(assessmentId);
+  if (!a?.imported) throw new Error('This assessment was not imported.');
+  if (items.some((i) => i.status === 'uncertain')) throw new Error('Resolve every uncertain answer before saving.');
+  const sections = a.imported.sections.map((s) => ({ id: s.sectionId, name: s.name, skillSet: s.skillSet, category: s.category, tasks: a.imported!.tasks.filter((t) => t.sectionId === s.sectionId).map((t) => ({ id: t.taskId, name: t.name })) }));
+  const calc = calculate(items, { sections }, a.imported.rules);
+  const imported: ImportedDetails = { ...a.imported, items, ...calc, review: reviewCounts(items), adjustedAt: nowISO() };
+  const values: Assessment['values'] = { ...a.values };
+  for (const s of calc.sections) values[s.sectionId] = { correct: s.score, total: s.max };
+  values.total = { correct: calc.totals.score, total: calc.totals.max };
+  const next: Assessment = { ...a, values, imported, updatedAt: nowISO() };
+  await db.assessments.put(next);
+  return next;
 }

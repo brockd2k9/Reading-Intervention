@@ -118,6 +118,7 @@ export function normalizeSettings(stored: Partial<AppSettings> | undefined | nul
     ...d,
     ...stored,
     report: { ...d.report, ...(stored.report ?? {}) },
+    importer: { ...d.importer, ...(stored.importer ?? {}) },
   };
   // Ensure every default rating scale exists (users may rename labels).
   const scales = Array.isArray(stored.ratingScales) ? stored.ratingScales : [];

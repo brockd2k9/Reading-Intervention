@@ -51,6 +51,10 @@ export function assessmentSummaryItems(
 
 /** One-line summary for tables and reports. */
 export function assessmentHeadline(a: Assessment, t: AssessmentTemplate | undefined, scale: (id: string) => RatingScale): string {
+  if (a.imported) {
+    const x = a.imported.totals;
+    return `${x.score}/${x.max}${x.percent !== null ? ` (${x.percent}%)` : ''}${a.imported.form ? ` · Form ${a.imported.form}` : ''}`;
+  }
   if (a.category === 'fluency' && a.fluency) {
     const f = a.fluency;
     const parts: string[] = [];

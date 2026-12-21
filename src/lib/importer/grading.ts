@@ -135,16 +135,21 @@ export function gradeItem(q: TemplateQuestion, input: ResponseInput, rules: Scor
   const confident = !recognized || (input.confidence !== null && input.confidence >= rules.autoAcceptConfidence);
   const trusted = confident && !(recognized && rules.reviewAllOcr) && !(input.flags?.length);
 
+  // Oral or observed items are always scored by the teacher.
+  if (q.kind === 'item') {
+    return { ...base, outcome: 'ungraded', score: null, status: 'uncertain', wasUncertain: true, reasons: [...reasons, 'Oral or observed item: mark it correct or incorrect.'] };
+  }
   // Nothing found at all and no document data: teacher enters it.
   if (input.source === 'none') {
     return { ...base, outcome: 'ungraded', score: null, status: 'uncertain', wasUncertain: true, reasons: [...reasons, 'No answer was read from the document. Enter the answer or score it.'] };
   }
 
+  // Something is there but could not be read: the teacher reads it.
+  if (!input.blank && !input.recognized?.trim()) {
+    return { ...base, response: null, outcome: 'ungraded', score: null, status: 'uncertain', wasUncertain: true, reasons: reasons.length ? reasons : ['An answer appears to be written here, but it could not be read. Enter what the student wrote.'] };
+  }
   // Blank answer
-  if (input.blank || !input.recognized?.trim()) {
-    if (q.kind === 'item') {
-      return { ...base, response: null, outcome: 'ungraded', score: null, status: 'uncertain', wasUncertain: true, reasons: [...reasons, 'Oral or observed item: mark it correct or incorrect.'] };
-    }
+  if (input.blank) {
     if (!trusted) {
       return {
         ...base,
@@ -162,14 +167,9 @@ export function gradeItem(q: TemplateQuestion, input: ResponseInput, rules: Scor
     return { ...base, response: null, outcome: 'unanswered', score: 0, status: 'auto', wasUncertain: false, reasons: [...reasons, 'Unanswered; scored 0.'] };
   }
 
-  const cmp = compare(q, input.recognized);
+  const cmp = compare(q, input.recognized ?? "");
   if (!cmp) {
-    const why =
-      q.kind === 'written'
-        ? 'Written response: score it yourself (with the rubric, if one is set).'
-        : q.kind === 'item'
-          ? 'Oral or observed item: mark it correct or incorrect.'
-          : 'No correct answer in the template: score it yourself.';
+    const why = q.kind === 'written' ? 'Written response: score it yourself (with the rubric, if one is set).' : 'No correct answer in the template: score it yourself.';
     return { ...base, outcome: 'ungraded', score: null, status: 'uncertain', wasUncertain: true, reasons: [...reasons, why] };
   }
   const score = roundScore(cmp.fraction * q.points);

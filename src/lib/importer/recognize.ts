@@ -564,6 +564,9 @@ export function recognizeStructure(input: { pages: PageLayout[]; fileName: strin
     if (!q.answerRegion) {
       const l = d.line;
       const lh = Math.max(l.h, 0.012);
+      // The answer area may reach up toward the line above, but not into it.
+      const above = all.filter((x) => x.page === l.page && x !== l && x.y + x.h <= l.y + l.h * 0.3 && x.x < l.x + 0.4);
+      const ceiling = above.length ? Math.max(...above.map((x) => x.y + x.h)) + 0.004 : 0;
       const nextLine = drafts[idx + 1]?.line;
       const bottom = nextLine && nextLine.page === l.page ? nextLine.y - 0.002 : Math.min(0.97, l.y + lh * 6);
       const sameLine = blanks.filter((b) => b.page === l.page && b.y + b.h > l.y - lh * 0.2 && b.y < l.y + l.h + lh * 0.6 && b.x > l.x + 0.01).sort((a, b) => a.x - b.x);
@@ -577,7 +580,8 @@ export function recognizeStructure(input: { pages: PageLayout[]; fileName: strin
         q.answerRegion = { page: l.page, x, y, w: x2 - x, h: y2 - y + 0.003 };
       } else if (sameLine.length) {
         const b = sameLine[0];
-        q.answerRegion = { page: l.page, x: Math.max(0, b.x - 0.005), y: Math.max(0, b.y - lh * 1.5), w: b.w + 0.01, h: lh * 1.5 + b.h + 0.004 };
+        const top = Math.max(ceiling, b.y - lh * 1.5);
+        q.answerRegion = { page: l.page, x: Math.max(0, b.x - 0.005), y: top, w: b.w + 0.01, h: b.y + b.h + 0.004 - top };
       } else if (below.length && q.kind !== 'multiple-choice') {
         const b = below[0];
         q.answerRegion = { page: l.page, x: Math.max(0, b.x - 0.005), y: Math.max(0, b.y - lh * 1.5), w: b.w + 0.01, h: lh * 1.5 + b.h + 0.004 };

@@ -89,6 +89,8 @@ export interface FluencyResult {
   /** Calculated on save, stored for history. null when not calculable. */
   wcpm: number | null;
   accuracy: number | null;
+  /** Set when the reading was recorded in the Fluency Assessment screen (v1.2). */
+  details?: import('./fluency/types').FluencyDetails;
 }
 
 export interface Assessment extends BaseRecord {
@@ -277,6 +279,17 @@ export interface AppSettings {
   onboardingComplete: boolean;
   /** Assessment Importer options (v1.1). */
   importer: ImporterSettings;
+  /** Fluency Passage Library options (v1.2). */
+  fluency: FluencySettings;
+}
+
+export interface FluencySettings {
+  /** Which error types count, and whether self-corrections count. */
+  rules: import('./fluency/types').ScoringRules;
+  /** Default timed reading length in seconds. */
+  defaultSeconds: number;
+  /** Passage text size in the reading and assessment views (px). */
+  fontSize: number;
 }
 
 export interface ImporterSettings {

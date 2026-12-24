@@ -15,7 +15,9 @@ import type {
   Student,
 } from './types';
 import type { ImportTemplate, StoredDocument } from './importer/types';
+import type { CustomPassage, PassageAssignment, PassageFavorite, PracticeAttempt } from './fluency/types';
 import { defaultSettings } from './defaults';
+import { normalizeRules } from './fluency/scoring';
 
 export const DB_NAME = 'ReadingInterventionManager';
 
@@ -34,6 +36,10 @@ export class RimDatabase extends Dexie {
   meta!: Table<MetaRecord, string>;
   importTemplates!: Table<ImportTemplate, string>; // v1.1 assessment structures (in backups)
   importDocuments!: Table<StoredDocument, string>; // v1.1 stored source PDFs (not in backups)
+  customPassages!: Table<CustomPassage, string>; // v1.2 teacher-made passages (built-in passages live in code)
+  passageFavorites!: Table<PassageFavorite, string>; // v1.2
+  fluencyPractice!: Table<PracticeAttempt, string>; // v1.2 repeated-reading practice attempts (kept apart from formal assessments)
+  passageAssignments!: Table<PassageAssignment, string>; // v1.2
 
   constructor(name = DB_NAME) {
     super(name);
@@ -56,6 +62,13 @@ export class RimDatabase extends Dexie {
       importTemplates: 'id, type, archived, linkedTemplateId, isSample',
       importDocuments: 'id, kind, templateId, assessmentId',
     });
+    // Version 3 (app 1.2): Fluency Passage Library. Adds tables only; existing data is untouched.
+    this.version(3).stores({
+      customPassages: 'id, grade, isSample',
+      passageFavorites: 'passageId',
+      fluencyPractice: 'id, studentId, passageId, assignmentId, date, isSample',
+      passageAssignments: 'id, studentId, passageId, status, isSample',
+    });
   }
 }
 
@@ -73,6 +86,10 @@ export const DATA_TABLES = [
   'groups',
   'resources',
   'importTemplates',
+  'customPassages',
+  'passageFavorites',
+  'passageAssignments',
+  'fluencyPractice',
 ] as const;
 
 export type DataTableName = (typeof DATA_TABLES)[number];
@@ -119,6 +136,7 @@ export function normalizeSettings(stored: Partial<AppSettings> | undefined | nul
     ...stored,
     report: { ...d.report, ...(stored.report ?? {}) },
     importer: { ...d.importer, ...(stored.importer ?? {}) },
+    fluency: { ...d.fluency, ...(stored.fluency ?? {}), rules: normalizeRules(stored.fluency?.rules) },
   };
   // Ensure every default rating scale exists (users may rename labels).
   const scales = Array.isArray(stored.ratingScales) ? stored.ratingScales : [];

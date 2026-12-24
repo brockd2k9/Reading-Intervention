@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   BookOpenCheck,
+  BookOpenText,
   CalendarCheck2,
   CircleHelp,
   ClipboardList,
@@ -35,6 +36,7 @@ export const NAV = [
   { key: 'students', label: 'Students', icon: Users, href: '#/students' },
   { key: 'assessments', label: 'Assessments', icon: ClipboardList, href: '#/assessments' },
   { key: 'importer', label: 'Assessment Importer', icon: FileScan, href: '#/importer' },
+  { key: 'fluency', label: 'Fluency', icon: BookOpenText, href: '#/fluency' },
   { key: 'skills', label: 'Skill Tracker', icon: ListChecks, href: '#/skills' },
   { key: 'plans', label: 'Intervention Plans', icon: Target, href: '#/plans' },
   { key: 'sessions', label: 'Session Logs', icon: CalendarCheck2, href: '#/sessions' },
@@ -269,6 +271,7 @@ function QuickAdd() {
   const items = [
     { label: 'Add student', href: '#/students?new=1' },
     { label: 'Record assessment', href: '#/assessments/new' },
+    { label: 'Start fluency assessment', href: '#/fluency/assess' },
     { label: 'Log session', href: '#/sessions?new=1' },
     { label: 'Create intervention plan', href: '#/plans/new' },
     { label: 'Generate report', href: '#/reports' },

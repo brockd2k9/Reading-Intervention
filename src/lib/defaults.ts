@@ -1,3 +1,4 @@
+import { DEFAULT_RULES } from './fluency/scoring';
 import type { AppSettings, AssessmentField, AssessmentTemplate, RatingScale, Skill, SkillCategory } from './types';
 
 // Built-in content. IDs are stable strings so that backups and sample data
@@ -79,6 +80,11 @@ export function defaultSettings(): AppSettings {
       maxPages: 20,
       dateDayFirst: false,
       skillTrackerUpdates: 'offer',
+    },
+    fluency: {
+      rules: DEFAULT_RULES,
+      defaultSeconds: 60,
+      fontSize: 24,
     },
   };
 }

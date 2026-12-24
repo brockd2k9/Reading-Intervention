@@ -50,6 +50,10 @@ const LABELS: Record<DataTableName, string> = {
   groups: 'Reading groups',
   resources: 'Resources',
   importTemplates: 'Imported assessment templates',
+  customPassages: 'My passages',
+  passageFavorites: 'Favorite passages',
+  passageAssignments: 'Passage assignments',
+  fluencyPractice: 'Practice readings',
 };
 
 export function tableLabel(t: DataTableName) {
@@ -94,12 +98,17 @@ const REQUIRED: Record<DataTableName, string[]> = {
   groups: ['id', 'name'],
   resources: ['id', 'title', 'type'],
   importTemplates: ['id', 'name', 'type', 'linkedTemplateId'],
+  customPassages: ['id', 'title', 'text', 'grade'],
+  passageFavorites: ['passageId'],
+  passageAssignments: ['id', 'studentId', 'passageId', 'kind', 'status'],
+  fluencyPractice: ['id', 'studentId', 'passageId', 'date'],
 };
 
 const DATE_FIELDS: Partial<Record<DataTableName, string[]>> = {
   assessments: ['date'],
   skillRecords: ['date'],
   sessions: ['date'],
+  fluencyPractice: ['date'],
 };
 
 /** Parse and validate a backup file's text. Never throws. */
@@ -169,9 +178,10 @@ export function validateBackupText(text: string): ValidationResult {
           errors.push(`${LABELS[t]} record ${i + 1} has an invalid date "${String(rec[f])}".`);
         }
       }
-      if (typeof rec.id === 'string') {
-        if (seen.has(rec.id)) errors.push(`${LABELS[t]} contains a duplicated record id.`);
-        seen.add(rec.id);
+      const key = t === 'passageFavorites' ? rec.passageId : rec.id;
+      if (typeof key === 'string') {
+        if (seen.has(key)) errors.push(`${LABELS[t]} contains a duplicated record id.`);
+        seen.add(key);
       }
     });
     if (errors.length > 25) {
@@ -191,7 +201,7 @@ export function validateBackupText(text: string): ValidationResult {
     if (orphans.length) warnings.push(`${orphans.length} ${LABELS[t].toLowerCase()} refer to a student not in this backup.`);
   };
   if (!errors.length) {
-    (['assessments', 'skillRecords', 'plans', 'sessions'] as DataTableName[]).forEach(orphanCheck);
+    (['assessments', 'skillRecords', 'plans', 'sessions', 'fluencyPractice', 'passageAssignments'] as DataTableName[]).forEach(orphanCheck);
     if (counts.students === 0 && DATA_TABLES.every((t) => counts[t] === 0)) {
       warnings.push('This backup contains no records.');
     }
@@ -249,7 +259,8 @@ export async function restoreBackup(
         added += rows.length;
       } else {
         const existing = new Set((await table.toCollection().primaryKeys()) as string[]);
-        const fresh = rows.filter((r) => !existing.has(r.id as string));
+        const key = (table.schema.primKey.keyPath as string) || 'id';
+        const fresh = rows.filter((r) => !existing.has(r[key] as string));
         skipped += rows.length - fresh.length;
         if (fresh.length) await table.bulkAdd(fresh);
         added += fresh.length;

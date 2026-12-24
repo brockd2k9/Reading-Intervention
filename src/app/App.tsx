@@ -26,6 +26,15 @@ import { NotFound } from '../pages/NotFound';
 import { ImporterPage } from '../pages/importer/ImporterPage';
 import { TemplateReviewPage, TemplateEditPage } from '../pages/importer/TemplateEditor';
 import { GradingReviewPage } from '../pages/importer/GradingReview';
+import { LibraryPage } from '../pages/fluency/LibraryPage';
+import { PassageDetail } from '../pages/fluency/PassageDetail';
+import { PassagePrint } from '../pages/fluency/PassagePrint';
+import { ReadingSession } from '../pages/fluency/ReadingSession';
+import { ResultPage } from '../pages/fluency/ResultPage';
+import { PracticePage } from '../pages/fluency/PracticePage';
+import { MyPassagesPage, PassageEditor } from '../pages/fluency/MyPassages';
+import { FluencyProgressPage } from '../pages/fluency/FluencyProgress';
+import { FluencyReportsPage } from '../pages/fluency/FluencyReports';
 
 export function App() {
   const route = useRoute();
@@ -78,6 +87,23 @@ export function App() {
       else if (id === 'templates' && sub) page = <TemplateEditPage key={sub} id={sub} />;
       else page = <ImporterPage query={route.query} />;
       break;
+    case 'fluency': {
+      const q = route.query.toString();
+      if (id === 'passages' && sub && route.path[3] === 'print') page = <PassagePrint key={sub} id={sub} query={route.query} />;
+      else if (id === 'passages' && sub) page = <PassageDetail key={sub} id={sub} />;
+      else if (id === 'assess') page = <ReadingSession key={`assess?${q}`} mode="assessment" query={route.query} />;
+      else if (id === 'practice' && sub === 'read') page = <ReadingSession key={`practice?${q}`} mode="practice" query={route.query} />;
+      else if (id === 'practice') page = <PracticePage query={route.query} />;
+      else if (id === 'results' && sub) page = <ResultPage key={sub} id={sub} />;
+      else if (id === 'my-passages' && sub === 'new') page = <PassageEditor key="new" />;
+      else if (id === 'my-passages' && sub && route.path[3] === 'edit') page = <PassageEditor key={sub} id={sub} />;
+      else if (id === 'my-passages') page = <MyPassagesPage />;
+      else if (id === 'progress') page = <FluencyProgressPage query={route.query} />;
+      else if (id === 'reports') page = <FluencyReportsPage key={q} query={route.query} />;
+      else if (!id) page = <LibraryPage />;
+      else page = <NotFound />;
+      break;
+    }
     case 'skills':
       page = <SkillTracker query={route.query} />;
       break;

@@ -8,7 +8,7 @@ This file records what is tested, how to run it, and the results of the latest r
 npm run typecheck     # TypeScript, strict
 npm test              # unit + data-layer tests (Vitest, fake-indexeddb)
 npm run package       # typecheck + tests + build + package checks (see below)
-npm run e2e -- dist/v1.3.0/Reading-Intervention-Manager/ReadingInterventionManager.html
+npm run e2e -- dist/v1.3.1/Reading-Intervention-Manager/ReadingInterventionManager.html
 RIM_ONLY='^(01|2[4-9]|30) ' node e2e/run-e2e.mjs   # quick local run of selected checks only (releases run all)
 ```
 
@@ -26,7 +26,7 @@ Environment: Linux container, Node 22, Playwright's bundled headless Chromium.
 | E2E against the **packaged** `dist/v1.3.0/.../ReadingInterventionManager.html` | **38/38 passed**, 118.5 s, 0 external requests, 0 console errors |
 | Older backups into the packaged 1.3.0 (script run by hand) | The SAMPLE-DATA.json files of the 1.0.0, 1.1.0 and 1.2.0 releases restored with "Add missing records"; every table count matched the file (e.g. 1.2.0: 5 students, 30 assessments, 59 skill records, 72 sessions, 2 practice readings); the students, assessments, fluency, Quick Phonics and reports pages opened with 0 errors |
 | In-place upgrade (script run by hand) | A persistent profile with 1.2.0 sample data, then opened with the 1.3.0 file: database 30 → 40, every existing table count unchanged, the three new tables added, a Quick Phonics draft could be started, fluency progress still shown, 0 page errors |
-| After 1.3.0: printable Quick Phonics forms (not yet packaged) | E2E against `build/index.html`: **39/39 passed** (new check 38), 111.8 s, 0 external requests, 0 console errors; `npm test` 195 passed, 1 skipped; typecheck clean |
+| **1.3.1** (printable Quick Phonics forms) | `npm run package` passed (typecheck, 195 tests passed and 1 skipped, 22 screenshots with 0 errors, ZIP 9.38 MB). E2E against the **packaged** `dist/v1.3.1/.../ReadingInterventionManager.html`: **39/39 passed** (new check 38), 112.6 s, 0 external requests, 0 console errors. The 1.0.0, 1.1.0 and 1.2.0 sample backups restored into 1.3.1 with every count matching; a profile with 1.3.0 sample data opened in 1.3.1 with every table count unchanged (no database change in 1.3.1). The packager refuses to rebuild 1.3.0 and 1.3.1. |
 | Release guard | `node scripts/package.mjs` refuses to rebuild 1.3.0 after packaging, and refuses 1.0.0, 1.1.0 and 1.2.0; `git status` shows the 1.0, 1.1 and 1.2 release files unchanged |
 
 Earlier results: 1.2.0 (2026-12-24) 156 unit tests and 31/31 E2E checks; 1.1.0 (2026-12-21) 86 unit tests and 24/24 E2E checks; 1.0.0 (2026-12-20) 37 unit tests and 15/15 E2E checks. Those checks are all still part of the suites above.

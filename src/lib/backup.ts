@@ -15,7 +15,7 @@ import { isValidISODate } from './dates';
 
 export const BACKUP_APP_ID = 'reading-intervention-manager';
 export const BACKUP_FORMAT_VERSION = 1;
-export const APP_VERSION = '1.3.0';
+export const APP_VERSION = '1.3.1';
 
 export type BackupData = Record<DataTableName, Record<string, unknown>[]>;
 

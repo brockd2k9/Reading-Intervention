@@ -161,6 +161,9 @@ Good to know:
     automatically. The Skill Tracker changes only if you choose to.
   - If the Student window does not open, allow pop-ups for the file or
     use Full-screen student view.
+  - Printable Forms (new in 1.3.1) prints a teacher record form and
+    student item sheets to give the assessment on paper. Enter the
+    marks afterwards in New Assessment to keep the result.
 
 
 WHERE YOUR RECORDS ARE KEPT

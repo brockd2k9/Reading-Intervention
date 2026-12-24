@@ -7,10 +7,11 @@ students, assessments, phonics skills, intervention plans, session
 logs, reading groups, progress monitoring and printable reports.
 Version 1.1 added the Assessment Importer. Version 1.2 added a Fluency
 Passage Library of 100 original passages with timed oral reading
-assessments. Version 1.3 adds the Quick Phonics Assessment: an
+assessments. Version 1.3 added the Quick Phonics Assessment: an
 item-by-item phonics assessment across 13 skill sets with original
 items, a student display, drafts, error analysis, progress tracking
-and printable reports.
+and printable reports. Version 1.4 adds a new look, a card-style
+Passage Library and passage collections.
 
 For the full guide, open USER-GUIDE.pdf. For a one-page introduction,
 open START-HERE.pdf.
@@ -125,6 +126,22 @@ Good to know:
   - Scoring rules (which marks count as errors) are in
     Settings > Fluency. Each result keeps the rules it was scored with.
   - No audio is recorded.
+
+
+PASSAGE LIBRARY AND COLLECTIONS (NEW IN 1.4)
+----------------------------------------------------------------------
+Version 1.4 gives the application a new look and shows the Passage
+Library as cards.
+
+  - Search, choose a grade or genre, select topic tags, or open "More
+    filters" for every filter and the sort order.
+  - The ••• button on a card adds the passage to favorites or a
+    collection, starts a fluency assessment or prints it.
+  - Collections are named groups of passages you make. Select "New
+    collection", then tick it in a passage's ••• menu (or "Add to
+    collection" on the passage page). Choose a collection above the
+    cards to see only its passages. Deleting a collection never deletes
+    passages or results. Collections are included in backups.
 
 
 QUICK PHONICS ASSESSMENT (NEW IN 1.3)

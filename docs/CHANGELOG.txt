@@ -1,7 +1,31 @@
 READING INTERVENTION MANAGER - CHANGELOG
 ======================================================================
 
-Version 1.3.1 ({{DATE}})
+Version 1.4.0 ({{DATE}})
+----------------------------------------------------------------------
+A new look for the whole application, a redesigned Passage Library and
+passage collections. Everything from earlier versions works as before,
+and existing records, backups and settings carry over.
+
+  - New look: a light sidebar with the current page highlighted, a
+    workspace card, an indigo accent colour, rounder cards and buttons,
+    and clearer page titles. The dark theme is updated to match.
+  - Passage Library: passages are shown as cards with a picture for the
+    topic (drawn by the application, no image files), the grade, genre
+    and topic tags, the first lines of the passage, the word count and
+    difficulty. Grade and genre menus beside the search box, topic tags,
+    and a "More filters" panel with every filter and the sort order.
+    Each card's ••• menu adds the passage to favorites or a collection,
+    starts a fluency assessment or prints the passage.
+  - Passage collections: make your own named groups of passages (for
+    example warm-up reads or a benchmark set), add passages from a card
+    or with "Add to collection" on the passage page, and choose a
+    collection to see only its passages, in the order added. Rename or
+    delete a collection at any time; deleting one never changes
+    passages or results. Collections are included in backups, and
+    backups from earlier versions restore as before.
+
+Version 1.3.1 (2026-12-24)
 ----------------------------------------------------------------------
 Adds printable Quick Phonics forms for giving the assessment on paper.
 Everything from earlier versions works as before, and existing records,

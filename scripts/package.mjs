@@ -27,7 +27,7 @@ const DIST = path.join(root, 'dist', `v${VERSION}`);
 const OUT = path.join(DIST, NAME);
 const ZIP = path.join(DIST, `${NAME}-v${VERSION}.zip`);
 // Released versions are never rebuilt or overwritten.
-const RELEASED = ['1.0.0', '1.1.0', '1.2.0', '1.3.0'];
+const RELEASED = ['1.0.0', '1.1.0', '1.2.0', '1.3.0', '1.3.1'];
 if (RELEASED.includes(VERSION) || fs.existsSync(ZIP)) {
   console.error(`[package] Refusing to rebuild version ${VERSION}: it has already been released. Bump the version first.`);
   process.exit(1);

@@ -42,7 +42,7 @@ import {
 } from './reportDocs';
 import { AssessmentComparisonReport, ImportedAssessmentReport, ImportedProgressReport, PhonicsAssessmentReport, QuestionGradingReport, SpellingAssessmentReport, importedOf } from './importedReports';
 
-type ReportType = 'student' | 'phonics' | 'fluency' | 'comprehension' | 'sessions' | 'plan' | 'group' | 'assessments' | 'imported' | 'questions' | 'phonics-assessment' | 'spelling' | 'comparison' | 'imported-progress' | 'qpa-result' | 'qpa-progress' | 'qpa-class';
+type ReportType = 'student' | 'phonics' | 'fluency' | 'comprehension' | 'sessions' | 'plan' | 'group' | 'assessments' | 'imported' | 'questions' | 'phonics-assessment' | 'spelling' | 'comparison' | 'imported-progress' | 'qpa-result' | 'qpa-progress' | 'qpa-class' | 'qpa-forms';
 type Subject = 'student' | 'student-optional' | 'plan' | 'group' | 'student-assessment' | 'student-template';
 
 const TYPES: { value: ReportType; label: string; icon: LucideIcon; description: string; subject: Subject; group?: string; href?: string }[] = [
@@ -57,6 +57,7 @@ const TYPES: { value: ReportType; label: string; icon: LucideIcon; description: 
   { value: 'qpa-result', label: 'Quick Phonics assessment report', icon: SpellCheck, description: 'One Quick Phonics Assessment with every skill set, task scores, error patterns and suggested focus.', subject: 'student', group: 'Quick Phonics Assessment', href: '/phonics/reports?type=result' },
   { value: 'qpa-progress', label: 'Quick Phonics progress report', icon: TrendingUp, description: 'Latest and previous results on the 13 skill sets. Suited to parent conferences.', subject: 'student', group: 'Quick Phonics Assessment', href: '/phonics/reports?type=progress' },
   { value: 'qpa-class', label: 'Class phonics summary', icon: UsersRound, description: 'Latest Quick Phonics result on each skill set for every active student.', subject: 'student', group: 'Quick Phonics Assessment', href: '/phonics/reports?type=class' },
+  { value: 'qpa-forms', label: 'Quick Phonics forms for paper', icon: Printer, description: 'Student item sheets and a teacher record form to give the assessment on paper.', subject: 'student', group: 'Quick Phonics Assessment', href: '/phonics/print' },
   { value: 'imported', label: 'Imported assessment report', icon: FileScan, description: 'One imported result with section and task scores.', subject: 'student-assessment', group: 'Imported assessments' },
   { value: 'questions', label: 'Question-level grading report', icon: ListChecks, description: 'Every answer, the answer key, the points and how it was graded.', subject: 'student-assessment', group: 'Imported assessments' },
   { value: 'phonics-assessment', label: 'Imported phonics assessment report', icon: BookOpen, description: 'Phonics results imported with the Assessment Importer, across the 13 skill sets.', subject: 'student', group: 'Imported assessments' },

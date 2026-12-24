@@ -42,6 +42,7 @@ import { ResultPage as PhonicsResultPage, ResultsIndexPage } from '../pages/phon
 import { PhonicsHistoryPage, PhonicsProgressPage } from '../pages/phonics/Progress';
 import { PhonicsReportsPage } from '../pages/phonics/Reports';
 import { CustomAssessmentsPage, ItemLibraryPage, ItemSetEditor } from '../pages/phonics/Library';
+import { PhonicsPrintPage } from '../pages/phonics/PrintForms';
 
 export function App() {
   const route = useRoute();
@@ -123,6 +124,7 @@ export function App() {
       else if (id === 'items' && sub && route.path[3] === 'edit') page = <ItemSetEditor key={sub} id={sub} />;
       else if (id === 'items') page = <ItemLibraryPage key={q} query={route.query} />;
       else if (id === 'custom') page = <CustomAssessmentsPage />;
+      else if (id === 'print') page = <PhonicsPrintPage key={q} query={route.query} />;
       else if (!id) page = <NewAssessmentPage key={q} query={route.query} />;
       else page = <NotFound />;
       break;

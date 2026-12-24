@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowDown, ArrowUp, Copy, Pencil, Play, Plus, Save, Trash2, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Copy, Pencil, Play, Plus, Printer, Save, Trash2, X } from 'lucide-react';
 import { Badge, Button, Checkbox, EmptyState, Field, Input, Modal, Notice, PageHeader, Select, Spinner, Textarea, cx } from '../../components/ui';
 import { navigate, withQuery } from '../../app/router';
 import { useUi } from '../../app/context';
@@ -11,6 +11,7 @@ import { taskMax } from '../../lib/phonics/scoring';
 import { blankItem, copyForm, deleteConfig, deleteCustomForm, formSummary, saveConfig, saveCustomForm, validateForm } from '../../lib/phonics/store';
 import type { CustomPhonicsConfig, CustomPhonicsForm, PhonicsForm, PhonicsItem, PhonicsTask } from '../../lib/phonics/types';
 import { CRUMB, PhonicsSubnav, useConfigs, useForms } from './parts';
+import { printHref } from './PrintForms';
 
 export function ItemLibraryPage({ query }: { query: URLSearchParams }) {
   const forms = useForms();
@@ -58,6 +59,9 @@ export function ItemLibraryPage({ query }: { query: URLSearchParams }) {
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
+                <Button size="sm" icon={Printer} onClick={() => (window.location.hash = printHref(view.id, [...new Set(view.tasks.map((t) => t.skillSet))], 'student'))} data-testid="qpa-print-form">
+                  Print
+                </Button>
                 <Button size="sm" icon={Copy} onClick={() => setCopying(view)} data-testid="qpa-copy-form">
                   Copy to a new item set
                 </Button>

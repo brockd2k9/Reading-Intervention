@@ -377,6 +377,14 @@ const SECTIONS: { group: string; topics: Topic[] }[] = [
         ),
       },
       {
+        id: 'qpa-print',
+        title: 'Printing forms to give the assessment on paper',
+        text: 'print paper record form student item sheets pdf print forms offline paper',
+        body: (
+          <P>Printable Forms (or Print paper forms on New Assessment, or Print in the Item Library) prints a teacher record form and student item sheets for any form and any skill sets. The record form lists every item with what to listen for, boxes for correct, incorrect, self-corrected and not attempted (or the part-credit points), score lines, notes and a summary table. The student sheets show only the items in large type, one task per page. To keep a paper result with the student's records, enter the marks in a new assessment afterwards.</P>
+        ),
+      },
+      {
         id: 'qpa-custom',
         title: 'Your own item sets and custom assessments',
         text: 'item library copy edit custom item set version custom assessment beginning short vowel advanced multisyllabic',

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Play, PlayCircle, Trash2 } from 'lucide-react';
+import { Play, PlayCircle, Printer, Trash2 } from 'lucide-react';
 import { Button, Checkbox, EmptyState, Field, Input, Notice, PageHeader, Segmented, Select } from '../../components/ui';
 import { StudentSelect } from '../../components/domain';
 import { navigate } from '../../app/router';
@@ -15,6 +15,7 @@ import { overall, scoreSession, taskMax, tasksFor } from '../../lib/phonics/scor
 import { deleteDraft, startAssessment } from '../../lib/phonics/store';
 import type { AssessmentMode, PhonicsDraft } from '../../lib/phonics/types';
 import { PhonicsSubnav, useConfigs, useForms } from './parts';
+import { printHref } from './PrintForms';
 
 export function NewAssessmentPage({ query }: { query: URLSearchParams }) {
   const { settings } = useSettings();
@@ -184,6 +185,9 @@ export function NewAssessmentPage({ query }: { query: URLSearchParams }) {
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Button variant="primary" icon={Play} onClick={() => void start()} disabled={busy} data-testid="qpa-start">
               Start assessment
+            </Button>
+            <Button icon={Printer} onClick={() => (window.location.hash = printHref(form.id, sets.filter((n) => form.tasks.some((t) => t.skillSet === n)), 'teacher', studentId))} data-testid="qpa-print-forms">
+              Print paper forms
             </Button>
             <span className="text-[12.5px] text-muted">Responses are saved as you go. You can pause and resume at any time.</span>
           </div>

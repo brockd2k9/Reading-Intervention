@@ -26,6 +26,7 @@ Environment: Linux container, Node 22, Playwright's bundled headless Chromium.
 | E2E against the **packaged** `dist/v1.3.0/.../ReadingInterventionManager.html` | **38/38 passed**, 118.5 s, 0 external requests, 0 console errors |
 | Older backups into the packaged 1.3.0 (script run by hand) | The SAMPLE-DATA.json files of the 1.0.0, 1.1.0 and 1.2.0 releases restored with "Add missing records"; every table count matched the file (e.g. 1.2.0: 5 students, 30 assessments, 59 skill records, 72 sessions, 2 practice readings); the students, assessments, fluency, Quick Phonics and reports pages opened with 0 errors |
 | In-place upgrade (script run by hand) | A persistent profile with 1.2.0 sample data, then opened with the 1.3.0 file: database 30 → 40, every existing table count unchanged, the three new tables added, a Quick Phonics draft could be started, fluency progress still shown, 0 page errors |
+| After 1.3.0: printable Quick Phonics forms (not yet packaged) | E2E against `build/index.html`: **39/39 passed** (new check 38), 111.8 s, 0 external requests, 0 console errors; `npm test` 195 passed, 1 skipped; typecheck clean |
 | Release guard | `node scripts/package.mjs` refuses to rebuild 1.3.0 after packaging, and refuses 1.0.0, 1.1.0 and 1.2.0; `git status` shows the 1.0, 1.1 and 1.2 release files unchanged |
 
 Earlier results: 1.2.0 (2026-12-24) 156 unit tests and 31/31 E2E checks; 1.1.0 (2026-12-21) 86 unit tests and 24/24 E2E checks; 1.0.0 (2026-12-20) 37 unit tests and 15/15 E2E checks. Those checks are all still part of the suites above.
@@ -160,6 +161,7 @@ Each check stops the build if it fails:
 | 34 | The full-screen student view and a second student window show only the item (no answers, scores or notes), follow the teacher's scoring and hiding, and the window says when the assessment has finished (here, after Discard). |
 | 35 | A custom assessment ("Digraphs and blends check", 2 skill sets, 40 items) is saved and used; Form A copied to "My Form A", edited to version 2 with 27 items; the built-in form is unchanged. |
 | 36 | The assessment report printed to PDF (pdftotext checks the task scores and the "not standardized … not a diagnosis" note); CSV exports with 6 task rows and 92 item rows; the backup contains the results, item sets and configurations. |
+| 38 | Printable Forms: *Print paper forms* on New Assessment carries the student, form and skill sets over; the record form has 3 skill sets and 72 item rows with subtotal and part-credit lines; the student sheets have one sheet per task and none of the student's name, expected responses or scoring words; adding Skill Set 6 adds two sheets; printed PDFs checked (record form text, 6 sheet pages); *Print* in the Item Library gives all 20 task sheets. |
 | 37 | A paused draft (Skill Set 6, 4/10), backup, Clear all data, restore with "Add missing records": both results with item detail, the draft (resumable), the item set and the custom assessment are back. |
 
 ### Manual and visual checks performed

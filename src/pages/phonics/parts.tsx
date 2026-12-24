@@ -16,6 +16,7 @@ export const PHONICS_SECTIONS = [
   { key: 'results', label: 'Assessment Results', href: '#/phonics/results' },
   { key: 'items', label: 'Item Library', href: '#/phonics/items' },
   { key: 'custom', label: 'Custom Assessments', href: '#/phonics/custom' },
+  { key: 'print', label: 'Printable Forms', href: '#/phonics/print' },
 ] as const;
 export type PhonicsSectionKey = (typeof PHONICS_SECTIONS)[number]['key'];
 

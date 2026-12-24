@@ -1329,6 +1329,55 @@ await check('37 Quick Phonics: backup restores results, an unfinished draft, ite
   return 'cleared and restored: 2 results with item detail, a resumable draft (4/10), item set and custom assessment';
 });
 
+await check('38 Quick Phonics: printable record form and student item sheets for paper', async () => {
+  // From New Assessment: the current student, form and skill sets carry over to the print page
+  await go(`phonics?student=${qpId}`);
+  await page.getByRole('radio', { name: 'Selected skill sets' }).click();
+  await page.getByTestId('qpa-print-forms').click();
+  await page.waitForURL(/#\/phonics\/print\?/);
+  const rec = page.getByTestId('qpa-record-form');
+  await rec.getByText(QP).waitFor();
+  assert((await page.getByTestId('qpa-record-set').count()) === 3, 'record form skill sets');
+  assert((await page.getByTestId('qpa-record-row').count()) === 26 + 26 + 10 + 10, 'record form rows'); // Task 3B: 10 items worth 2 points each
+  await rec.getByText('Consonants').waitFor();
+  await rec.getByText('2 = whole word', { exact: false }).waitFor();
+  await page.emulateMedia({ media: 'print' });
+  const recPdf = path.join(ART, 'e2e-quick-phonics-record-form.pdf');
+  await page.pdf({ path: recPdf, preferCSSPageSize: true });
+  await page.emulateMedia({ media: 'screen' });
+  // Student sheets: items only, one section per task, nothing the teacher listens for
+  await page.getByRole('radio', { name: 'Student item sheets' }).click();
+  const sheets = page.getByTestId('qpa-student-sheets');
+  await sheets.waitFor();
+  assert((await page.getByTestId('qpa-sheet').count()) === 4, 'one sheet per task');
+  const sheetText = await sheets.innerText();
+  assert(!/letter name|made-up|Listen for|Correct|Score|as in apple/i.test(sheetText), `student sheet shows teacher content: ${sheetText.slice(0, 200)}`);
+  assert(!sheetText.includes(QP), 'student sheet shows the student name');
+  await page.getByRole('checkbox', { name: /6\. Silent e/ }).check();
+  await page.getByTestId('qpa-sheet').nth(5).waitFor();
+  assert((await page.getByTestId('qpa-sheet').count()) === 6, 'adding skill set 6 adds two sheets');
+  await page.emulateMedia({ media: 'print' });
+  const shPdf = path.join(ART, 'e2e-quick-phonics-student-sheets.pdf');
+  await page.pdf({ path: shPdf, preferCSSPageSize: true });
+  await page.emulateMedia({ media: 'screen' });
+  let note = 'record form 3 skill sets, 72 rows; 6 student sheets';
+  const pdftotext = ['/usr/bin/pdftotext', '/usr/local/bin/pdftotext'].find((p) => fs.existsSync(p));
+  const pdfinfo = ['/usr/bin/pdfinfo', '/usr/local/bin/pdfinfo'].find((p) => fs.existsSync(p));
+  if (pdftotext && pdfinfo) {
+    const t = execFileSync(pdftotext, [recPdf, '-']).toString();
+    assert(t.includes(QP) && t.includes('Skill Set 3') && /not\s+standardized/.test(t), 'record form PDF text');
+    const pages = Number(/Pages:\s+(\d+)/.exec(execFileSync(pdfinfo, [shPdf]).toString())[1]);
+    assert(pages === 6, `student sheets PDF pages: ${pages}`);
+    note += '; PDFs checked (6 sheet pages)';
+  }
+  // Item Library and Reports open the same page
+  await go('phonics/items');
+  await page.getByTestId('qpa-print-form').click();
+  await page.getByTestId('qpa-student-sheets').waitFor();
+  assert((await page.getByTestId('qpa-sheet').count()) === 20, 'whole form: 20 task sheets');
+  return note + '; Item Library prints all 20 tasks';
+});
+
 await check('12 Offline: no network requests, no remote assets in the HTML', async () => {
   const fullHtml = fs.readFileSync(FILE, 'utf8');
   // Embedded engine blocks (PDF.js, Tesseract) are inert text that is never parsed as markup or CSS;

@@ -78,5 +78,7 @@ export function bareWord(word: string): string {
 
 /** Text with paragraphs normalized: what is stored for custom passages. */
 export function normalizePassageText(text: string): string {
-  return splitParagraphs(text).join('\n\n');
+  return splitParagraphs(text)
+    .map((p) => p.replace(/[ \t\u00a0]+/g, ' '))
+    .join('\n\n');
 }

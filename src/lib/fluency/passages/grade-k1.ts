@@ -75,7 +75,7 @@ Mom gets a rag. We rub and rub. The mud is off, but my cat is mad at me.`,
 
 The sun gives us light. It helps plants get big.
 
-At night, we can not see the sun. Then it is dark, and we go to bed.`,
+At night, we cannot see the sun. Then it is dark, and we go to bed.`,
     grade: 'K',
     difficulty: 'developing',
     genre: 'informational',
@@ -117,7 +117,7 @@ She puts in a pen. She puts in a pad. She puts in a big red cup.
     title: 'Fish in the Class Tank',
     text: `We have a fish in a tank. The fish is red and thin.
 
-Seth gets to fish duty. He drops in a pinch of food. The fish gulps it up.
+Seth has fish duty. He drops in a pinch of food. The fish gulps it up.
 
 Shh! The fish naps. We will check on it at lunch.`,
     grade: 'K',
@@ -158,23 +158,23 @@ Ben spots the moon. Dad spots a bat. "Can we nap in the tent?" asks Ben. Dad nod
   },
   {
     id: 'flp-k-08',
-    title: 'Seeds in a Cup',
-    text: `Get a cup. Fill it with dirt.
+    title: 'The Ice Pop Drips',
+    text: `Pam has an ice pop. It is red and cold.
 
-Put in a seed. Add a bit of water.
+Pam sits on the step in the hot sun. Drip, drip, drip! The ice pop melts.
 
-Set the cup in the sun. Wait and look. Soon a little green stem will pop up!`,
+Pam licks it fast. Now her chin is red!`,
     grade: 'K',
     difficulty: 'beginning',
-    genre: 'informational',
-    style: 'How-to steps',
+    genre: 'fiction',
+    style: 'Realistic fiction',
     topic: 'science',
-    phonicsFocus: ['general'],
-    vocabulary: ['seed', 'dirt', 'stem'],
+    phonicsFocus: ['short-vowels'],
+    vocabulary: ['drip', 'melts', 'chin'],
     questions: [
-      { id: 'q1', kind: 'mc', prompt: 'What goes in the cup first?', options: ['dirt', 'a stem', 'a rock'], answer: 'dirt' },
-      { id: 'q2', kind: 'tf', prompt: 'You put the cup in the sun.', answer: 'true' },
-      { id: 'q3', kind: 'short', prompt: 'What will pop up?', answer: 'A little green stem.' },
+      { id: 'q1', kind: 'mc', prompt: 'What color is the ice pop?', options: ['red', 'green', 'blue'], answer: 'red' },
+      { id: 'q2', kind: 'tf', prompt: 'The ice pop melts in the sun.', answer: 'true' },
+      { id: 'q3', kind: 'short', prompt: 'What makes the ice pop melt?', answer: 'The hot sun.' },
     ],
   },
   {
@@ -204,7 +204,7 @@ Omar runs fast. He gets the ball and kicks it in the net. "Yes!" yells Gus.`,
 
 A van can go on the road too. A van can take a lot of kids.
 
-A bus is the biggest. Can you see a bus on your street?`,
+A bus is long. It has lots of seats for people. Can you see a bus on your street?`,
     grade: 'K',
     difficulty: 'intermediate',
     genre: 'nonfiction',
@@ -214,7 +214,7 @@ A bus is the biggest. Can you see a bus on your street?`,
     vocabulary: ['truck', 'van', 'road'],
     questions: [
       { id: 'q1', kind: 'tf', prompt: 'A van can take a lot of kids.', answer: 'true' },
-      { id: 'q2', kind: 'mc', prompt: 'Which one is the biggest?', options: ['a bus', 'a van', 'a truck'], answer: 'a bus' },
+      { id: 'q2', kind: 'mc', prompt: 'Which one can carry big things?', options: ['a truck', 'a van', 'a bus'], answer: 'a truck' },
     ],
   },
 
@@ -293,7 +293,7 @@ On a windy day, Jade and her uncle Mike rode their bikes to the lake. Jade let t
 
 "It looks like a bird!" said Mike.
 
-Jade held the line tight. She did not want it to fly home without her.
+Jade held the line tight. She did not want the wind to pull it away.
 
 At five o'clock, the wind came to a stop. The kite drifted down to the grass. Jade wound up the line and smiled. "Same time next week?" she asked.`,
     grade: '1',
@@ -332,23 +332,25 @@ After a good rain, the fields turn green. The corn grows tall, and the beans get
   },
   {
     id: 'flp-1-06',
-    title: 'The Moon Changes Shape',
-    text: `Look up at the sky at night. Do you see the moon?
+    title: 'Stars on a Clear Night',
+    text: `On a clear night, step outside and look up. You may see lots of tiny lights. Those lights are stars.
 
-The moon does not make its own light. Sunlight shines on it. That is why it glows.
+Stars look small, but they are huge balls of hot gas. They seem tiny because they are so far away.
 
-Some nights the moon looks like a big round ball. Some nights it is a thin smile. Some nights you can not see it at all. Each night, the moon looks a little bit different.`,
+Our sun is a star, too. It is the star that is closest to us. That is why it looks so big and bright.
+
+In the day, the sun shines so much that we cannot see the other stars.`,
     grade: '1',
     difficulty: 'intermediate',
     genre: 'informational',
     style: 'Science facts',
     topic: 'space',
     phonicsFocus: ['long-vowels'],
-    vocabulary: ['moon', 'glows', 'round'],
+    vocabulary: ['stars', 'huge', 'closest'],
     questions: [
-      { id: 'q1', kind: 'tf', prompt: 'The moon makes its own light.', answer: 'false' },
-      { id: 'q2', kind: 'mc', prompt: 'Why does the moon glow?', options: ['Sunlight shines on it.', 'It is on fire.', 'It has lamps.'], answer: 'Sunlight shines on it.' },
-      { id: 'q3', kind: 'open', prompt: 'Draw or tell about how the moon looked the last time you saw it.' },
+      { id: 'q1', kind: 'tf', prompt: 'The sun is a star.', answer: 'true' },
+      { id: 'q2', kind: 'mc', prompt: 'Why do stars look tiny?', options: ['They are far away.', 'They are made of paper.', 'They are very cold.'], answer: 'They are far away.' },
+      { id: 'q3', kind: 'short', prompt: 'Why can we not see other stars in the day?', answer: 'The sun shines so much (it is too bright).' },
     ],
   },
   {
@@ -408,7 +410,7 @@ Then the bird gets to work. It carries twigs, grass, mud, and bits of fur in its
 
 It is hard work, but the bird does not stop until the nest is done.
 
-Last, the bird lays its eggs in the nest. It sits on them to keep them warm. In a few weeks, the eggs hatch, and baby birds chirp for food.`,
+Last, the bird lays its eggs in the nest. It sits on them to keep them warm. In about two weeks, the eggs hatch, and baby birds chirp for food.`,
     grade: '1',
     difficulty: 'advanced',
     genre: 'nonfiction',
@@ -489,23 +491,25 @@ The fort was snug. The three kids crept in and sat close. Then Glen sneezed, and
   },
   {
     id: 'flp-1-13',
-    title: 'Why Leaves Change in Fall',
-    text: `In summer, most tree leaves are green. They use sunlight to make food for the tree.
+    title: 'A Squirrel Gets Ready for Winter',
+    text: `A gray squirrel is busy in the fall. It runs up and down the trees all day.
 
-In fall, the days get shorter and cooler. Many trees stop making food in their leaves. The green fades away, and we can see yellow, orange, and red.
+The squirrel finds nuts and seeds. It digs a little hole and hides a nut in the dirt. Then it digs one more hole and hides one more nut.
 
-Soon the leaves drop to the ground. The tree rests all winter. In spring, new green leaves grow.`,
+When winter comes, food is hard to find. The squirrel sniffs the ground to find the nuts it hid.
+
+It does not find them all. Some of the nuts stay in the ground. In spring, they may grow into new trees!`,
     grade: '1',
     difficulty: 'advanced',
     genre: 'informational',
-    style: 'Science facts',
-    topic: 'nature',
+    style: 'Animal facts',
+    topic: 'animals',
     phonicsFocus: ['vowel-teams'],
-    vocabulary: ['sunlight', 'fades', 'winter'],
+    vocabulary: ['squirrel', 'sniffs', 'winter'],
     questions: [
-      { id: 'q1', kind: 'mc', prompt: 'What color are most leaves in summer?', options: ['green', 'red', 'brown'], answer: 'green' },
-      { id: 'q2', kind: 'tf', prompt: 'In fall, the days get longer.', answer: 'false' },
-      { id: 'q3', kind: 'short', prompt: 'What happens to the leaves after they change color?', answer: 'They drop to the ground.' },
+      { id: 'q1', kind: 'mc', prompt: 'Where does the squirrel hide nuts?', options: ['in the dirt', 'in a box', 'in the pond'], answer: 'in the dirt' },
+      { id: 'q2', kind: 'tf', prompt: 'The squirrel finds every nut it hid.', answer: 'false' },
+      { id: 'q3', kind: 'short', prompt: 'What can happen to the nuts the squirrel does not find?', answer: 'They may grow into new trees.' },
     ],
   },
   {
@@ -532,23 +536,23 @@ Next, she held a foam board and kicked across the pool. Coach Dee walked next to
   },
   {
     id: 'flp-1-15',
-    title: 'Busy Bees',
-    text: `Bees fly from flower to flower. They drink a sweet juice called nectar.
+    title: 'Ants Work Together',
+    text: `Ants are small, but they are strong. An ant can carry a crumb that is bigger than its own body.
 
-When a bee lands on a flower, yellow dust sticks to its body. This dust is called pollen. The bee carries the pollen to the next flower. That helps plants make seeds and fruit.
+Ants live in big groups called colonies. Many ants dig tunnels under the ground. The tunnels have rooms for eggs and for food.
 
-Bees take nectar back to the hive. They use it to make honey to eat.`,
+When an ant finds food, it leaves a smell on the path back home. Other ants follow the smell to get to the food. Then they all help carry it home.`,
     grade: '1',
     difficulty: 'beginning',
     genre: 'nonfiction',
     style: 'Animal facts',
-    topic: 'science',
-    phonicsFocus: ['vowel-teams'],
-    vocabulary: ['nectar', 'pollen', 'hive'],
+    topic: 'animals',
+    phonicsFocus: ['blends'],
+    vocabulary: ['colonies', 'tunnels', 'crumb'],
     questions: [
-      { id: 'q1', kind: 'mc', prompt: 'What is the yellow dust called?', options: ['pollen', 'nectar', 'honey'], answer: 'pollen' },
-      { id: 'q2', kind: 'tf', prompt: 'Bees help plants make seeds and fruit.', answer: 'true' },
-      { id: 'q3', kind: 'short', prompt: 'What do bees make with nectar?', answer: 'Honey.' },
+      { id: 'q1', kind: 'mc', prompt: 'What is a big group of ants called?', options: ['a colony', 'a hive', 'a flock'], answer: 'a colony' },
+      { id: 'q2', kind: 'tf', prompt: 'An ant is too weak to carry a crumb.', answer: 'false' },
+      { id: 'q3', kind: 'short', prompt: 'How do other ants find the food?', answer: 'They follow the smell the first ant left on the path.' },
     ],
   },
 ];

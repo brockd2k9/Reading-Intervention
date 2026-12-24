@@ -82,7 +82,9 @@ export function passageFromLayouts(pages: PageLayout[], usedOcr: boolean): Extra
   }
   const gaps: number[] = [];
   for (let i = 1; i < body.length; i++) if (body[i].page === body[i - 1].page) gaps.push(body[i].y - (body[i - 1].y + body[i - 1].h));
-  const usual = median(gaps.filter((g) => g > 0));
+  // Normal line spacing: the low quarter of the gaps (paragraph breaks are the larger ones).
+  const pos = gaps.filter((g) => g > 0).sort((a, b) => a - b);
+  const usual = pos.length ? pos[Math.floor((pos.length - 1) / 4)] : 0;
   const left = median(body.map((l) => l.x));
   const paras: string[][] = [];
   body.forEach((l, i) => {

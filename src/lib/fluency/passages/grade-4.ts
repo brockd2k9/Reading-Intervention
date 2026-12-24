@@ -123,7 +123,7 @@ By the second week, her notebook was crowded with numbers, arrows and tiny sketc
 
 Then she noticed something. Twice that month, the wind had shifted from the south to the west, the temperature had dropped, and the clouds had piled up into dark gray towers. Both times, a thunderstorm had arrived by late afternoon.
 
-On the third Thursday, the ribbon swung toward the east, and then around to the west. Rosalind checked the thermometer. It was cooler than the day before. "Grandpa," she said, "I think you should bring in the tomato plants."
+On the third Thursday, the wind was blowing from the south at breakfast. By lunch, the ribbon had swung around, and the wind was coming from the west. Rosalind checked the thermometer. It was cooler than the day before. "Grandpa," she said, "I think you should bring in the tomato plants."
 
 Her grandfather looked at the bright blue sky and raised an eyebrow. But he carried the pots into the garage anyway. At four o'clock, rain hammered the roof and hail bounced across the driveway like popcorn.
 
@@ -137,7 +137,7 @@ Her grandfather looked at the bright blue sky and raised an eyebrow. But he carr
     vocabulary: ['thermometer', 'gauge', 'cumulus', 'cirrus', 'temperature', 'meteorologist'],
     questions: [
       { id: 'q1', kind: 'mc', prompt: 'What did Rosalind use the red ribbon for?', options: ['To measure rain', 'To see which way the wind was blowing', 'To mark the tomato plants', 'To decorate her notebook'], answer: 'To see which way the wind was blowing' },
-      { id: 'q2', kind: 'short', prompt: 'What pattern did Rosalind notice before the thunderstorms?', answer: 'The wind shifted to the west, the temperature dropped, and dark clouds piled up.' },
+      { id: 'q2', kind: 'short', prompt: 'What pattern did Rosalind notice before the thunderstorms?', answer: 'The wind shifted from the south to the west, the temperature dropped, and dark clouds piled up.' },
       { id: 'q3', kind: 'tf', prompt: 'Grandpa was sure a storm was coming before Rosalind told him.', answer: 'false' },
       { id: 'q4', kind: 'short', prompt: 'What does Grandpa mean when he calls Rosalind a meteorologist?', answer: 'He means she predicted the weather the way a weather scientist would.' },
     ],
@@ -204,9 +204,9 @@ Grandpa Kekoa`,
     title: 'The Mystery of the Missing Trophy',
     text: `On Monday morning, the glass case outside the gym at Ridgeview Elementary had a dusty, empty circle where the soccer trophy should have been.
 
-Principal Harmon frowned at it. "Nobody leaves this building until we find out what happened," she announced, which was not exactly true, since it was only eight o'clock and nobody had even arrived for lunch yet.
+Principal Harmon frowned at it. "Nobody goes home until we find out what happened," she announced. That was a funny thing to say, since it was only eight o'clock in the morning and the school day had barely begun.
 
-Desmond and his friend Priya decided to investigate. They began by examining the case. The lock was not broken, and the key still hung on its hook in the main office. "So whoever took it had permission to open the case," Priya said slowly.
+Desmond and his friend Priya decided to investigate. They began by examining the case. The lock was not broken. The key to the case hung on a hook in the main office, and only staff members were allowed to use it. "So nobody broke in," Priya said slowly. "Whoever opened the case had permission to use the key."
 
 Next, they interviewed the custodian, Mr. Ferreira. He remembered seeing the trophy on Friday afternoon. "And on Saturday," he added, "the art club was here making posters for the spring fair."
 
@@ -225,7 +225,7 @@ That afternoon, the trophy was back in its case. Beside it hung the poster, and 
     phonicsFocus: ['multisyllabic', 'general'],
     vocabulary: ['investigate', 'examining', 'permission', 'custodian', 'realistic'],
     questions: [
-      { id: 'q1', kind: 'mc', prompt: 'What clue told Priya that the person had permission to open the case?', options: ['The glass was cracked', 'The lock was not broken and the key was on its hook', 'There were footprints in the dust', 'The custodian saw someone'], answer: 'The lock was not broken and the key was on its hook' },
+      { id: 'q1', kind: 'mc', prompt: 'What clue told Priya that the person had permission to open the case?', options: ['The glass was cracked', 'The lock was not broken, and only staff could use the key', 'There were footprints in the dust', 'The custodian saw someone'], answer: 'The lock was not broken, and only staff could use the key' },
       { id: 'q2', kind: 'tf', prompt: 'Someone stole the trophy to keep it.', answer: 'false' },
       { id: 'q3', kind: 'short', prompt: 'Why did Ms. Brennan take the trophy?', answer: 'So the art club could draw it for a poster.' },
       { id: 'q4', kind: 'open', prompt: 'How do Desmond and Priya act like real detectives? Give two examples.' },
@@ -238,9 +238,9 @@ That afternoon, the trophy was back in its case. Beside it hung the poster, and 
 
 The station travels so fast that it circles Earth about every ninety minutes. That means the crew can see the sun rise and set many times in a single day. To keep a normal schedule, astronauts follow a clock instead of the view out the window.
 
-Living without gravity makes ordinary tasks unusual. Nothing stays where you put it, so tools, pens and food packages are attached to walls with straps or strips of fabric fastener. Astronauts sleep in sleeping bags tied to the wall so they don't drift around. Drinking water is carefully recycled, including moisture from the air.
+Gravity still pulls on the station, but the station and everything inside it are always falling around Earth. Because they all fall together, astronauts feel weightless and float. This is called microgravity, and it makes ordinary tasks unusual. Nothing stays where you put it, so tools, pens and food packages are attached to walls with straps or strips of fabric fastener. Astronauts sleep in sleeping bags tied to the wall so they don't drift around. Drinking water is carefully recycled, including moisture from the air.
 
-Floating may sound relaxing, but it is hard on the human body. Without gravity pulling on them, muscles and bones grow weaker. To stay healthy, crew members exercise for about two hours every day on special treadmills, bicycles and weight machines.
+Floating may sound relaxing, but it is hard on the human body. When the body floats, muscles and bones do not have to hold up its weight, so they grow weaker. To stay healthy, crew members exercise for about two hours every day on special treadmills, bicycles and weight machines.
 
 Most of the workday is spent on science. Astronauts study how plants grow, how flames behave and how the human body changes in space. These experiments help scientists prepare for longer journeys, perhaps someday to Mars.`,
     grade: '4',
@@ -252,45 +252,43 @@ Most of the workday is spent on science. Astronauts study how plants grow, how f
     vocabulary: ['spacecraft', 'schedule', 'gravity', 'recycled', 'experiments'],
     questions: [
       { id: 'q1', kind: 'mc', prompt: 'Why do astronauts follow a clock instead of the view outside?', options: ['The windows are covered', 'They see the sun rise and set many times a day', 'It is always dark in space', 'The clock tells them when to land'], answer: 'They see the sun rise and set many times a day' },
-      { id: 'q2', kind: 'short', prompt: 'Why do astronauts exercise about two hours every day?', answer: 'Without gravity, their muscles and bones grow weaker.' },
+      { id: 'q2', kind: 'short', prompt: 'Why do astronauts exercise about two hours every day?', answer: 'Floating in microgravity makes their muscles and bones grow weaker.' },
       { id: 'q3', kind: 'tf', prompt: 'Objects on the space station are attached to walls so they will not float away.', answer: 'true' },
       { id: 'q4', kind: 'mc', prompt: 'What is the main idea of the passage?', options: ['Space travel is easy.', 'Life on the space station is unusual and focused on science.', 'Astronauts only sleep and eat in space.', 'Mars is close to Earth.'], answer: 'Life on the space station is unusual and focused on science.' },
     ],
   },
   {
     id: 'flp-4-10',
-    title: 'Goalkeeper Gus and the Puddle Problem',
-    text: `Gus Abernathy was an excellent goalkeeper with one serious weakness. He could not stand getting wet.
+    title: 'Darius and the Lucky Socks',
+    text: `Darius believed that his lucky socks made him a great free-throw shooter. They were green, with tiny orange basketballs on the ankles, and he had worn them to every game for two whole seasons. He never washed them, either, because he was sure that soap would rinse the luck right out.
 
-On sunny days, he dove for every shot, flinging himself across the goal like a starfish. But the moment a raindrop touched his nose, Gus became extremely cautious. He would tiptoe around puddles. He would shake each foot like a cat that had stepped in a bowl of milk.
+His teammates had a different opinion. "Those socks could knock out a skunk," said Inez, holding her nose in the locker room.
 
-Unfortunately, the championship game was scheduled for the rainiest Saturday of the year. By halftime, the field looked less like grass and more like chocolate pudding. Right in front of Gus's goal sat an enormous puddle.
+On the morning of the big game against Lakeview, Darius opened his drawer and froze. The socks were gone. He searched under his bed, behind the dryer and inside every shoe he owned. Finally, he found his dad in the laundry room, folding a pile of warm towels. On top of the pile sat two green socks that smelled like flowers.
 
-"Just pretend it's a swimming pool," suggested his teammate Liliana.
+"You washed them?" Darius gasped.
 
-"I don't like swimming pools either," Gus replied miserably.
+"They were starting to walk around by themselves," Dad said.
 
-With two minutes left, the score was tied. A forward from the other team broke loose and kicked the ball hard and low, straight toward the corner of the net. To reach it, Gus would have to dive directly into the puddle.
+All afternoon, Darius worried. In the last minute of the game, with the score tied, he was fouled and sent to the free-throw line. His hands were sweaty. He bounced the ball three times, the way he always did. He bent his knees and aimed at the front of the rim, just as Coach Pruitt had taught him during hundreds of practice shots.
 
-For one long second, Gus hesitated. Then he squeezed his eyes shut and launched himself sideways. Muddy water exploded in every direction. When he opened his eyes, the ball was trapped against his chest, and he was soaked from his eyebrows to his socks.
+Swish. Then swish again.
 
-The crowd went wild. His team scored on the next play and won the championship.
+His team won by two points. In the locker room, Inez sniffed the air and grinned. "So the luck was never in the socks," she said.
 
-Afterward, Liliana found Gus wringing out his jersey. "So," she said, grinning, "do you like rain now?"
-
-Gus considered the question carefully. "No," he said. "But I like winning more than I dislike puddles."`,
+Darius thought about all those afternoons in the gym. "I guess it was in the practice," he admitted.`,
     grade: '4',
     difficulty: 'beginning',
     genre: 'fiction',
     style: 'Humorous fiction',
     topic: 'sports',
     phonicsFocus: ['multisyllabic', 'general'],
-    vocabulary: ['weakness', 'cautious', 'championship', 'miserably', 'hesitated'],
+    vocabulary: ['opinion', 'fouled', 'rim', 'admitted'],
     questions: [
-      { id: 'q1', kind: 'mc', prompt: 'What was Gus\'s weakness as a goalkeeper?', options: ['He was afraid of the ball', 'He did not like getting wet', 'He could not run fast', 'He forgot the rules'], answer: 'He did not like getting wet' },
-      { id: 'q2', kind: 'short', prompt: 'What does the author compare the muddy field to?', answer: 'Chocolate pudding.' },
-      { id: 'q3', kind: 'tf', prompt: 'Gus decided he loves the rain at the end of the story.', answer: 'false' },
-      { id: 'q4', kind: 'open', prompt: 'What made Gus finally dive into the puddle? Explain using details from the story.' },
+      { id: 'q1', kind: 'mc', prompt: 'Why did Darius never wash his socks?', options: ['He thought soap would rinse out the luck', 'He did not know how to use the washer', 'His dad told him not to', 'The socks were too old to wash'], answer: 'He thought soap would rinse out the luck' },
+      { id: 'q2', kind: 'tf', prompt: 'Darius made both of his free throws at the end of the game.', answer: 'true' },
+      { id: 'q3', kind: 'short', prompt: 'What did Darius do before each free throw?', answer: 'He bounced the ball three times, bent his knees and aimed at the front of the rim.' },
+      { id: 'q4', kind: 'open', prompt: 'What lesson does Darius learn? Use details from the story.' },
     ],
   },
   {
@@ -325,9 +323,9 @@ You can help the process by rinsing jars before you recycle them and by checking
   {
     id: 'flp-4-12',
     title: 'Benjamin Banneker and the Wooden Clock',
-    text: `Benjamin Banneker was born in Maryland in 1731. He grew up as a free Black boy on his family's tobacco farm at a time when most Black people in the American colonies were enslaved. His grandmother taught him to read, and he attended a small country school for a short time. After that, he mostly taught himself.
+    text: `Benjamin Banneker was born in Maryland in 1731. He grew up as a free Black boy on his family's tobacco farm at a time when most Black people in the American colonies were enslaved. According to accounts of his life, his grandmother taught him to read, and he attended a small country school for a short time. After that, he mostly taught himself.
 
-As a young man, Banneker became fascinated by a pocket watch he had borrowed. He took it apart carefully, studied each gear and spring, and then put it back together. Using what he learned, he decided to build a clock of his own. He carved nearly every piece from wood, calculating the size of each gear himself. When he finished, the clock struck the hours, and it kept time for many years. People traveled to his farm just to see it.
+Those accounts also say that, as a young man, Banneker became fascinated by a pocket watch he had borrowed. He took it apart carefully, studied each gear and spring, and then put it back together. Using what he learned, he decided to build a clock of his own. He carved nearly every piece from wood, calculating the size of each gear himself. When he finished, the clock struck the hours, and it kept time for many years. People traveled to his farm just to see it.
 
 Later in life, Banneker taught himself astronomy using borrowed books and instruments. He studied the night sky and calculated when eclipses would happen. He often stayed up through the night to watch the stars, and he recorded his observations carefully in notebooks. In the 1790s, he published a series of almanacs, books filled with information about tides, weather and the positions of the sun, moon and stars. Farmers depended on almanacs to plan their planting.
 

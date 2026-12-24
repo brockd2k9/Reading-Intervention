@@ -10,6 +10,7 @@ import { Badge, Button, Card, KeyValue, Notice, PageHeader, SampleBadge, Spinner
 import { NatureTag, gradeLabel } from '../../components/domain';
 import { TrendChart, ChartEmpty } from '../../components/charts';
 import { ImportedResultView } from '../importer/ImportedView';
+import { ResultPage } from '../fluency/ResultPage';
 import { TYPE_LABELS } from '../../lib/importer/store';
 import { assessmentHeadline, assessmentSummaryItems, type SummaryItem } from './summary';
 
@@ -35,6 +36,9 @@ export function AssessmentDetail({ id }: { id: string }) {
       </>
     );
   }
+
+  // Readings scored word by word on the Fluency Assessment screen have their own result page.
+  if (a.fluency?.details) return <ResultPage id={a.id} />;
 
   const t = templates.find((x) => x.id === a.templateId);
   const items = assessmentSummaryItems(a, t, scale);

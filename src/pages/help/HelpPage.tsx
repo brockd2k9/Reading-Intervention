@@ -190,6 +190,117 @@ const SECTIONS: { group: string; topics: Topic[] }[] = [
     ],
   },
   {
+    group: 'Fluency passages and assessments',
+    topics: [
+      {
+        id: 'fluency-library',
+        title: 'The Passage Library',
+        text: 'passage library 100 passages grade genre topic phonics difficulty length filter search sort favorites original',
+        body: (
+          <>
+            <P>Fluency &gt; Passage Library holds 100 original passages written for this application: 25 for kindergarten and grade 1, 20 for grade 2, 20 for grade 3, 15 for grade 4, 10 for grade 5 and 10 for grade 6.</P>
+            <P>Filter by grade, genre, topic, phonics focus, difficulty and length. Filters combine: choices inside one group widen the list (grade 2 or grade 3), and different groups narrow it (grade 2 and informational). Search looks at titles, topics, vocabulary and passage text. Star a passage to add it to your favorites.</P>
+            <P>Word counts are calculated by the application, not typed in. Grade and difficulty labels are the author's guidance for choosing passages. The passages are not standardized, norm-referenced or equated with each other, and a passage's grade is not a reading-level placement.</P>
+          </>
+        ),
+      },
+      {
+        id: 'fluency-words',
+        title: 'How words are counted',
+        text: 'word count counting contractions hyphenated numbers punctuation dash',
+        body: (
+          <L
+            items={[
+              'Words are separated by spaces, line breaks and dashes (— – -- …).',
+              "A contraction is one word (don't, it's, we'll).",
+              'A hyphenated word is one word (well-known, twenty-one).',
+              'Numbers count as words (3, 1990, 4:30, 2.5).',
+              'Punctuation on its own is not a word, and quotation marks and brackets attached to a word are ignored.',
+              'A blank line starts a new paragraph.',
+            ]}
+          />
+        ),
+      },
+      {
+        id: 'fluency-assess',
+        title: 'Giving a timed fluency assessment',
+        text: 'fluency assessment timer timed reading start pause finish mark errors substitution omission insertion self-correction last word keyboard',
+        body: (
+          <>
+            <P>Open Fluency &gt; Fluency Assessment (or Start Fluency Assessment on a passage). Choose the student, passage, date, length (30, 60, 90 or 120 seconds, or a custom length) and assessment type, then Open the passage.</P>
+            <L
+              items={[
+                'Press Start when the student begins. Pause stops the clock; Finish ends the reading early.',
+                'Tap a word to mark it: 1 substitution, 2 omission, 3 mispronunciation, 4 hesitation, 5 teacher-supplied word, 6 repetition, S self-correction, I insertion after the word, L last word read, 0 clear. Undo (Ctrl+Z) steps back.',
+                'When time is up, tap the last word the student read, or choose “Read the whole passage”.',
+                'Check the results, change the time, date, type or comments if needed, add comprehension answers, then save. Every reading is saved as a new result; earlier results are never replaced.',
+              ]}
+            />
+          </>
+        ),
+      },
+      {
+        id: 'fluency-scoring',
+        title: 'How WCPM and accuracy are scored',
+        text: 'wcpm accuracy scoring rules counted errors self-corrections insertions repetitions elapsed time',
+        body: (
+          <>
+            <L
+              items={[
+                <>
+                  <strong>WCPM</strong> = (words attempted − errors counted) ÷ minutes actually read. A reading stopped early uses the time actually read.
+                </>,
+                <>
+                  <strong>Accuracy</strong> = (words attempted − errors counted) ÷ words attempted × 100.
+                </>,
+                'Words attempted runs from the first word to the last word read.',
+                'By default substitutions, omissions, mispronunciations, hesitations and teacher-supplied words count as errors; insertions, repetitions and self-corrections are recorded but not counted. Change this in Settings > Fluency.',
+                'With no time recorded or no words attempted, WCPM and accuracy are left blank rather than calculated.',
+              ]}
+            />
+            <P>Each result keeps the rules it was scored with. Use the same rules for a student over time.</P>
+          </>
+        ),
+      },
+      {
+        id: 'fluency-practice',
+        title: 'Repeated reading practice',
+        text: 'practice repeated reading assignment target readings attempts progress mark complete',
+        body: (
+          <P>Assign a passage for one, three, five or a custom number of readings in Fluency &gt; Practice Sessions. Each practice reading is numbered and timed like an assessment, and the page shows WCPM and accuracy across readings. Practice is labelled as practice and is never included in formal progress trends. Mark the assignment complete when the student is done.</P>
+        ),
+      },
+      {
+        id: 'fluency-progress',
+        title: 'Student fluency progress and comparisons',
+        text: 'student fluency progress chart compare difficulty different passages improvement recommendations suggestions',
+        body: (
+          <>
+            <P>Fluency &gt; Student Fluency Progress (and the Fluency tab on a student's profile) shows the latest and previous results, WCPM and accuracy charts and practice. Filter by date, type, passage and passage grade.</P>
+            <P>When two readings use different passages, the application says so: a higher WCPM on an easier or familiar passage does not by itself show improvement.</P>
+            <P>Suggested passages on the assessment screen explain their reasons (grade, recent accuracy, Skill Tracker statuses, plans and passages already read). They are suggestions, not placements; choose any passage you prefer.</P>
+          </>
+        ),
+      },
+      {
+        id: 'fluency-custom',
+        title: 'Adding your own passages',
+        text: 'my passages custom passage import txt pdf ocr edit delete questions',
+        body: (
+          <P>Fluency &gt; My Passages &gt; New passage. Type or paste the text (leave a blank line between paragraphs), or import a TXT or PDF file. PDF text is read on this computer; scanned pages are read with text recognition, and you must check the text against the original before saving. The word count updates as you type. Deleting a passage keeps results that used it.</P>
+        ),
+      },
+      {
+        id: 'fluency-print',
+        title: 'Printing passages and fluency reports',
+        text: 'print passage student copy teacher copy scoring sheet word numbers fluency report pdf',
+        body: (
+          <P>On a passage, choose Print: the student copy has large text and name, date and teacher lines; the teacher copy numbers every tenth word, shows running counts per paragraph and has a scoring box. Fluency &gt; Fluency Reports prints a student fluency report, a single assessment with the marked passage, or a class summary. Choose Save as PDF in the print dialog to make a PDF.</P>
+        ),
+      },
+    ],
+  },
+  {
     group: 'Assessment Importer',
     topics: [
       {

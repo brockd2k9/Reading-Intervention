@@ -1,4 +1,4 @@
-import { CloudOff, Database, FileScan, HardDriveDownload, ShieldCheck, UserCheck, WifiOff } from 'lucide-react';
+import { BookOpenText, CloudOff, Database, FileScan, HardDriveDownload, ShieldCheck, UserCheck, WifiOff } from 'lucide-react';
 import { Card } from '../../components/ui';
 
 export function PrivacyNotice() {
@@ -22,6 +22,11 @@ export function PrivacyNotice() {
       icon: FileScan,
       title: 'Imported documents are read on this computer',
       text: 'The Assessment Importer reads PDFs and scans inside this browser using built-in components. Nothing is uploaded or sent to a recognition service. An uploaded PDF is discarded after processing unless you choose to keep a copy; kept copies stay in this browser, are not included in backups, and can be deleted in Settings > Assessment Importer.',
+    },
+    {
+      icon: BookOpenText,
+      title: 'Fluency passages and readings stay local',
+      text: 'The passage library is built into the application; nothing is downloaded. Fluency assessments, practice readings, custom passages, favorites and assignments are stored in this browser and included in backups. Readings are timed on this computer; no audio is recorded. Passage files you import (TXT or PDF) are read here and are not kept.',
     },
     {
       icon: HardDriveDownload,

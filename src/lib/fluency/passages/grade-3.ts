@@ -9,11 +9,11 @@ export const GRADE_3: PassageSource[] = [
 
 "Grandpa, I think your jar is alive," Leo said.
 
-Grandpa laughed. "You're closer than you think. That's my sourdough starter. It's just flour and water, but it's full of tiny living things called yeast. They eat the flour and burp out gas. The gas makes those bubbles."
+Grandpa laughed. "You're closer than you think. That's my sourdough starter. It's just flour and water, but it's full of tiny living things: wild yeast and bacteria. The yeast eat the flour and burp out gas. The gas makes those bubbles."
 
 Leo wrinkled his nose. "So your bread is made of burps?"
 
-"In a way," Grandpa admitted. "Every day I feed the starter a spoonful of flour and a splash of water. Then I scoop some out to mix into my dough. The bubbles help the bread rise and give it a tangy flavor."
+"In a way," Grandpa admitted. "Every day I feed the starter a spoonful of flour and a splash of water. Then I scoop some out to mix into my dough. The bubbles help the bread rise, and the bacteria give it a tangy flavor."
 
 On Saturday, Leo helped knead the dough on a floured board. That evening, the whole house smelled warm and toasty. Leo bit into a crunchy slice and decided he didn't mind eating burps one bit.`,
     grade: '3',
@@ -73,7 +73,7 @@ A beaver pond helps many other creatures too. Frogs, ducks, fish, and dragonflie
 
 As a young man, Ben moved to Philadelphia and opened his own printing business. He wanted his city to be a better place to live, so he helped start a lending library, where people could share books. He also helped form a volunteer fire company.
 
-Ben was curious about the natural world, too. Many people in his time did not know what lightning really was. Ben believed it was a form of electricity. In a famous experiment, he flew a kite during a storm to test his idea. Experts today warn that this is extremely dangerous, so no one should ever try it. His studies led to the lightning rod, a metal pole that guides lightning safely into the ground so it doesn't set buildings on fire.
+Ben was curious about the natural world, too. Many people in his time did not know what lightning really was. Ben believed it was a form of electricity. He proposed putting a pointed metal pole called a lightning rod on top of buildings. A lightning rod guides lightning safely into the ground so it doesn't set buildings on fire. Later, Franklin wrote about an experiment in which he flew a kite during a storm to test his idea. Experts today warn that this is extremely dangerous, so no one should ever try it.
 
 He invented other useful things, including bifocal glasses, which let a person see both near and far through the same pair of lenses. Later in life, Franklin became a leader who helped the new United States form its government. He never ran out of questions.`,
     grade: '3',
@@ -386,7 +386,7 @@ These shapes grow so slowly that a person could visit the same cave as a child a
         id: 'q1',
         kind: 'mc',
         prompt: 'What kind of rock do many caves form in?',
-        options: ['Granite', 'Limestone', 'Sandstone', 'Marble'],
+        options: ['Granite', 'Limestone', 'Sandstone', 'Slate'],
         answer: 'Limestone',
       },
       { id: 'q2', kind: 'tf', prompt: 'A stalagmite grows up from the cave floor.', answer: 'true' },
@@ -397,17 +397,17 @@ These shapes grow so slowly that a person could visit the same cave as a child a
   {
     id: 'flp-3-13',
     title: 'Cleanup Day at Willow Creek',
-    text: `The creek behind Westfield Park used to be Mateo's favorite place to skip stones. But this spring, something was wrong. Plastic bags were snagged on the roots along the bank. Cans glinted in the mud. A shopping cart lay tipped on its side in the shallow water.
+    text: `The creek behind Westfield Park used to be Ezra's favorite place to skip stones. But this spring, something was wrong. Plastic bags were snagged on the roots along the bank. Cans glinted in the mud. A shopping cart lay tipped on its side in the shallow water.
 
 "Somebody should clean this up," said his cousin Hana.
 
-Mateo turned a flat stone over in his hand. "Maybe somebody is us."
+Ezra turned a flat stone over in his hand. "Maybe somebody is us."
 
-That night they made a plan. Hana designed a flyer, and Mateo's mom called the city parks office to ask for permission. The parks office agreed to lend them gloves, trash grabbers, and a stack of heavy bags. They even promised to send a truck to haul everything away.
+That night they made a plan. Hana designed a flyer, and Ezra's mom called the city parks office to ask for permission. The parks office agreed to lend them gloves, trash grabbers, and a stack of heavy bags. They even promised to send a truck to haul everything away.
 
-On cleanup day, Mateo worried that nobody would show up. By nine o'clock, though, twenty-three people were gathered by the bridge, including two of his teachers and the man who ran the bakery across the street. They spread out along the creek and worked all morning. Hana kept a tally of what they collected: fourteen bags of trash, forty-one cans, one rusty bicycle wheel, and the shopping cart, which took four people to drag out of the mud.
+On cleanup day, Ezra worried that nobody would show up. By nine o'clock, though, twenty-three people were gathered by the bridge, including two of his teachers and the man who ran the bakery across the street. They spread out along the creek and worked all morning. Hana kept a tally of what they collected: fourteen bags of trash, forty-one cans, one rusty bicycle wheel, and the shopping cart, which took four people to drag out of the mud.
 
-When the truck drove off, Mateo walked down to the water. It was quiet and clear. He picked up a flat stone and sent it skipping across the creek. Five hops.`,
+When the truck drove off, Ezra walked down to the water. It was quiet and clear. He picked up a flat stone and sent it skipping across the creek. Five hops.`,
     grade: '3',
     difficulty: 'intermediate',
     genre: 'fiction',
@@ -419,14 +419,14 @@ When the truck drove off, Mateo walked down to the water. It was quiet and clear
       {
         id: 'q1',
         kind: 'mc',
-        prompt: "Who did Mateo's mom call for help?",
+        prompt: "Who did Ezra's mom call for help?",
         options: ['The school', 'The city parks office', 'The bakery', 'A newspaper'],
         answer: 'The city parks office',
       },
-      { id: 'q2', kind: 'tf', prompt: 'Only Mateo and Hana came to cleanup day.', answer: 'false' },
+      { id: 'q2', kind: 'tf', prompt: 'Only Ezra and Hana came to cleanup day.', answer: 'false' },
       { id: 'q3', kind: 'short', prompt: 'What did the parks office lend them?', answer: 'Gloves, trash grabbers, and heavy bags.' },
-      { id: 'q4', kind: 'short', prompt: 'What did Mateo mean when he said, "Maybe somebody is us"?', answer: 'He meant that he and Hana could be the ones to clean up the creek.' },
-      { id: 'q5', kind: 'open', prompt: 'How do you think Mateo felt when he skipped the stone at the end? Why?' },
+      { id: 'q4', kind: 'short', prompt: 'What did Ezra mean when he said, "Maybe somebody is us"?', answer: 'He meant that he and Hana could be the ones to clean up the creek.' },
+      { id: 'q5', kind: 'open', prompt: 'How do you think Ezra felt when he skipped the stone at the end? Why?' },
     ],
   },
   {
@@ -504,7 +504,7 @@ That night, Ruby set two alarm clocks, just in case.`,
 
 Louis was bright and eager to learn. When he was ten, he went to a special school for blind children in Paris. The school had a few books with large raised letters that students could feel with their fingers. The books were huge and heavy, and reading them was painfully slow. There were not many of them, either.
 
-One day, a former army officer named Charles Barbier visited the school. He showed the students a code of raised dots that soldiers could read in the dark without a light. Louis was excited, but the code was complicated and hard to use.
+One day, a former army officer named Charles Barbier visited the school. He showed the students a code of raised dots. It is often said to have been made for soldiers to read in the dark without a light. Louis was excited, but the code was complicated and hard to use.
 
 Louis spent the next few years working on a better system. By the time he was about fifteen, he had invented a code that used just six dots arranged in two columns. Each letter had its own pattern, and a single fingertip could feel a whole letter at once.
 
@@ -597,7 +597,7 @@ Finally, Mom lowered the seat and tightened the brakes. Zoe climbed on and pushe
     title: "Soccer: The World's Favorite Game",
     text: `If you traveled around the world with a ball, you could find someone to play soccer with in almost every country. More people play and watch soccer than any other sport on Earth.
 
-In most countries, the game is called football. That name makes sense, because players move the ball mostly with their feet. Only the goalkeeper is allowed to touch the ball with their hands, and only inside a box in front of their own goal. Everyone else must kick, pass, or dribble the ball, or bounce it off their head, chest, or knees.
+In most countries, the game is called football. That name makes sense, because players move the ball mostly with their feet. During play, only the goalkeeper is allowed to touch the ball with their hands, and only inside a box in front of their own goal. The one exception is a throw-in, when a player throws the ball back onto the field after it goes out of bounds. Everyone else must kick, pass, or dribble the ball, or bounce it off their head, chest, or knees.
 
 One reason soccer is so popular is that it's simple to start. You don't need much equipment. Kids in cities, villages, and farm towns play in parks, streets, schoolyards, and dusty fields.
 
@@ -619,7 +619,7 @@ You don't need a stadium to enjoy the game. All you need is a ball, some open sp
         options: ['Kickball', 'Football', 'Handball', 'Goal ball'],
         answer: 'Football',
       },
-      { id: 'q2', kind: 'tf', prompt: 'Every player on a soccer team may touch the ball with their hands.', answer: 'false' },
+      { id: 'q2', kind: 'tf', prompt: 'During play, every player on a soccer team may touch the ball with their hands.', answer: 'false' },
       { id: 'q3', kind: 'short', prompt: 'Why is soccer easy to start playing?', answer: 'You do not need much equipment, just a ball and some open space.' },
       { id: 'q4', kind: 'short', prompt: 'How often is the World Cup held?', answer: 'Every four years.' },
     ],

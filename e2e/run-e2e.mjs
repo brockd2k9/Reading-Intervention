@@ -89,6 +89,8 @@ async function expectText(text, opts = {}) {
 const dialog = () => page.getByRole('dialog').last();
 
 async function check(name, fn) {
+  // RIM_ONLY=<regex> runs only matching checks (for quick local iteration; releases run everything).
+  if (process.env.RIM_ONLY && !new RegExp(process.env.RIM_ONLY).test(name)) return;
   const t0 = Date.now();
   const errBefore = consoleErrors.length;
   try {
@@ -720,6 +722,302 @@ await check('23 Importer: a long read can be cancelled', async () => {
   await page.waitForTimeout(800);
   assert(!(await page.getByRole('button', { name: 'Finalize and save' }).count()), 'grading continued after cancel');
   return 'cancelled; no result created';
+});
+
+// ---------------------------------------------------------------------------
+// 1.2 Fluency Passage Library and fluency assessments. The reading timer runs on a controlled
+// clock (Playwright page.clock) so timings are exact.
+const FLU_FIRST = 'Flynn';
+const FLU_LAST = 'Readwell';
+const FLU = `${FLU_FIRST} ${FLU_LAST}`;
+let fluId = '';
+let mainPage = null;
+
+async function tick(ms = 400) {
+  await page.clock.runFor(ms);
+  await page.waitForTimeout(60);
+}
+async function fgo(route) {
+  await page.goto(url(route));
+  await page.waitForLoadState('domcontentloaded');
+  await tick(700);
+}
+const passageSelect = (within = page) => within.locator('select').filter({ has: page.locator('optgroup') }).first();
+async function pickPassage(id) {
+  await passageSelect().selectOption(id);
+}
+async function pdfText(file) {
+  const pdftotext = ['/usr/bin/pdftotext', '/usr/local/bin/pdftotext'].find((p) => fs.existsSync(p));
+  return pdftotext ? execFileSync(pdftotext, ['-layout', file, '-']).toString() : null;
+}
+async function mark(word, key) {
+  await page.locator(`[data-word="${word}"]`).click();
+  await page.getByTestId('word-menu').waitFor();
+  await page.keyboard.press(key);
+  await page.getByTestId('word-menu').waitFor({ state: 'hidden' });
+}
+async function stat(name) {
+  return (await page.getByTestId('score-stats').locator(`[data-stat="${name}"]`).innerText()).replace(/\s+/g, ' ');
+}
+
+await check('24 Fluency library: 100 passages, combined filters, search, favorites, passage details', async () => {
+  mainPage = page;
+  page = await ctx.newPage();
+  watch(page);
+  await page.clock.install();
+  await addStudentF();
+  await fgo('fluency');
+  await expectText('100 passages');
+  await page.getByRole('checkbox', { name: 'Grade 2', exact: true }).check();
+  await tick();
+  assert((await page.getByTestId('result-count').innerText()).startsWith('20 '), 'grade 2 filter');
+  await page.getByRole('checkbox', { name: 'Grade 3', exact: true }).check();
+  await tick();
+  assert((await page.getByTestId('result-count').innerText()).startsWith('40 '), 'grade 2 or 3');
+  await page.getByRole('checkbox', { name: 'Informational', exact: true }).check();
+  await tick();
+  const combined = parseInt(await page.getByTestId('result-count').innerText(), 10);
+  assert(combined > 0 && combined < 40, `grade AND genre gave ${combined}`);
+  await page.getByRole('button', { name: 'Clear', exact: true }).click();
+  await tick();
+  await page.getByRole('searchbox').fill('Pancakes');
+  await tick();
+  assert((await page.getByTestId('passage-row').count()) === 1, 'search by title');
+  await page.getByTestId('passage-row').first().getByRole('link').first().click();
+  await tick();
+  await expectText('Start Fluency Assessment');
+  await page.getByRole('button', { name: /Add Pancakes for Grandpa to favorites/ }).click();
+  await tick();
+  await fgo('fluency');
+  await page.getByRole('searchbox').fill('');
+  await page.getByRole('checkbox', { name: /Favorites only/ }).check();
+  await tick();
+  assert((await page.getByTestId('passage-row').count()) === 1, 'favorites filter');
+  await page.getByRole('checkbox', { name: /Favorites only/ }).uncheck();
+  return `100 passages; grade 2 = 20; grade 2 or 3 = 40; + informational = ${combined}; favorite saved`;
+});
+
+async function addStudentF() {
+  await fgo('students');
+  await page.getByRole('button', { name: 'Add student', exact: true }).first().click();
+  const d = dialog();
+  await d.getByLabel('First name').fill(FLU_FIRST);
+  await d.getByLabel('Last name').fill(FLU_LAST);
+  await d.getByLabel('Grade level').selectOption('2');
+  await d.getByRole('button', { name: 'Add student', exact: true }).click();
+  await tick();
+  await page.getByRole('link', { name: new RegExp(FLU) }).first().click();
+  await tick();
+  fluId = decodeURIComponent(page.url().split('#/students/')[1].split('?')[0]);
+}
+
+await check('25 Fluency assessment: 60 s timer, word marking, undo, WCPM and accuracy, saved without overwriting', async () => {
+  await fgo(`fluency/assess?student=${fluId}`);
+  await pickPassage('flp-2-01');
+  await page.getByRole('button', { name: 'Open the passage' }).click();
+  await tick();
+  assert((await page.getByTestId('timer').innerText()) === '1:00', 'timer should start at 1:00');
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await tick(10_000);
+  const t10 = await page.getByTestId('timer').innerText();
+  assert(t10 === '0:50', `after 10 s the timer shows ${t10}`);
+  await mark(3, '1'); // substitution
+  await mark(6, '2'); // omission
+  await mark(10, '1');
+  await mark(10, 's'); // self-corrected substitution: recorded, not counted
+  await mark(12, 'i'); // insertion: recorded, not counted
+  await mark(15, '3'); // mispronunciation, then undone
+  await page.getByRole('button', { name: /Undo/ }).click();
+  const live = (await page.getByTestId('live-summary').innerText()).replace(/\s+/g, ' ');
+  assert(/Errors 2 SC 1 Not counted 1/.test(live), `live summary: ${live}`);
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await tick(30_000); // paused time does not count
+  assert((await page.getByTestId('timer').innerText()) === '0:50', 'paused timer moved');
+  await page.getByRole('button', { name: 'Resume' }).click();
+  await tick(51_000);
+  await expectText('Time is up.');
+  await page.locator('[data-word="59"]').click();
+  await page.getByRole('button', { name: 'See results' }).click();
+  await tick();
+  const wcpm = await stat('WCPM');
+  const acc = await stat('Accuracy');
+  assert(/\b58\b/.test(wcpm), `WCPM ${wcpm}`); // (60 - 2) / 1 min
+  assert(/96\.7%/.test(acc), `accuracy ${acc}`); // 58 / 60
+  const eb = (await page.getByTestId('error-breakdown').innerText()).replace(/\s+/g, ' ');
+  assert(/Substitution 1 counted/.test(eb) && /Omission 1 counted/.test(eb) && /Insertion 1 recorded, not counted/.test(eb), `breakdown: ${eb}`);
+  await page.getByLabel('Teacher comments').fill('Smooth phrasing.');
+  await page.getByTestId('save-reading').click();
+  await tick(800);
+  assert(/#\/fluency\/results\//.test(page.url()), 'did not open the saved result');
+  await expectText('Smooth phrasing.');
+  // Second reading on another passage is added, never replacing the first.
+  await fgo(`fluency/assess?student=${fluId}`);
+  await pickPassage('flp-2-05');
+  await page.getByRole('button', { name: 'Open the passage' }).click();
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await tick(61_000);
+  await page.locator('[data-word="69"]').click();
+  await page.getByRole('button', { name: 'See results' }).click();
+  await page.getByTestId('save-reading').click();
+  await tick(800);
+  await fgo(`fluency/progress?student=${fluId}`);
+  const rows = await page.getByTestId('formal-table').locator('tbody tr').count();
+  assert(rows === 2, `expected 2 formal results, got ${rows}`);
+  await expectText('Comparing the latest two readings');
+  return 'WCPM 58, accuracy 96.7%, pause excluded, 2 results kept, comparison note shown';
+});
+
+await check('26 Custom duration and early finish: WCPM uses the actual time read', async () => {
+  await fgo(`fluency/assess?student=${fluId}`);
+  await pickPassage('flp-3-02');
+  await page.getByRole('radio', { name: 'Custom' }).click();
+  await page.getByLabel('Custom length in seconds').fill('75');
+  await page.getByRole('button', { name: 'Open the passage' }).click();
+  await tick();
+  assert((await page.getByTestId('timer').innerText()) === '1:15', 'custom 75 s not applied');
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await tick(45_000);
+  await page.getByRole('button', { name: 'Finish' }).click();
+  await page.locator('[data-word="59"]').click();
+  await page.getByRole('button', { name: 'See results' }).click();
+  await tick();
+  const wcpm = await stat('WCPM');
+  // 60 words in 45 s = 80 WCPM; the controlled clock can drift a few hundred ms while the test clicks.
+  const w = parseFloat(wcpm);
+  assert(w >= 79 && w <= 80, `WCPM ${wcpm}`);
+  await expectText('The reading stopped before the time was up');
+  // Leave unsaved: discard from the reading screen.
+  await page.getByRole('button', { name: /Back to the passage/ }).click();
+  await page.getByRole('button', { name: 'Discard' }).click();
+  await dialog().getByRole('button', { name: 'Discard' }).click();
+  await tick();
+  return '75 s custom timer; finished at 45 s with 60 words = 80 WCPM; not saved';
+});
+
+await check('27 Repeated reading practice: assignment, numbered readings, progress, kept out of formal results', async () => {
+  await fgo(`fluency/practice?student=${fluId}`);
+  await page.getByRole('button', { name: 'Assign a passage' }).first().click();
+  const d = dialog();
+  await passageSelect(d).selectOption('flp-2-03');
+  await d.getByRole('radio', { name: 'Three' }).click();
+  await d.getByRole('button', { name: 'Assign', exact: true }).click();
+  await tick();
+  for (const [secs, last] of [[60, 49], [60, 69]]) {
+    await page.getByRole('button', { name: /Start reading/ }).first().click();
+    await tick();
+    await page.getByRole('button', { name: 'Open the passage' }).click();
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
+    await tick(secs * 1000 + 500);
+    await page.locator(`[data-word="${last}"]`).click();
+    await page.getByRole('button', { name: 'See results' }).click();
+    await page.getByTestId('save-reading').click();
+    await tick(800);
+  }
+  await expectText('2 of 3 readings');
+  assert((await page.getByTestId('practice-attempt').count()) === 2, 'two practice readings');
+  await expectText('WCPM 50 → 70 (+20)');
+  await page.getByRole('button', { name: 'Mark complete' }).click();
+  await tick();
+  await expectText('No active assignments');
+  await fgo(`fluency/progress?student=${fluId}`);
+  assert((await page.getByTestId('formal-table').locator('tbody tr').count()) === 2, 'practice leaked into formal results');
+  await fgo(`students/${fluId}?tab=fluency`);
+  await page.getByTestId('formal-table').waitFor();
+  return 'readings 1 and 2 saved (50 → 70 WCPM), assignment completed, formal history unchanged';
+});
+
+await check('28 My Passages: live word count, TXT import, edit and delete', async () => {
+  await fgo('fluency/my-passages/new');
+  await page.getByLabel('Passage title').fill('E2E Custom Passage');
+  await page.getByLabel('Passage text').fill("Sam's well-worn cap fell in the pond.\n\nHe got it back at 3:15.");
+  await tick();
+  const c1 = await page.getByTestId('live-word-count').innerText();
+  assert(/^13 words · 2 paragraphs/.test(c1), `live count: ${c1}`);
+  const txt = path.join(WORK, 'Fox Story.txt');
+  fs.writeFileSync(txt, 'The red fox ran\nto the den.\n\nIt slept all day.\r\n');
+  await page.getByLabel('Passage text').fill('');
+  await page.getByTestId('passage-file').setInputFiles(txt);
+  await tick();
+  const c2 = await page.getByTestId('live-word-count').innerText();
+  assert(/^11 words · 2 paragraphs/.test(c2), `after TXT import: ${c2}`);
+  await page.getByRole('button', { name: 'Save passage' }).click();
+  await tick(800);
+  await expectText('E2E Custom Passage');
+  await fgo('fluency/my-passages');
+  await page.getByTestId('my-passage-row').getByRole('button', { name: 'Edit' }).click();
+  await tick();
+  await page.getByLabel('Passage title').fill('E2E Custom Passage Edited');
+  await page.getByRole('button', { name: 'Save passage' }).click();
+  await tick(800);
+  await fgo('fluency?');
+  await page.getByRole('searchbox').fill('Edited');
+  await tick();
+  assert((await page.getByTestId('passage-row').count()) === 1, 'custom passage not in library');
+  await fgo('fluency/my-passages');
+  await page.getByRole('button', { name: /Delete E2E Custom Passage Edited/ }).click();
+  await dialog().getByRole('button', { name: 'Delete passage' }).click();
+  await tick();
+  await expectText('No passages yet');
+  return '13 then 11 words counted live; TXT paragraphs kept; edited and deleted';
+});
+
+await check('29 Printing: student and teacher passage copies and a fluency report as PDF', async () => {
+  const out = [];
+  for (const layout of ['student', 'teacher']) {
+    await fgo(`fluency/passages/flp-2-01/print?layout=${layout}`);
+    await page.getByTestId(`${layout}-copy`).waitFor();
+    await page.emulateMedia({ media: 'print' });
+    const pdf = path.join(ART, `e2e-passage-${layout}.pdf`);
+    await page.pdf({ path: pdf, preferCSSPageSize: true });
+    await page.emulateMedia({ media: 'screen' });
+    const text = await pdfText(pdf);
+    if (text) {
+      assert(text.includes('Pancakes for Grandpa'), `${layout} PDF missing title`);
+      if (layout === 'teacher') assert(/words/i.test(text) && /WCPM/.test(text), 'teacher copy missing count or scoring');
+      else assert(!/WCPM|Answer key/.test(text), 'student copy shows teacher information');
+    }
+    out.push(`${layout} ${fs.statSync(pdf).size} B`);
+  }
+  await fgo(`fluency/reports?student=${fluId}`);
+  await page.getByTestId('report').getByText(FLU).first().waitFor();
+  await page.emulateMedia({ media: 'print' });
+  const rpdf = path.join(ART, 'e2e-fluency-report.pdf');
+  await page.pdf({ path: rpdf, preferCSSPageSize: true });
+  await page.emulateMedia({ media: 'screen' });
+  const rt = await pdfText(rpdf);
+  if (rt) {
+    assert(rt.includes(FLU), 'report PDF missing student');
+    assert(/not standardized/.test(rt), 'report PDF missing the passage caveat');
+    assert(/Repeated reading practice/.test(rt), 'report PDF missing practice section');
+  }
+  out.push(`report ${fs.statSync(rpdf).size} B`);
+  return out.join('; ');
+});
+
+await check('30 Fluency data in backups and CSV exports; settings apply', async () => {
+  await fgo('settings?tab=data');
+  const file = await download(() => page.getByRole('button', { name: 'Download backup file' }).click());
+  const b = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert(b.data.fluencyPractice?.length === 2, `practice in backup: ${b.data.fluencyPractice?.length}`);
+  assert(b.data.passageAssignments?.length === 1, 'assignment in backup');
+  assert(b.data.passageFavorites?.length === 1, 'favorite in backup');
+  const formal = b.data.assessments.filter((a) => a.studentId === fluId);
+  assert(formal.length === 2 && formal.every((a) => a.fluency?.details?.marks), 'formal fluency results in backup');
+  const card = page.locator('.card').filter({ hasText: 'Export spreadsheets (CSV)' });
+  const f1 = fs.readFileSync(await download(() => card.getByRole('button', { name: 'Fluency assessments', exact: true }).click()), 'utf8');
+  const f2 = fs.readFileSync(await download(() => card.getByRole('button', { name: 'Fluency practice readings', exact: true }).click()), 'utf8');
+  assert(f1.includes(FLU) && f1.includes(',58,96.7,'), 'fluency CSV');
+  assert(f2.split(/\r?\n/).filter(Boolean).length === 3, 'practice CSV rows');
+  await fgo('settings?tab=fluency');
+  await page.getByRole('checkbox', { name: 'Insertion' }).click();
+  await tick(800);
+  await fgo('settings?tab=fluency');
+  assert(await page.getByRole('checkbox', { name: 'Insertion' }).isChecked(), 'rule change not saved');
+  await page.getByLabel('Start from a preset').selectOption('Default rules');
+  await tick();
+  await page.close();
+  page = mainPage;
+  return `backup has ${b.data.fluencyPractice.length} practice, 1 assignment, 1 favorite; 2 CSV files; rules saved`;
 });
 
 await check('12 Offline: no network requests, no remote assets in the HTML', async () => {

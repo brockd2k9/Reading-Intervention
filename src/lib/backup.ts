@@ -319,6 +319,9 @@ export async function removeSampleData(): Promise<number> {
     const kept = g.studentIds.filter((id) => studentIds.has(id));
     if (kept.length !== g.studentIds.length) await db.groups.update(g.id, { studentIds: kept });
   }
+  // Practice readings and passage assignments recorded for sample students go with them.
+  removed += await db.fluencyPractice.filter((r) => !studentIds.has(r.studentId)).delete();
+  removed += await db.passageAssignments.filter((r) => !studentIds.has(r.studentId)).delete();
   await setMeta('sampleLoaded', false);
   return removed;
 }

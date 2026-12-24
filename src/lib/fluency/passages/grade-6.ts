@@ -10,7 +10,7 @@ Morgan had a habit of noticing dangers that other people accepted as normal. Fir
 
 Two years later, the hood faced a real emergency. An explosion trapped workers in a tunnel being dug beneath Lake Erie, and the tunnel filled with poisonous gas. Rescuers who rushed in without protection were overcome. Morgan and his brother Frank were called to the scene. Wearing safety hoods, they entered the tunnel and helped carry people out. Their bravery showed that the invention could save lives, and fire departments became interested in similar equipment. Morgan also demonstrated the hood in public so people could see how it worked.
 
-Morgan's most famous invention grew out of his observation of city streets. Cleveland's streets were crowded with a dangerous mix of cars, bicycles, horse-drawn wagons and people on foot. Early traffic signals simply switched between "stop" and "go," leaving drivers no time to react. Morgan designed a signal with a third position that halted traffic in every direction for a moment before the signal changed. That brief pause gave everyone a chance to clear the intersection. According to a story that is often told, he decided to act after seeing a collision at a busy corner, though the details of that story are hard to confirm.
+Morgan's most famous invention grew out of his observation of city streets. Cleveland's streets were crowded with a dangerous mix of cars, bicycles, horse-drawn wagons and people on foot. Many early signals simply switched between "stop" and "go," leaving drivers no time to react. Morgan designed a signal with a third position that halted traffic in every direction for a moment before the signal changed. That brief pause gave everyone a chance to clear the intersection. According to a story that is often told, he decided to act after seeing a collision at a busy corner, though the details of that story are hard to confirm.
 
 Morgan patented his traffic signal in 1923. Many inventors were working on traffic signals in those years, and his three-position design was one important step. Modern signals still follow the same basic idea of warning drivers before the light changes, the kind of thinking that came from an inventor who kept asking how ordinary people could be kept safe.`,
     grade: '6',
@@ -35,7 +35,7 @@ Morgan patented his traffic signal in 1923. Many inventors were working on traff
 
 The explanation lay thousands of miles away, on an island in what is now Indonesia. In April of 1815, a volcano called Mount Tambora exploded in one of the largest eruptions in recorded history. The blast was heard hundreds of miles away. Smaller eruptions had shaken the area for several days before the most powerful blast. Ash fell across a vast area of the surrounding islands and sea. The eruption flattened forests, buried villages in ash and blew away the top of the mountain.
 
-The eruption's effects did not stay local. Tambora hurled enormous amounts of ash and sulfur gas high into the atmosphere, far above the clouds where rain could not wash them out. Winds carried this material around the globe, forming a thin haze. The haze reflected some sunlight back into space before it could warm the earth's surface. The difference in temperature was only a few degrees on average, but that was enough to disrupt growing seasons in many regions.
+The eruption's effects did not stay local. Tambora hurled enormous amounts of ash and sulfur gas high into the atmosphere, far above the clouds where rain could not wash them out. Winds carried this material around the globe, forming a thin haze. The haze reflected some sunlight back into space before it could warm the earth's surface. Scientists estimate that the global average temperature dropped by less than one degree Celsius, while some regions cooled by several degrees. That was enough to disrupt growing seasons in many places.
 
 The consequences were serious. Harvests failed, food prices soared and many families struggled to feed themselves. In New England, some farmers gave up on the rocky hills altogether and moved west in search of better land. In Europe, cold rain and shortages added to the hardships of a continent still recovering from years of war.
 
@@ -54,7 +54,7 @@ Today, scientists study the events of 1816 to understand how a single eruption c
       { id: 'q2', kind: 'tf', prompt: 'Mount Tambora erupted in the same year as the cold summer.', answer: 'false' },
       { id: 'q3', kind: 'short', prompt: 'How did the haze in the atmosphere make the earth colder?', answer: 'It reflected some sunlight back into space before it could warm the surface.' },
       { id: 'q4', kind: 'short', prompt: 'What does "consequences" mean in the fourth paragraph?', answer: 'Results or effects of something that happened.' },
-      { id: 'q5', kind: 'open', prompt: 'The author says the temperature change was "only a few degrees." Why did such a small change cause such big problems?' },
+      { id: 'q5', kind: 'open', prompt: 'The global average temperature dropped by less than one degree Celsius. Why could such a small change cause such big problems?' },
     ],
   },
   {
@@ -64,7 +64,7 @@ Today, scientists study the events of 1816 to understand how a single eruption c
 
 The planning happened in whispers at the back of the bus. Jasmine, an eighth grader, was in charge because she was the most organized person any of us knew. She created a list of jobs on her phone and handed them out like a general.
 
-The twins, Omar and Yusuf, collected signatures from every student who had ever ridden the bus, including a few high schoolers who complained but signed anyway. Little Bea, who was only in first grade, drew a picture of Mr. Delgado with enormous eyebrows and a smile wider than the bus. My job was to make a map of the route with a star at every stop, labeled with something he always said there. At the corner of Pine and Third, for example, he always said, "Watch the puddle, it bites."
+The twins, Omar and Yusuf, collected signatures from every student who rides the bus this year, plus a few former riders who are now in high school. The high schoolers complained but signed anyway. Little Bea, who was only in first grade, drew a picture of Mr. Delgado with enormous eyebrows and a smile wider than the bus. My job was to make a map of the route with a star at every stop, labeled with something he always said there. At the corner of Pine and Third, for example, he always said, "Watch the puddle, it bites."
 
 On the last day of school, we taped streamers to the seats before he arrived. When he climbed in and saw the decorations, he stood very still for a moment. Then he cleared his throat and said, "Everybody sit down. Rules are rules."
 
@@ -134,7 +134,7 @@ The second test went less well. Theo had adjusted the sensors to make them more 
 
 We spent the next week trying to calm it down. Somehow, every change made the problem worse. At one point, Unit Seven apologized to the classroom fish tank for eleven straight minutes.
 
-Finally, Femi discovered the cause. One sensor had been installed backward, so the robot was detecting its own wheel instead of the world around it. He flipped it, and Unit Seven sailed through the maze, apologizing only twice.
+Finally, Femi discovered the cause. One sensor had been installed backward from the start, so it pointed at the robot's own wheel instead of the world around it. At the old setting, it had been too weak to notice the wheel, which is why the first test went well. Theo's change made it sensitive enough to detect that wheel over and over. Femi flipped the sensor around, and Unit Seven sailed through the maze, apologizing only twice.
 
 At the competition, the judges asked what we had learned. Theo said, "Always check your hardware before blaming your software."
 
@@ -248,7 +248,7 @@ We named the twins Midnight and Sneeze.`,
     title: 'Why Our School Day Should Start Later',
     text: `At Westfield Middle School, the first bell rings at 7:25 in the morning. For many students, that means waking up before six o'clock, often while it is still dark outside. I believe our district should move the start of the school day to 8:30, and the evidence supports this change.
 
-First, young people need more sleep than most of them get. Sleep experts recommend about nine to twelve hours a night for children our age. Yet many students in our class report sleeping only seven or eight hours on school nights. A tired student may arrive at school physically present but mentally somewhere else. Students who are short on sleep are more likely to feel irritable, catch colds or doze off during class. Teachers notice this too.
+First, young people need more sleep than most of them get. Sleep experts recommend nine to twelve hours a night for children up to age twelve and eight to ten hours for teenagers. Yet many students in our class report sleeping only seven or eight hours on school nights. A tired student may arrive at school physically present but mentally somewhere else. Students who are short on sleep are more likely to feel irritable, catch colds or doze off during class. Teachers notice this too.
 
 Second, it is not simply a matter of going to bed earlier. Researchers have found that around the beginning of the teenage years, the body's internal clock shifts later. Many adolescents do not feel sleepy until later in the evening, no matter how hard they try. Asking them to fall asleep at nine o'clock is a bit like asking an adult to fall asleep in the middle of the afternoon.
 

@@ -11,11 +11,13 @@ import type { AppSettings, DateFormat, RatingScale, ThemePref } from '../../lib/
 import { formatDate, todayISO } from '../../lib/dates';
 import { PrivacyNotice } from './PrivacyNotice';
 import { ImporterSettingsPanel } from './ImporterSettings';
+import { FluencySettingsPanel } from './FluencySettings';
 
-type Tab = 'general' | 'assessments' | 'importer' | 'reports' | 'data' | 'privacy';
+type Tab = 'general' | 'assessments' | 'fluency' | 'importer' | 'reports' | 'data' | 'privacy';
 const TABS: { value: Tab; label: string }[] = [
   { value: 'general', label: 'General' },
   { value: 'assessments', label: 'Assessments & scoring' },
+  { value: 'fluency', label: 'Fluency' },
   { value: 'importer', label: 'Assessment Importer' },
   { value: 'reports', label: 'Reports' },
   { value: 'data', label: 'Data & backups' },
@@ -39,6 +41,7 @@ export function SettingsPage({ tab: tabParam }: { tab?: string }) {
           <ListSettings />
         </div>
       )}
+      {tab === 'fluency' && <FluencySettingsPanel />}
       {tab === 'importer' && <ImporterSettingsPanel />}
       {tab === 'reports' && <ReportSettings />}
       {tab === 'data' && <DataManagement />}

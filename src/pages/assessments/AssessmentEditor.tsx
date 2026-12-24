@@ -240,6 +240,17 @@ export function AssessmentEditor({ id, query }: { id?: string; query: URLSearchP
       </>
     );
   }
+  if (existing?.fluency?.details) {
+    return (
+      <>
+        <PageHeader title="Fluency assessment" crumbs={[{ label: 'Assessments', href: '#/assessments' }, { label: 'Fluency assessment' }]} />
+        <Notice tone="blue" icon={AlertTriangle}>
+          This reading was scored word by word on the Fluency Assessment screen, so it is changed on its result page (use “Edit”).{' '}
+          <a href={`#/fluency/results/${existing.id}`} className="underline">Open the result</a>
+        </Notice>
+      </>
+    );
+  }
   if (existing?.imported) {
     return (
       <>

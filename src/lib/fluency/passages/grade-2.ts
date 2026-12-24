@@ -66,7 +66,7 @@ They dragged the kitchen chairs into the living room. Marco draped a blanket ove
 
 Inside the fort, it was dark and cozy. Rosa turned on the flashlight. Marco read a story about a farmer and a very smart horse. Rosa laughed so hard that she snorted.
 
-Then, crack! Thunder boomed outside. The blanket slid off one chair, and a corner of the roof sagged down on their heads.
+Then, crack! Thunder boomed outside. Rosa jumped so hard that her foot bumped a chair. The blanket slid off that chair, and a corner of the roof sagged down on their heads.
 
 "Our fort is having its own storm," said Marco.
 
@@ -81,7 +81,7 @@ Rosa held up a clothespin. "Then we fix it," she said. They clipped the corner b
     questions: [
       { id: 'q1', kind: 'mc', prompt: 'What did Marco use to make the roof of the fort?', options: ['A towel', 'A blanket', 'A sheet of paper'], answer: 'A blanket' },
       { id: 'q2', kind: 'tf', prompt: 'Rosa and Marco went to the park.', answer: 'false' },
-      { id: 'q3', kind: 'short', prompt: 'What made the corner of the fort fall down?', answer: 'The blanket slid off a chair when the thunder boomed.' },
+      { id: 'q3', kind: 'short', prompt: 'What made the corner of the fort fall down?', answer: 'Rosa jumped at the thunder and bumped a chair, so the blanket slid off.' },
       { id: 'q4', kind: 'open', prompt: 'What would you bring into a blanket fort? Why?' },
     ],
   },
@@ -145,7 +145,7 @@ The brothers lived in Dayton, Ohio. They had a shop where they fixed and sold bi
 
 At last, they built a flying machine with an engine. They took it to a windy beach near Kitty Hawk, North Carolina. On December 17, 1903, Orville lay down on the bottom wing. The engine roared, and the plane lifted into the air! It stayed up for only twelve seconds. It went about as far as a few school buses parked in a line.
 
-The brothers took turns and flew four times that day. The last flight lasted almost a minute. People had flown in a plane with an engine for the first time.`,
+The brothers took turns and flew four times that day. The last flight lasted almost a minute. These were the first controlled, powered airplane flights. For the first time, a pilot had steered a plane with an engine through the air.`,
     grade: '2',
     difficulty: 'advanced',
     genre: 'nonfiction',
@@ -404,54 +404,62 @@ Next time you go outside, look up. Can you name the clouds you see?`,
   },
   {
     id: 'flp-2-16',
-    title: 'Kite Day at Pine Hill',
-    text: `Every spring, the town has Kite Day at Pine Hill. This year, Mia made her own kite. It was shaped like a diamond, with a long tail made of ribbon.
+    title: 'Hiccups That Would Not Quit',
+    text: `Tobias had the hiccups. They started at breakfast, right after he gulped his orange juice too fast. Hic! His spoon jumped out of his hand.
 
-The wind was strong and steady. Kites of every size and shape bobbed in the sky. There was a fish kite, a snake kite, and one that looked like a slice of pie.
+"Hold your breath and count to ten," said his big sister, Winnie.
 
-Mia held the string while her uncle Jake ran with the kite. "Let go!" Mia called. Jake let go. The kite rose, dipped, and then rose again. Mia let out more line, and the kite climbed higher and higher.
+Tobias puffed up his cheeks and counted. Seven, eight, nine... hic! It did not work.
 
-Then a gust of wind came. Mia's kite and a boy's snake kite tangled together! Both kites spun and drifted down into the grass.
+"Drink a glass of water very slowly," said Dad. Tobias took tiny sips until the glass was empty. He waited. Hic!
 
-The boy ran over. His name was Theo. Together, they untied the knot of string, one loop at a time. It took a while, but they did not mind.
+Grandma looked up from her newspaper. "Try saying the alphabet backward," she said. Tobias got as far as the letter R before he got mixed up. Hic! Hic!
 
-By the time the kites were free, Mia and Theo were friends. They flew their kites side by side for the rest of the day, and this time they kept them far apart.`,
+By lunch, Tobias was tired of hiccups. He flopped onto the couch with a groan. Then Winnie crept up behind him and shouted, "BOO!"
+
+Tobias jumped so high that a pillow flew off the couch. He sat very still and waited for the next hiccup. It never came.
+
+"See?" said Winnie. "A good scare works every time."
+
+Tobias shrugged. "Or maybe they were just done," he said. "Next time, I will drink my juice slower."`,
     grade: '2',
     difficulty: 'developing',
     genre: 'fiction',
-    style: 'Realistic fiction',
-    topic: 'community',
-    phonicsFocus: ['silent-e', 'long-vowels'],
-    vocabulary: ['steady', 'gust', 'tangled', 'drifted'],
+    style: 'Humorous fiction',
+    topic: 'family',
+    phonicsFocus: ['short-vowels', 'blends'],
+    vocabulary: ['gulped', 'alphabet', 'backward', 'flopped'],
     questions: [
-      { id: 'q1', kind: 'mc', prompt: 'What shape was Mia\'s kite?', options: ['A fish', 'A diamond', 'A snake'], answer: 'A diamond' },
-      { id: 'q2', kind: 'tf', prompt: 'Mia\'s kite got tangled with Theo\'s kite.', answer: 'true' },
-      { id: 'q3', kind: 'short', prompt: 'Who ran with Mia\'s kite to get it in the air?', answer: 'Her uncle Jake.' },
-      { id: 'q4', kind: 'open', prompt: 'How did a problem help Mia make a new friend?' },
+      { id: 'q1', kind: 'mc', prompt: 'What started Tobias\'s hiccups?', options: ['Drinking his juice too fast', 'Eating a big lunch', 'Laughing at a joke'], answer: 'Drinking his juice too fast' },
+      { id: 'q2', kind: 'tf', prompt: 'Holding his breath made the hiccups stop.', answer: 'false' },
+      { id: 'q3', kind: 'short', prompt: 'What did Grandma tell Tobias to try?', answer: 'Saying the alphabet backward.' },
+      { id: 'q4', kind: 'open', prompt: 'Do you think the scare stopped the hiccups? Why or why not?' },
     ],
   },
   {
     id: 'flp-2-17',
-    title: 'What Happens to Recycling?',
-    text: `On recycling day, a truck comes down the street and picks up the bins. But where does all that stuff go?
+    title: 'Coral Reefs: Cities Under the Sea',
+    text: `In warm, clear ocean water, you might find a place that looks like a garden of rocks and flowers. It is really a coral reef, and it was built by animals.
 
-The truck takes it to a big building called a recycling center. There, the paper, cans, plastic, and glass are all mixed together. Workers and machines sort them out. Some machines use strong magnets to pull out steel cans. Others use puffs of air or spinning screens to sort paper from bottles.
+A coral may look like a plant or a stone, but it is made of tiny animals called polyps. Most polyps are soft and very small. Each one builds a hard cup around its body, using minerals from the seawater. When polyps die, their hard cups stay behind, and new polyps grow on top. Over thousands of years, the cups pile up into a giant reef.
 
-Once the items are sorted, they are squashed into big blocks called bales. The bales are sent to factories. At the factories, old things are turned into new things. Old paper can become new boxes. Old cans can be melted and made into new cans. Plastic bottles can even become fuzzy coats or park benches!
+Many corals have helpers living inside them. These helpers are tiny living things called algae. They use sunlight to make food, and they share it with the coral. They also give many corals their bright colors.
 
-Recycling means we throw away less trash. It also saves trees and other things from nature. You can help by rinsing out cans and bottles and putting them in the right bin.`,
+A reef is a busy place. Fish, crabs, sea turtles, and eels find food and hiding spots there.
+
+Coral reefs need our care. If the water gets too warm, corals can lose their algae and turn white. Divers can help by never touching or standing on a reef.`,
     grade: '2',
     difficulty: 'advanced',
     genre: 'informational',
-    style: 'Process informational',
+    style: 'Science informational',
     topic: 'environment',
-    phonicsFocus: ['blends', 'multisyllabic'],
-    vocabulary: ['magnets', 'bales', 'factories', 'sort'],
+    phonicsFocus: ['multisyllabic', 'r-controlled'],
+    vocabulary: ['polyps', 'minerals', 'algae', 'reef'],
     questions: [
-      { id: 'q1', kind: 'mc', prompt: 'What do some machines use to pull out steel cans?', options: ['Water', 'Magnets', 'Brooms'], answer: 'Magnets' },
-      { id: 'q2', kind: 'tf', prompt: 'Plastic bottles can be made into coats.', answer: 'true' },
-      { id: 'q3', kind: 'short', prompt: 'What are bales?', answer: 'Big blocks of squashed recycling.' },
-      { id: 'q4', kind: 'short', prompt: 'Name one way you can help with recycling.', answer: 'Rinse out cans and bottles and put them in the right bin.' },
+      { id: 'q1', kind: 'mc', prompt: 'What builds a coral reef?', options: ['Tiny animals called polyps', 'Fish and crabs', 'Sand washed up by waves'], answer: 'Tiny animals called polyps' },
+      { id: 'q2', kind: 'tf', prompt: 'Corals can turn white when the water gets too warm.', answer: 'true' },
+      { id: 'q3', kind: 'short', prompt: 'How do algae help corals?', answer: 'They make food from sunlight and share it, and they give corals bright colors.' },
+      { id: 'q4', kind: 'short', prompt: 'How can divers help coral reefs?', answer: 'By never touching or standing on a reef.' },
     ],
   },
   {

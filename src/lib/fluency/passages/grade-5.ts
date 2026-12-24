@@ -93,7 +93,7 @@ Other doctors soon adopted the instrument, and it spread to hospitals across Eur
 
 "Maybe too simple," Dev said on Monday. "Everyone does the volcano. We need a twist."
 
-His twist was to make the volcano enormous. We spent three afternoons in his garage building a mountain out of chicken wire, newspaper and paste. By Thursday it was taller than his little sister and weighed about as much as a refrigerator. We painted it brown and gray, added green moss made from sponges, and named it Mount Disaster, which turned out to be a prediction.
+His twist was to make the volcano enormous. We spent three afternoons in his garage building a mountain out of chicken wire, newspaper and paste. By Thursday it was taller than his little sister and so bulky that it took both of us to lift it. We painted it brown and gray, added green moss made from sponges, and named it Mount Disaster, which turned out to be a prediction.
 
 On Friday morning, Dev's dad drove the volcano to school in the back of his truck. It barely fit through the gym doors. Students gathered around as we set it on our table, and I noticed Ms. Harlow, the principal, raising her eyebrows.
 
@@ -212,38 +212,35 @@ I wrote the label myself: "Pole Beans. Saved by Grandpa Tomas and Elena." Then I
   },
   {
     id: 'flp-5-08',
-    title: 'A Letter About the Lot on Fifth Street',
-    text: `Dear Members of the City Council,
+    title: 'A Skate Park for Millbrook',
+    text: `Dear Members of the Millbrook Parks Board,
 
-My name is Amara Haddad, and I am a fifth grader at Brookside Elementary. I am writing to ask you to turn the empty lot on Fifth Street into a community garden.
+My name is Callum Pryor, and I am a fifth grader at Hillcrest Elementary. I am writing to ask you to build a small skate park in our town.
 
-Right now, the lot is covered in weeds, broken glass and litter. Families walk the long way around it, and nobody uses it for anything. I believe it could become one of the most useful places in our neighborhood.
+First, kids who ride skateboards and scooters have nowhere safe to practice. Many of us use the parking lot behind the grocery store after it closes. Cars still drive through it, the pavement is full of cracks, and the store owner has asked us to leave more than once. A skate park would give riders a safe place away from traffic.
 
-First, a garden would provide fresh vegetables. The closest grocery store is more than a mile away, and many families in our area do not have cars. If neighbors could grow tomatoes, lettuce and beans a few blocks from home, they could eat healthier meals without a long trip.
+Second, a skate park would get more kids outside and moving. Riding a skateboard takes balance, strength and a lot of patience. My friends and I sometimes practice the same trick for weeks before we land it. That is the kind of exercise that does not feel like exercise.
 
-Second, a garden would help the environment. Plants absorb rainwater that would otherwise flood the street during storms. Flowers would attract bees and butterflies, which pollinate plants all over town.
+Third, a skate park would be used. Last month, I counted the riders I saw around town on four different Saturdays. The smallest number was nineteen, and the largest was thirty-four. I also collected one hundred twelve signatures from students and parents who support the idea.
 
-Third, a garden would bring people together. My class surveyed forty families on our street, and thirty-one said they would volunteer to plant or water. Our school would also like to use a small section for science lessons, so students could study soil, seeds and insects up close.
+I know that a skate park costs money and that some people worry about noise. There is an unused tennis court at the far end of Linden Park, away from houses, that could become a skate area without buying any new land. Our parent group has also offered to help apply for grants to pay for ramps.
 
-I understand that a garden costs money. However, the hardware store on Elm Avenue has offered to donate lumber for raised beds, and our parent group has agreed to hold a fundraiser for tools and soil.
-
-Please consider visiting the lot and imagining what it could become. Thank you for your time and for caring about our neighborhood.
+Please come and watch us ride one Saturday. I think you will see how much this would mean to the kids in Millbrook.
 
 Sincerely,
-Amara Haddad`,
+Callum Pryor`,
     grade: '5',
     difficulty: 'developing',
     genre: 'nonfiction',
     style: 'Persuasive letter',
-    topic: 'environment',
+    topic: 'community',
     phonicsFocus: ['multisyllabic', 'general'],
-    vocabulary: ['council', 'provide', 'absorb', 'pollinate', 'surveyed', 'donate'],
+    vocabulary: ['pavement', 'patience', 'unused', 'grants'],
     questions: [
-      { id: 'q1', kind: 'mc', prompt: 'What is Amara\'s main purpose in writing this letter?', options: ['To persuade the council to build a community garden', 'To complain about her school', 'To ask for a new grocery store', 'To thank the hardware store'], answer: 'To persuade the council to build a community garden' },
-      { id: 'q2', kind: 'tf', prompt: 'Amara\'s class surveyed families to find out if they would volunteer.', answer: 'true' },
-      { id: 'q3', kind: 'short', prompt: 'Name two reasons Amara gives for building the garden.', answer: 'Any two: fresh vegetables, helping the environment, bringing people together, science lessons.' },
-      { id: 'q4', kind: 'short', prompt: 'Why does Amara mention the hardware store and the fundraiser?', answer: 'To show that the cost of the garden can be covered, answering a likely concern.' },
-      { id: 'q5', kind: 'open', prompt: 'Which of Amara\'s reasons do you think is the most convincing? Why?' },
+      { id: 'q1', kind: 'mc', prompt: 'What is Callum\'s main purpose in writing this letter?', options: ['To persuade the parks board to build a skate park', 'To complain about the grocery store', 'To ask for a new tennis court', 'To invite the board to a skateboard contest'], answer: 'To persuade the parks board to build a skate park' },
+      { id: 'q2', kind: 'tf', prompt: 'Callum counted riders around town on four different Saturdays.', answer: 'true' },
+      { id: 'q3', kind: 'short', prompt: 'How does Callum answer the worries about cost and noise?', answer: 'He suggests using an unused tennis court away from houses, so no new land is needed, and says the parent group will help apply for grants.' },
+      { id: 'q4', kind: 'open', prompt: 'Which of Callum\'s reasons do you think is the most convincing? Why?' },
     ],
   },
   {

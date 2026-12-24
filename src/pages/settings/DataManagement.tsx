@@ -13,6 +13,7 @@ import {
   Upload,
   XCircle,
 } from 'lucide-react';
+import { fluencyAssessmentsCsv, practiceCsv } from '../../lib/fluency/csv';
 import { db, DATA_TABLES, getLastSavedAt } from '../../lib/db';
 import {
   backupFileName,
@@ -103,14 +104,15 @@ export function DataManagement() {
     toast(`Backup downloaded (${countRecords(b.data)} records). Store it somewhere safe, such as a school-approved drive.`);
   };
 
-  const exportCsv = async (kind: 'students' | 'assessments' | 'results' | 'sessions' | 'skills' | 'plans') => {
-    const [students, assessments, sessions, groups, plans, skillRecords] = await Promise.all([
+  const exportCsv = async (kind: 'students' | 'assessments' | 'results' | 'sessions' | 'skills' | 'plans' | 'fluency' | 'practice') => {
+    const [students, assessments, sessions, groups, plans, skillRecords, practice] = await Promise.all([
       db.students.toArray(),
       db.assessments.toArray(),
       db.sessions.toArray(),
       db.groups.toArray(),
       db.plans.toArray(),
       db.skillRecords.toArray(),
+      db.fluencyPractice.toArray(),
     ]);
     const map = new Map(students.map((s) => [s.id, s]));
     const stamp = todayISO();
@@ -121,6 +123,8 @@ export function DataManagement() {
       sessions: () => [sessionsCsv(sessions, map, groups, plans), `RIM-Intervention-Log-${stamp}.csv`],
       skills: () => [skillsCsv(skillRecords, map, allSkills, categories), `RIM-Skill-History-${stamp}.csv`],
       plans: () => [plansCsv(plans, map), `RIM-Plans-and-Goals-${stamp}.csv`],
+      fluency: () => [fluencyAssessmentsCsv(assessments, map), `RIM-Fluency-Assessments-${stamp}.csv`],
+      practice: () => [practiceCsv(practice, map), `RIM-Fluency-Practice-${stamp}.csv`],
     } as const;
     const [text, name] = files[kind]();
     downloadText(text, name, 'text/csv');
@@ -271,6 +275,12 @@ export function DataManagement() {
           </Button>
           <Button icon={FileSpreadsheet} onClick={() => exportCsv('plans')}>
             Plans and goals
+          </Button>
+          <Button icon={FileSpreadsheet} onClick={() => exportCsv('fluency')}>
+            Fluency assessments
+          </Button>
+          <Button icon={FileSpreadsheet} onClick={() => exportCsv('practice')}>
+            Fluency practice readings
           </Button>
         </div>
       </Card>

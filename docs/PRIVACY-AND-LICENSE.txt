@@ -46,7 +46,7 @@ Assessment Importer and uploaded documents
 
 Fluency passages and readings
   - The 100 built-in passages are part of the application file. Timed
-    readings, error marks, practice readings, assignments, favorites and
+    readings, error marks, practice readings, assignments, favorites, collections and
     passages you write or import are stored in the browser on this
     computer with your other records and are included in backups.
   - The reading timer runs on this computer. No audio or video is

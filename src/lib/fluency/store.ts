@@ -16,6 +16,7 @@ import type {
   FluencyDetails,
   Passage,
   PassageAssignment,
+  PassageCollection,
   PracticeAttempt,
   ScoringRules,
   WordMark,
@@ -64,8 +65,15 @@ export async function saveCustomPassage(input: CustomPassageInput): Promise<Cust
 
 /** Results keep their own copy of the passage text, so deleting a passage never removes or breaks results. */
 export async function deleteCustomPassage(id: string): Promise<void> {
-  await db.transaction('rw', [db.customPassages, db.passageFavorites, db.passageAssignments], async () => {
+  await db.transaction('rw', [db.customPassages, db.passageFavorites, db.passageAssignments, db.passageCollections], async () => {
     await db.passageFavorites.delete(id);
+    const now = nowISO();
+    await db.passageCollections
+      .filter((c) => c.passageIds.includes(id))
+      .modify((c) => {
+        c.passageIds = c.passageIds.filter((x) => x !== id);
+        c.updatedAt = now;
+      });
     await db.passageAssignments.where('passageId').equals(id).filter((a) => a.status === 'active').delete();
     await db.customPassages.delete(id);
   });
@@ -86,6 +94,56 @@ export async function toggleFavorite(passageId: string): Promise<boolean> {
   if (has) await db.passageFavorites.delete(passageId);
   else await db.passageFavorites.put({ passageId, createdAt: nowISO() });
   return !has;
+}
+
+// ---------- collections ----------
+
+export const COLLECTION_NAME_MAX = 60;
+
+function cleanName(name: string): string {
+  const n = name.replace(/\s+/g, ' ').trim();
+  if (!n) throw new Error('Give the collection a name.');
+  if (n.length > COLLECTION_NAME_MAX) throw new Error(`Collection names can be up to ${COLLECTION_NAME_MAX} characters.`);
+  return n;
+}
+
+async function nameTaken(name: string, exceptId?: string): Promise<boolean> {
+  const lower = name.toLowerCase();
+  return (await db.passageCollections.filter((c) => c.id !== exceptId && c.name.toLowerCase() === lower).count()) > 0;
+}
+
+export async function createCollection(name: string, passageIds: string[] = []): Promise<PassageCollection> {
+  const n = cleanName(name);
+  if (await nameTaken(n)) throw new Error(`There is already a collection called "${n}".`);
+  const now = nowISO();
+  const rec: PassageCollection = { id: newId(), name: n, passageIds: [...new Set(passageIds)], createdAt: now, updatedAt: now };
+  await db.passageCollections.add(rec);
+  return rec;
+}
+
+export async function renameCollection(id: string, name: string): Promise<void> {
+  const n = cleanName(name);
+  if (await nameTaken(n, id)) throw new Error(`There is already a collection called "${n}".`);
+  const updated = await db.passageCollections.update(id, { name: n, updatedAt: nowISO() });
+  if (!updated) throw new Error('That collection no longer exists.');
+}
+
+/** Deleting a collection never deletes passages, results or practice. */
+export async function deleteCollection(id: string): Promise<void> {
+  await db.passageCollections.delete(id);
+}
+
+/** Add a passage to a collection or take it out. Returns whether it is now in the collection. */
+export async function setInCollection(collectionId: string, passageId: string, include: boolean): Promise<boolean> {
+  return db.transaction('rw', db.passageCollections, async () => {
+    const c = await db.passageCollections.get(collectionId);
+    if (!c) throw new Error('That collection no longer exists.');
+    const has = c.passageIds.includes(passageId);
+    if (has === include) return include;
+    const passageIds = include ? [...c.passageIds, passageId] : c.passageIds.filter((x) => x !== passageId);
+    await db.passageCollections.update(collectionId, { passageIds, updatedAt: nowISO() });
+    return include;
+  });
 }
 
 // ---------- formal assessments ----------

@@ -8,6 +8,8 @@
  * working; the passage and word-level detail sit in `assessment.fluency.details`.
  */
 
+import type { BaseRecord } from '../types';
+
 export type PassageGrade = 'K' | '1' | '2' | '3' | '4' | '5' | '6';
 export const PASSAGE_GRADES: PassageGrade[] = ['K', '1', '2', '3', '4', '5', '6'];
 
@@ -264,4 +266,11 @@ export interface PassageAssignment {
 export interface PassageFavorite {
   passageId: string;
   createdAt: string;
+}
+
+/** A teacher-named group of passages (version 1.4), e.g. "Warm-up reads". Built-in and custom passages can be mixed. */
+export interface PassageCollection extends BaseRecord {
+  name: string;
+  /** Passage ids in the order the teacher added them. */
+  passageIds: string[];
 }

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookOpenText, Expand, Minus, Pencil, Plus, Printer, Repeat2, Timer, UserPlus, X } from 'lucide-react';
+import { BookOpenText, ChevronDown, Expand, FolderPlus, Minus, Pencil, Plus, Printer, Repeat2, Timer, UserPlus, X } from 'lucide-react';
 import { Badge, Button, Card, EmptyState, Field, Input, KeyValue, Modal, PageHeader, Segmented, Spinner, Textarea, useFieldId } from '../../components/ui';
 import { StudentSelect } from '../../components/domain';
 import { useSettings, useUi } from '../../app/context';
@@ -16,6 +16,7 @@ import { assignPassage, toggleFavorite } from '../../lib/fluency/store';
 import type { AssignmentKind, Passage, PassageQuestion } from '../../lib/fluency/types';
 import { FavoriteStar, FluencySubnav, PassageBadges, PassageWords } from './parts';
 import { useFavorites, usePassage } from './data';
+import { CollectionChoices, CollectionNameDialog, PopMenu, useCollections } from './Collections';
 
 export const QUESTION_KIND_LABEL: Record<PassageQuestion['kind'], string> = { mc: 'Multiple choice', tf: 'True or false', short: 'Short answer', open: 'Open response' };
 
@@ -169,6 +170,8 @@ export function PassageDetail({ id }: { id: string }) {
   const [size, setSize] = useState(settings.fluency.fontSize);
   const [reader, setReader] = useState(false);
   const [assign, setAssign] = useState(false);
+  const collections = useCollections() ?? [];
+  const [newCollection, setNewCollection] = useState(false);
   const [answers, setAnswers] = useState(false);
   const [printLayout, setPrintLayout] = useState<'student' | 'teacher'>('student');
   const tokens = useMemo(() => tokenize(passage?.text ?? ''), [passage?.text]);
@@ -229,6 +232,25 @@ export function PassageDetail({ id }: { id: string }) {
             <Button icon={UserPlus} onClick={() => setAssign(true)}>
               Assign to Student
             </Button>
+            <PopMenu
+              label="Collections"
+              button={({ open, toggle, id }) => (
+                <Button icon={FolderPlus} iconRight={ChevronDown} onClick={toggle} aria-haspopup="menu" aria-expanded={open} aria-controls={open ? id : undefined} data-testid="passage-collections">
+                  Add to collection
+                </Button>
+              )}
+            >
+              {(close) => (
+                <CollectionChoices
+                  passageId={passage.id}
+                  collections={collections}
+                  onNew={() => {
+                    close();
+                    setNewCollection(true);
+                  }}
+                />
+              )}
+            </PopMenu>
           </>
         }
       />
@@ -339,6 +361,7 @@ export function PassageDetail({ id }: { id: string }) {
       </div>
       {reader && <ReaderOverlay passage={passage} initialSize={size} onClose={() => setReader(false)} />}
       <AssignDialog passage={passage} open={assign} onClose={() => setAssign(false)} />
+      {newCollection && <CollectionNameDialog addPassageId={passage.id} onClose={() => setNewCollection(false)} />}
     </>
   );
 }

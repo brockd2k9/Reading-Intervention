@@ -15,7 +15,7 @@ import type {
   Student,
 } from './types';
 import type { ImportTemplate, StoredDocument } from './importer/types';
-import type { CustomPassage, PassageAssignment, PassageFavorite, PracticeAttempt } from './fluency/types';
+import type { CustomPassage, PassageAssignment, PassageCollection, PassageFavorite, PracticeAttempt } from './fluency/types';
 import type { CustomPhonicsConfig, CustomPhonicsForm, PhonicsDraft } from './phonics/types';
 import { defaultSettings } from './defaults';
 import { normalizeRules } from './fluency/scoring';
@@ -44,6 +44,7 @@ export class RimDatabase extends Dexie {
   phonicsDrafts!: Table<PhonicsDraft, string>; // v1.3 unfinished Quick Phonics Assessments (never part of history)
   phonicsForms!: Table<CustomPhonicsForm, string>; // v1.3 teacher-made item sets (built-in forms live in code)
   phonicsConfigs!: Table<CustomPhonicsConfig, string>; // v1.3 saved custom assessment configurations
+  passageCollections!: Table<PassageCollection, string>; // v1.4 teacher-named groups of passages
 
   constructor(name = DB_NAME) {
     super(name);
@@ -79,6 +80,10 @@ export class RimDatabase extends Dexie {
       phonicsForms: 'id, isSample',
       phonicsConfigs: 'id, isSample',
     });
+    // Version 5 (app 1.4): passage collections. Adds a table only; existing data is untouched.
+    this.version(5).stores({
+      passageCollections: 'id, isSample',
+    });
   }
 }
 
@@ -98,6 +103,7 @@ export const DATA_TABLES = [
   'importTemplates',
   'customPassages',
   'passageFavorites',
+  'passageCollections',
   'passageAssignments',
   'fluencyPractice',
   'phonicsForms',

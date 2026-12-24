@@ -195,11 +195,12 @@ const SECTIONS: { group: string; topics: Topic[] }[] = [
       {
         id: 'fluency-library',
         title: 'The Passage Library',
-        text: 'passage library 100 passages grade genre topic phonics difficulty length filter search sort favorites original',
+        text: 'passage library 100 passages grade genre topic phonics difficulty length filter search sort favorites collections tags original',
         body: (
           <>
             <P>Fluency &gt; Passage Library holds 100 original passages written for this application: 25 for kindergarten and grade 1, 20 for grade 2, 20 for grade 3, 15 for grade 4, 10 for grade 5 and 10 for grade 6.</P>
-            <P>Filter by grade, genre, topic, phonics focus, difficulty and length. Filters combine: choices inside one group widen the list (grade 2 or grade 3), and different groups narrow it (grade 2 and informational). Search looks at titles, topics, vocabulary and passage text. Star a passage to add it to your favorites.</P>
+            <P>Filter by grade, genre, topic, phonics focus, difficulty and length. Filters combine: choices inside one group widen the list (grade 2 or grade 3), and different groups narrow it (grade 2 and informational). Search looks at titles, topics, vocabulary and passage text. Use the More filters button for every filter and the sort order, and the tags for topics.</P>
+            <P>Collections are named groups of passages you make, such as warm-up reads or a benchmark set. Select New collection, then tick the collection in a passage card's ••• menu or with Add to collection on the passage page. Choose a collection above the cards to see only its passages. Deleting a collection never deletes passages or results. The same menu adds a passage to your favorites.</P>
             <P>Word counts are calculated by the application, not typed in. Grade and difficulty labels are the author's guidance for choosing passages. The passages are not standardized, norm-referenced or equated with each other, and a passage's grade is not a reading-level placement.</P>
           </>
         ),

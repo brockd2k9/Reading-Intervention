@@ -22,7 +22,7 @@ type Size = 'sm' | 'md';
 
 const VARIANTS: Record<Variant, string> = {
   primary: 'bg-primary text-primary-fg hover:bg-primary-hover border border-transparent',
-  secondary: 'bg-surface text-ink border border-line-strong hover:bg-surface-2',
+  secondary: 'bg-surface text-ink border border-line-strong hover:bg-surface-2 hover:border-primary/40',
   ghost: 'bg-transparent text-soft border border-transparent hover:bg-surface-3 hover:text-ink',
   subtle: 'bg-surface-3 text-ink border border-transparent hover:bg-line',
   danger: 'bg-danger text-white border border-transparent hover:opacity-90',
@@ -49,7 +49,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ref={ref}
       type={type}
       className={cx(
-        'inline-flex shrink-0 items-center justify-center rounded-md font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex shrink-0 items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50',
         VARIANTS[variant],
         SIZES[size],
         className,
@@ -76,7 +76,7 @@ export function IconButton({
       aria-label={label}
       title={label}
       className={cx(
-        'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-3 hover:text-ink disabled:opacity-40',
+        'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-3 hover:text-ink disabled:opacity-40',
         className,
       )}
       {...rest}
@@ -98,36 +98,46 @@ export function PageHeader({
   description,
   actions,
   crumbs,
+  eyebrow,
+  eyebrowIcon: EyebrowIcon,
 }: {
   title: ReactNode;
   description?: ReactNode;
   actions?: ReactNode;
   crumbs?: Crumb[];
+  /** A short uppercase label above the title, used when there are no breadcrumbs. */
+  eyebrow?: string;
+  eyebrowIcon?: LucideIcon;
 }) {
   return (
     <div className="mb-6">
-      {crumbs && crumbs.length > 0 && (
-        <nav aria-label="Breadcrumb" className="mb-2 flex flex-wrap items-center gap-1 text-[13px] text-muted no-print">
+      {crumbs && crumbs.length > 0 ? (
+        <nav aria-label="Breadcrumb" className="mb-2 flex flex-wrap items-center gap-1 text-[11.5px] font-semibold tracking-[0.12em] text-primary-ink uppercase no-print">
           {crumbs.map((c, i) => (
             <span key={i} className="flex items-center gap-1">
-              {i > 0 && <ChevronRight size={13} aria-hidden className="opacity-60" />}
+              {i > 0 && <ChevronRight size={12} aria-hidden className="opacity-50" />}
               {c.href ? (
-                <a href={c.href} className="hover:text-ink hover:underline">
+                <a href={c.href} className="hover:underline">
                   {c.label}
                 </a>
               ) : (
-                <span aria-current="page" className="text-soft">
+                <span aria-current="page" className="text-muted">
                   {c.label}
                 </span>
               )}
             </span>
           ))}
         </nav>
-      )}
+      ) : eyebrow ? (
+        <p className="mb-2 flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.14em] text-primary-ink uppercase no-print">
+          {EyebrowIcon && <EyebrowIcon size={15} aria-hidden />}
+          {eyebrow}
+        </p>
+      ) : null}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-[22px] leading-tight font-semibold tracking-tight text-heading">{title}</h1>
-          {description && <p className="mt-1 max-w-3xl text-sm text-muted">{description}</p>}
+          <h1 className="text-[26px] leading-tight font-bold tracking-tight text-heading">{title}</h1>
+          {description && <p className="mt-1.5 max-w-3xl text-[14.5px] text-muted">{description}</p>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2 no-print">{actions}</div>}
       </div>
@@ -203,14 +213,14 @@ const TONES: Record<Tone, string> = {
   blue: 'bg-blue-soft text-blue-ink',
   amber: 'bg-amber-soft text-amber-ink',
   red: 'bg-danger-soft text-danger-ink',
-  navy: 'bg-primary text-primary-fg',
+  navy: 'bg-primary-soft text-primary-ink',
 };
 
 export function Badge({ tone = 'neutral', children, className, title }: { tone?: Tone; children: ReactNode; className?: string; title?: string }) {
   return (
     <span
       title={title}
-      className={cx('inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11.5px] leading-4 font-medium whitespace-nowrap', TONES[tone], className)}
+      className={cx('inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11.5px] leading-4 font-medium whitespace-nowrap', TONES[tone], className)}
     >
       {children}
     </span>
@@ -364,7 +374,7 @@ export function Segmented<T extends string>({
   size?: 'sm' | 'md';
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex rounded-md border border-line-strong bg-surface p-0.5">
+    <div role="radiogroup" aria-label={label} className="inline-flex rounded-lg border border-line-strong bg-surface p-0.5">
       {options.map((o) => (
         <button
           key={o.value}
@@ -373,9 +383,9 @@ export function Segmented<T extends string>({
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
           className={cx(
-            'rounded-[5px] font-medium transition-colors',
+            'rounded-md font-medium transition-colors',
             size === 'sm' ? 'px-2.5 py-1 text-[12.5px]' : 'px-3 py-1.5 text-[13px]',
-            value === o.value ? 'bg-primary text-primary-fg' : 'text-soft hover:bg-surface-3',
+            value === o.value ? 'bg-primary-soft text-primary-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--c-primary)_35%,transparent)]' : 'text-soft hover:bg-surface-3',
           )}
         >
           {o.label}
@@ -407,7 +417,7 @@ export function Tabs<T extends string>({
           onClick={() => onChange(t.value)}
           className={cx(
             '-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-[13.5px] font-medium whitespace-nowrap transition-colors',
-            value === t.value ? 'border-primary text-heading' : 'border-transparent text-muted hover:text-ink',
+            value === t.value ? 'border-primary text-primary-ink' : 'border-transparent text-muted hover:text-ink',
           )}
         >
           {t.label}

@@ -68,7 +68,7 @@ export function Onboarding() {
       <div className="card w-full max-w-3xl overflow-hidden">
         <div className="flex items-center justify-between border-b border-line px-6 py-4">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-sage text-white">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface-2 text-primary">
               <BookOpenCheck size={19} aria-hidden />
             </span>
             <div className="leading-tight">

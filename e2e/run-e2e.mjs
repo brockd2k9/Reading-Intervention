@@ -768,6 +768,7 @@ await check('24 Fluency library: 100 passages, combined filters, search, favorit
   await addStudentF();
   await fgo('fluency');
   await expectText('100 passages');
+  await page.getByRole('button', { name: /More filters/ }).click();
   await page.getByRole('checkbox', { name: 'Grade 2', exact: true }).check();
   await tick();
   assert((await page.getByTestId('result-count').innerText()).startsWith('20 '), 'grade 2 filter');
@@ -790,10 +791,11 @@ await check('24 Fluency library: 100 passages, combined filters, search, favorit
   await tick();
   await fgo('fluency');
   await page.getByRole('searchbox').fill('');
-  await page.getByRole('checkbox', { name: /Favorites only/ }).check();
+  await page.getByRole('radio', { name: /^Favorites/ }).click();
   await tick();
   assert((await page.getByTestId('passage-row').count()) === 1, 'favorites filter');
-  await page.getByRole('checkbox', { name: /Favorites only/ }).uncheck();
+  await page.getByRole('radio', { name: 'All', exact: true }).click();
+  await tick();
   return `100 passages; grade 2 = 20; grade 2 or 3 = 40; + informational = ${combined}; favorite saved`;
 });
 
@@ -1376,6 +1378,68 @@ await check('38 Quick Phonics: printable record form and student item sheets for
   await page.getByTestId('qpa-student-sheets').waitFor();
   assert((await page.getByTestId('qpa-sheet').count()) === 20, 'whole form: 20 task sheets');
   return note + '; Item Library prints all 20 tasks';
+});
+
+await check('39 Passage collections: create, add from a card, view, rename, delete; in backups', async () => {
+  await go('fluency');
+  await page.getByTestId('passage-row').first().waitFor();
+  await page.getByTestId('new-collection').click();
+  await dialog().getByLabel('Name').fill('Friday warm-ups');
+  await dialog().getByTestId('collection-save').click();
+  await dialog().waitFor({ state: 'hidden' });
+  await expectText('This collection is empty');
+  assert((await page.getByTestId('view-heading').innerText()) === 'Friday warm-ups', 'new collection is shown');
+  // Add two passages from their card menus in All passages
+  await page.getByRole('radio', { name: 'All', exact: true }).click();
+  await page.getByRole('searchbox', { name: 'Search passages' }).fill('Pancakes');
+  await page.getByRole('button', { name: 'Options for Pancakes for Grandpa' }).click();
+  await page.getByRole('menuitemcheckbox', { name: 'Friday warm-ups' }).click();
+  await expectText('Added to "Friday warm-ups"');
+  await page.keyboard.press('Escape');
+  await page.getByRole('searchbox', { name: 'Search passages' }).fill('');
+  const second = page.getByTestId('passage-row').first();
+  const secondTitle = (await second.getByRole('heading').innerText()).trim();
+  await second.getByRole('button', { name: /^Options for/ }).click();
+  await page.getByRole('menuitemcheckbox', { name: 'Friday warm-ups' }).click();
+  await page.keyboard.press('Escape');
+  // A duplicate name is refused
+  await page.getByTestId('new-collection').click();
+  await dialog().getByLabel('Name').fill('friday WARM-UPS');
+  await dialog().getByTestId('collection-save').click();
+  await dialog().getByText('There is already a collection called').waitFor();
+  await dialog().getByRole('button', { name: 'Cancel' }).click();
+  // View, rename
+  await page.getByRole('radio', { name: /Friday warm-ups/ }).click();
+  await page.waitForTimeout(200);
+  const titles = await page.getByTestId('passage-row').getByRole('heading').allInnerTexts();
+  assert(titles.length === 2 && titles[0] === 'Pancakes for Grandpa' && titles[1] === secondTitle, `collection order: ${titles}`);
+  await page.getByRole('button', { name: 'Rename Friday warm-ups' }).click();
+  await dialog().getByLabel('Name').fill('Monday warm-ups');
+  await dialog().getByTestId('collection-save').click();
+  await expectText('Collection renamed');
+  // The passage page shows the collection, and can take a passage out
+  await page.getByRole('link', { name: 'Pancakes for Grandpa' }).first().click();
+  await page.getByTestId('passage-collections').click();
+  const item = page.getByRole('menuitemcheckbox', { name: 'Monday warm-ups' });
+  assert((await item.getAttribute('aria-checked')) === 'true', 'passage page shows its collection');
+  await item.click();
+  await expectText('Removed from "Monday warm-ups"');
+  // Backup holds the collection
+  await go('settings?tab=data');
+  const file = await download(() => page.getByRole('button', { name: 'Download backup file' }).click());
+  const b = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const c = (b.data.passageCollections ?? []).find((x) => x.name === 'Monday warm-ups');
+  assert(c && c.passageIds.length === 1, 'collection in backup with one passage');
+  // Delete: passages stay
+  await go('fluency');
+  await page.getByRole('radio', { name: /Monday warm-ups/ }).click();
+  await page.getByRole('button', { name: 'Delete Monday warm-ups' }).click();
+  await dialog().getByRole('button', { name: 'Delete collection' }).click();
+  await expectText('Collection deleted');
+  await page.getByRole('radio', { name: 'All', exact: true }).waitFor();
+  assert((await page.getByRole('radio', { name: /Monday warm-ups/ }).count()) === 0, 'collection removed');
+  assert((await page.getByTestId('result-count').innerText()).startsWith('10'), 'passages kept'); // 100 built-in + custom passages
+  return 'created, 2 passages added in order, duplicate refused, renamed, removed from the passage page, in backup, deleted (passages kept)';
 });
 
 await check('12 Offline: no network requests, no remote assets in the HTML', async () => {

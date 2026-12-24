@@ -230,7 +230,10 @@ async function takeScreenshots(context) {
   shots.reports = await shot('reports?type=student&student=sample-student-marcus');
 
   // Fluency Passage Library (1.2)
-  shots.library = await shot('fluency');
+  shots.library = await shot('fluency', async () => {
+    await page.getByRole('radio', { name: /Grade 3 check-ins/ }).click();
+    await page.getByTestId('passage-row').first().waitFor();
+  });
   shots.fluencyread = await shot('fluency/assess?student=sample-student-theo&passage=flp-3-05', async () => {
     await page.getByRole('button', { name: 'Open the passage' }).click();
     await page.getByRole('button', { name: 'Start', exact: true }).click();

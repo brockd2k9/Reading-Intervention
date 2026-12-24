@@ -697,6 +697,10 @@ export function buildSampleData(today = todayISO()): BackupData {
     resources,
     fluencyPractice: practice,
     passageAssignments: assignments,
+    passageCollections: [
+      { id: sid('collection'), name: 'Warm-up reads', passageIds: ['flp-k-01', 'flp-k-02', 'flp-1-01', 'flp-2-01', 'flp-2-02'], ...base(d(-30)) },
+      { id: sid('collection'), name: 'Grade 3 check-ins', passageIds: ['flp-3-01', 'flp-3-03', 'flp-3-05', 'flp-3-08'], ...base(d(-25)) },
+    ],
   } as unknown as BackupData;
 }
 

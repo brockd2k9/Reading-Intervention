@@ -52,6 +52,7 @@ const LABELS: Record<DataTableName, string> = {
   importTemplates: 'Imported assessment templates',
   customPassages: 'My passages',
   passageFavorites: 'Favorite passages',
+  passageCollections: 'Passage collections',
   passageAssignments: 'Passage assignments',
   fluencyPractice: 'Practice readings',
   phonicsForms: 'Quick Phonics item sets',
@@ -103,6 +104,7 @@ const REQUIRED: Record<DataTableName, string[]> = {
   importTemplates: ['id', 'name', 'type', 'linkedTemplateId'],
   customPassages: ['id', 'title', 'text', 'grade'],
   passageFavorites: ['passageId'],
+  passageCollections: ['id', 'name'],
   passageAssignments: ['id', 'studentId', 'passageId', 'kind', 'status'],
   fluencyPractice: ['id', 'studentId', 'passageId', 'date'],
   phonicsForms: ['id', 'name'],
@@ -124,6 +126,7 @@ function quickPhonicsProblem(t: DataTableName, rec: Record<string, unknown>): st
   const sessionOk = (x: Record<string, unknown>) => formOk(x.form) && !!x.responses && typeof x.responses === 'object' && Array.isArray(x.skillSets);
   if (t === 'phonicsForms' && !formOk(rec)) return 'has no task list';
   if (t === 'phonicsConfigs' && !Array.isArray(rec.skillSets)) return 'has no skill sets';
+  if (t === 'passageCollections' && !(Array.isArray(rec.passageIds) && rec.passageIds.every((x) => typeof x === 'string'))) return 'has no passage list';
   if (t === 'phonicsDrafts' && !sessionOk(rec)) return 'is not a complete Quick Phonics draft';
   if (t === 'assessments' && rec.quickPhonics !== undefined) {
     const q = rec.quickPhonics;

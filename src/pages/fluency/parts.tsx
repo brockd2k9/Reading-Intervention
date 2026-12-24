@@ -28,7 +28,7 @@ export function FluencySubnav({ active }: { active: FluencySectionKey }) {
           aria-current={active === s.key ? 'page' : undefined}
           className={cx(
             '-mb-px border-b-2 px-3 py-2 text-[13.5px] font-medium',
-            active === s.key ? 'border-primary text-heading' : 'border-transparent text-muted hover:text-ink',
+            active === s.key ? 'border-primary text-primary-ink' : 'border-transparent text-muted hover:text-ink',
           )}
         >
           {s.label}

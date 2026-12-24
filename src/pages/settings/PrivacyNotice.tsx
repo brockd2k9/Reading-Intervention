@@ -1,4 +1,4 @@
-import { BookOpenText, CloudOff, Database, FileScan, HardDriveDownload, ShieldCheck, UserCheck, WifiOff } from 'lucide-react';
+import { SpellCheck2, BookOpenText, CloudOff, Database, FileScan, HardDriveDownload, ShieldCheck, UserCheck, WifiOff } from 'lucide-react';
 import { Card } from '../../components/ui';
 
 export function PrivacyNotice() {
@@ -27,6 +27,11 @@ export function PrivacyNotice() {
       icon: BookOpenText,
       title: 'Fluency passages and readings stay local',
       text: 'The passage library is built into the application; nothing is downloaded. Fluency assessments, practice readings, custom passages, favorites and assignments are stored in this browser and included in backups. Readings are timed on this computer; no audio is recorded. Passage files you import (TXT or PDF) are read here and are not kept.',
+    },
+    {
+      icon: SpellCheck2,
+      title: 'Quick Phonics assessments stay local',
+      text: 'The Quick Phonics items are built into the application. Assessments, unfinished drafts, item responses, notes, your own item sets and saved assessment choices are stored in this browser and included in backups. The student display window is opened from this file and reads from the same browser storage; nothing is sent anywhere, and no audio is recorded.',
     },
     {
       icon: HardDriveDownload,

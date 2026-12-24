@@ -240,6 +240,19 @@ export function AssessmentEditor({ id, query }: { id?: string; query: URLSearchP
       </>
     );
   }
+  if (existing?.quickPhonics) {
+    return (
+      <>
+        <PageHeader title="Edit Quick Phonics result" crumbs={[{ label: 'Assessments', href: '#/assessments' }, { label: 'Edit' }]} />
+        <Notice tone="blue" icon={Info}>
+          This result was scored item by item in the Quick Phonics Assessment. Change it there so the item scores, task totals and skill set totals stay consistent.{' '}
+          <a href={`#/phonics/results/${existing.id}`} className="underline">
+            Open the result
+          </a>
+        </Notice>
+      </>
+    );
+  }
   if (existing?.fluency?.details) {
     return (
       <>
@@ -296,7 +309,7 @@ export function AssessmentEditor({ id, query }: { id?: string; query: URLSearchP
                   <Select id={ids.tpl} value={templateId} onChange={(e) => setTemplateId(e.target.value)}>
                     <optgroup label="Built-in">
                       {templates
-                        .filter((t) => t.builtIn)
+                        .filter((t) => t.builtIn && !t.managedBy)
                         .map((t) => (
                           <option key={t.id} value={t.id}>
                             {t.name}

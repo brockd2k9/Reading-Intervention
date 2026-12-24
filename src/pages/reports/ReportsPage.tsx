@@ -42,10 +42,10 @@ import {
 } from './reportDocs';
 import { AssessmentComparisonReport, ImportedAssessmentReport, ImportedProgressReport, PhonicsAssessmentReport, QuestionGradingReport, SpellingAssessmentReport, importedOf } from './importedReports';
 
-type ReportType = 'student' | 'phonics' | 'fluency' | 'comprehension' | 'sessions' | 'plan' | 'group' | 'assessments' | 'imported' | 'questions' | 'phonics-assessment' | 'spelling' | 'comparison' | 'imported-progress';
+type ReportType = 'student' | 'phonics' | 'fluency' | 'comprehension' | 'sessions' | 'plan' | 'group' | 'assessments' | 'imported' | 'questions' | 'phonics-assessment' | 'spelling' | 'comparison' | 'imported-progress' | 'qpa-result' | 'qpa-progress' | 'qpa-class';
 type Subject = 'student' | 'student-optional' | 'plan' | 'group' | 'student-assessment' | 'student-template';
 
-const TYPES: { value: ReportType; label: string; icon: LucideIcon; description: string; subject: Subject; group?: string }[] = [
+const TYPES: { value: ReportType; label: string; icon: LucideIcon; description: string; subject: Subject; group?: string; href?: string }[] = [
   { value: 'student', label: 'Individual student reading report', icon: FileText, description: 'Profile, plans and goals, fluency, phonics, comprehension, sessions, observations and next steps.', subject: 'student' },
   { value: 'phonics', label: 'Phonics progress report', icon: ListChecks, description: 'Phonics results over time and skill status development.', subject: 'student' },
   { value: 'fluency', label: 'Fluency progress report', icon: Gauge, description: 'Words correct per minute, accuracy and expression ratings.', subject: 'student' },
@@ -54,9 +54,12 @@ const TYPES: { value: ReportType; label: string; icon: LucideIcon; description: 
   { value: 'plan', label: 'Intervention plan report', icon: Target, description: 'A printable intervention plan with goals and progress records.', subject: 'plan' },
   { value: 'group', label: 'Reading group report', icon: UsersRound, description: 'Group roster with attendance, or the weekly schedule for all groups.', subject: 'group' },
   { value: 'assessments', label: 'Assessment history report', icon: ClipboardList, description: 'Every assessment for a student with detailed results.', subject: 'student' },
+  { value: 'qpa-result', label: 'Quick Phonics assessment report', icon: SpellCheck, description: 'One Quick Phonics Assessment with every skill set, task scores, error patterns and suggested focus.', subject: 'student', group: 'Quick Phonics Assessment', href: '/phonics/reports?type=result' },
+  { value: 'qpa-progress', label: 'Quick Phonics progress report', icon: TrendingUp, description: 'Latest and previous results on the 13 skill sets. Suited to parent conferences.', subject: 'student', group: 'Quick Phonics Assessment', href: '/phonics/reports?type=progress' },
+  { value: 'qpa-class', label: 'Class phonics summary', icon: UsersRound, description: 'Latest Quick Phonics result on each skill set for every active student.', subject: 'student', group: 'Quick Phonics Assessment', href: '/phonics/reports?type=class' },
   { value: 'imported', label: 'Imported assessment report', icon: FileScan, description: 'One imported result with section and task scores.', subject: 'student-assessment', group: 'Imported assessments' },
   { value: 'questions', label: 'Question-level grading report', icon: ListChecks, description: 'Every answer, the answer key, the points and how it was graded.', subject: 'student-assessment', group: 'Imported assessments' },
-  { value: 'phonics-assessment', label: 'Phonics assessment report', icon: BookOpen, description: 'Imported phonics results across the 13 skill sets.', subject: 'student', group: 'Imported assessments' },
+  { value: 'phonics-assessment', label: 'Imported phonics assessment report', icon: BookOpen, description: 'Phonics results imported with the Assessment Importer, across the 13 skill sets.', subject: 'student', group: 'Imported assessments' },
   { value: 'spelling', label: 'Spelling assessment report', icon: SpellCheck, description: 'Spelling results over time and words to practise.', subject: 'student', group: 'Imported assessments' },
   { value: 'comparison', label: 'Assessment comparison report', icon: GitCompareArrows, description: 'Attempts of the same assessment side by side, with forms.', subject: 'student-template', group: 'Imported assessments' },
   { value: 'imported-progress', label: 'Student progress report', icon: TrendingUp, description: 'First and latest imported results for each assessment.', subject: 'student', group: 'Imported assessments' },
@@ -202,7 +205,7 @@ export function ReportsPage({ query }: { query: URLSearchParams }) {
                   <button
                     type="button"
                     aria-current={type === t.value ? 'true' : undefined}
-                    onClick={() => navigate(withQuery('/reports', { type: t.value, student: t.subject.startsWith('student') ? studentId : undefined, assessment: assessmentId || undefined, from, to }), { replace: true })}
+                    onClick={() => t.href ? navigate(studentId && !t.href.endsWith('class') ? `${t.href}&student=${studentId}` : t.href) : navigate(withQuery('/reports', { type: t.value, student: t.subject.startsWith('student') ? studentId : undefined, assessment: assessmentId || undefined, from, to }), { replace: true })}
                     className={cx(
                       'flex w-full items-start gap-3 border-b border-line px-4 py-3 text-left transition-colors last:border-b-0',
                       type === t.value ? 'bg-blue-soft' : 'hover:bg-surface-2',

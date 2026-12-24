@@ -1,3 +1,4 @@
+import { APP_VERSION } from '../../lib/backup';
 import { useState } from 'react';
 import {
   ArrowLeft,
@@ -72,7 +73,7 @@ export function Onboarding() {
             </span>
             <div className="leading-tight">
               <p className="font-semibold text-heading">Reading Intervention Manager</p>
-              <p className="text-[12px] text-muted">Version 1.0</p>
+              <p className="text-[12px] text-muted">Version {APP_VERSION}</p>
             </div>
           </div>
           <button type="button" onClick={skip} className="text-[13px] font-medium text-muted hover:text-ink hover:underline">

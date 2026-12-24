@@ -35,6 +35,13 @@ import { PracticePage } from '../pages/fluency/PracticePage';
 import { MyPassagesPage, PassageEditor } from '../pages/fluency/MyPassages';
 import { FluencyProgressPage } from '../pages/fluency/FluencyProgress';
 import { FluencyReportsPage } from '../pages/fluency/FluencyReports';
+import { NewAssessmentPage } from '../pages/phonics/NewAssessment';
+import { SessionPage as PhonicsSession } from '../pages/phonics/Session';
+import { PresentWindow } from '../pages/phonics/Present';
+import { ResultPage as PhonicsResultPage, ResultsIndexPage } from '../pages/phonics/Results';
+import { PhonicsHistoryPage, PhonicsProgressPage } from '../pages/phonics/Progress';
+import { PhonicsReportsPage } from '../pages/phonics/Reports';
+import { CustomAssessmentsPage, ItemLibraryPage, ItemSetEditor } from '../pages/phonics/Library';
 
 export function App() {
   const route = useRoute();
@@ -57,9 +64,10 @@ export function App() {
     document.getElementById('main')?.scrollTo({ top: 0 });
   }, [route.path.join('/')]);
 
-  if (!settings.onboardingComplete) return <Onboarding />;
-
   const [section, id, sub] = route.path;
+  // The Quick Phonics student window is shown on its own, without the sidebar or anything else.
+  if (section === 'phonics' && id === 'present' && sub) return <PresentWindow id={sub} />;
+  if (!settings.onboardingComplete) return <Onboarding />;
   let active: string = section ?? 'dashboard';
   let page: React.ReactNode;
 
@@ -101,6 +109,21 @@ export function App() {
       else if (id === 'progress') page = <FluencyProgressPage query={route.query} />;
       else if (id === 'reports') page = <FluencyReportsPage key={q} query={route.query} />;
       else if (!id) page = <LibraryPage />;
+      else page = <NotFound />;
+      break;
+    }
+    case 'phonics': {
+      const q = route.query.toString();
+      if (id === 'session' && sub) page = <PhonicsSession key={sub} id={sub} />;
+      else if (id === 'results' && sub) page = <PhonicsResultPage key={sub} id={sub} query={route.query} />;
+      else if (id === 'results') page = <ResultsIndexPage key={q} query={route.query} />;
+      else if (id === 'history') page = <PhonicsHistoryPage key={q} query={route.query} />;
+      else if (id === 'progress') page = <PhonicsProgressPage key={q} query={route.query} />;
+      else if (id === 'reports') page = <PhonicsReportsPage key={q} query={route.query} />;
+      else if (id === 'items' && sub && route.path[3] === 'edit') page = <ItemSetEditor key={sub} id={sub} />;
+      else if (id === 'items') page = <ItemLibraryPage key={q} query={route.query} />;
+      else if (id === 'custom') page = <CustomAssessmentsPage />;
+      else if (!id) page = <NewAssessmentPage key={q} query={route.query} />;
       else page = <NotFound />;
       break;
     }

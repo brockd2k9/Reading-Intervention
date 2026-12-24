@@ -24,6 +24,7 @@ import {
   HardDriveDownload,
   FlaskConical,
   FileScan,
+  SpellCheck2,
 } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useSettings, useNow } from './context';
@@ -35,6 +36,7 @@ export const NAV = [
   { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, href: '#/dashboard' },
   { key: 'students', label: 'Students', icon: Users, href: '#/students' },
   { key: 'assessments', label: 'Assessments', icon: ClipboardList, href: '#/assessments' },
+  { key: 'phonics', label: 'Quick Phonics', icon: SpellCheck2, href: '#/phonics' },
   { key: 'importer', label: 'Assessment Importer', icon: FileScan, href: '#/importer' },
   { key: 'fluency', label: 'Fluency', icon: BookOpenText, href: '#/fluency' },
   { key: 'skills', label: 'Skill Tracker', icon: ListChecks, href: '#/skills' },

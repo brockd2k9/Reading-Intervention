@@ -8,6 +8,7 @@ import {
   FileText,
   ListChecks,
   Pencil,
+  SpellCheck2,
   Target,
   UserX,
 } from 'lucide-react';
@@ -27,8 +28,9 @@ import { PlanCard } from '../plans/PlanCard';
 import { SessionList } from '../sessions/SessionList';
 import { SessionFormModal } from '../sessions/SessionForm';
 import { StudentFluencyTab } from '../fluency/FluencyProgress';
+import { StudentPhonicsTab } from '../phonics/Progress';
 
-type Tab = 'overview' | 'assessments' | 'skills' | 'plans' | 'sessions' | 'fluency' | 'progress';
+type Tab = 'overview' | 'assessments' | 'skills' | 'plans' | 'sessions' | 'fluency' | 'phonics' | 'progress';
 
 export function StudentProfile({ id, tab: tabParam }: { id: string; tab?: string }) {
   const data = useStudentData(id);
@@ -37,7 +39,7 @@ export function StudentProfile({ id, tab: tabParam }: { id: string; tab?: string
   const { categories, skills } = useSkillCatalog();
   const [editOpen, setEditOpen] = useState(false);
   const [logOpen, setLogOpen] = useState(false);
-  const tab = (['overview', 'assessments', 'skills', 'plans', 'sessions', 'fluency', 'progress'].includes(tabParam ?? '') ? tabParam : 'overview') as Tab;
+  const tab = (['overview', 'assessments', 'skills', 'plans', 'sessions', 'fluency', 'phonics', 'progress'].includes(tabParam ?? '') ? tabParam : 'overview') as Tab;
   const setTab = (t: Tab) => navigate(withQuery(`/students/${id}`, { tab: t === 'overview' ? undefined : t }), { replace: true });
 
   if (data === undefined) return <Spinner />;
@@ -112,6 +114,7 @@ export function StudentProfile({ id, tab: tabParam }: { id: string; tab?: string
 
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
         <QuickAction icon={ClipboardList} label="Record assessment" href={withQuery('#/assessments/new', { student: s.id })} />
+        <QuickAction icon={SpellCheck2} label="Quick phonics assessment" href={withQuery('#/phonics', { student: s.id })} />
         <QuickAction icon={CalendarCheck2} label="Log session" onClick={() => setLogOpen(true)} />
         <QuickAction icon={ListChecks} label="Update skills" href={withQuery('#/skills', { student: s.id })} />
         <QuickAction icon={Target} label="New plan" href={withQuery('#/plans/new', { student: s.id })} />
@@ -129,6 +132,7 @@ export function StudentProfile({ id, tab: tabParam }: { id: string; tab?: string
             { value: 'plans', label: 'Plans', count: data.plans.length },
             { value: 'sessions', label: 'Sessions', count: presentSessions.length },
             { value: 'fluency', label: 'Fluency' },
+            { value: 'phonics', label: 'Phonics Assessment' },
             { value: 'progress', label: 'Progress' },
           ]}
         />
@@ -314,6 +318,7 @@ export function StudentProfile({ id, tab: tabParam }: { id: string; tab?: string
       )}
 
       {tab === 'fluency' && <StudentFluencyTab studentId={s.id} />}
+      {tab === 'phonics' && <StudentPhonicsTab studentId={s.id} />}
 
       {tab === 'progress' && (
         <div className="space-y-5">

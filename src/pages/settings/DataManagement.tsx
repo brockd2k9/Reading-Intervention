@@ -41,6 +41,7 @@ import { useSettings, useUi } from '../../app/context';
 import { useSkillCatalog, useTemplates } from '../../app/data';
 import { Badge, Button, Card, Checkbox, Modal, Notice, Segmented } from '../../components/ui';
 import { formatDateTime, relativeTime, todayISO } from '../../lib/dates';
+import { phonicsItemsCsv, phonicsResultsCsv } from '../../lib/phonics/csv';
 
 function fmtBytes(n: number | undefined) {
   if (n === undefined) return 'unknown';
@@ -104,7 +105,7 @@ export function DataManagement() {
     toast(`Backup downloaded (${countRecords(b.data)} records). Store it somewhere safe, such as a school-approved drive.`);
   };
 
-  const exportCsv = async (kind: 'students' | 'assessments' | 'results' | 'sessions' | 'skills' | 'plans' | 'fluency' | 'practice') => {
+  const exportCsv = async (kind: 'students' | 'assessments' | 'results' | 'sessions' | 'skills' | 'plans' | 'fluency' | 'practice' | 'phonics' | 'phonicsItems') => {
     const [students, assessments, sessions, groups, plans, skillRecords, practice] = await Promise.all([
       db.students.toArray(),
       db.assessments.toArray(),
@@ -125,6 +126,8 @@ export function DataManagement() {
       plans: () => [plansCsv(plans, map), `RIM-Plans-and-Goals-${stamp}.csv`],
       fluency: () => [fluencyAssessmentsCsv(assessments, map), `RIM-Fluency-Assessments-${stamp}.csv`],
       practice: () => [practiceCsv(practice, map), `RIM-Fluency-Practice-${stamp}.csv`],
+      phonics: () => [phonicsResultsCsv(assessments, map), `RIM-Quick-Phonics-Results-${stamp}.csv`],
+      phonicsItems: () => [phonicsItemsCsv(assessments, map), `RIM-Quick-Phonics-Item-Responses-${stamp}.csv`],
     } as const;
     const [text, name] = files[kind]();
     downloadText(text, name, 'text/csv');
@@ -281,6 +284,12 @@ export function DataManagement() {
           </Button>
           <Button icon={FileSpreadsheet} onClick={() => exportCsv('practice')}>
             Fluency practice readings
+          </Button>
+          <Button icon={FileSpreadsheet} onClick={() => exportCsv('phonics')}>
+            Quick Phonics results
+          </Button>
+          <Button icon={FileSpreadsheet} onClick={() => exportCsv('phonicsItems')}>
+            Quick Phonics item responses
           </Button>
         </div>
       </Card>

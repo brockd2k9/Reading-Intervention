@@ -1,7 +1,7 @@
 /** Quick Phonics history and comparisons (pure functions). */
 import type { Assessment } from '../types';
 import { scoreSession, setName } from './scoring';
-import type { SkillSetResult } from './types';
+import type { AssessmentMode, SkillSetResult } from './types';
 
 export interface ResultSummary {
   id: string;
@@ -9,6 +9,9 @@ export interface ResultSummary {
   createdAt: string;
   formName: string;
   formId: string;
+  mode: AssessmentMode;
+  configName?: string;
+  notes?: string;
   results: SkillSetResult[];
 }
 
@@ -16,7 +19,7 @@ export function summaries(list: Assessment[]): ResultSummary[] {
   return list
     .filter((a) => a.quickPhonics)
     .sort((a, b) => a.date.localeCompare(b.date) || a.createdAt.localeCompare(b.createdAt))
-    .map((a) => ({ id: a.id, date: a.date, createdAt: a.createdAt, formName: a.quickPhonics!.form.name, formId: a.quickPhonics!.form.id, results: scoreSession(a.quickPhonics!) }));
+    .map((a) => ({ id: a.id, date: a.date, createdAt: a.createdAt, formName: a.quickPhonics!.form.name, formId: a.quickPhonics!.form.id, mode: a.quickPhonics!.mode, configName: a.quickPhonics!.configName, notes: a.quickPhonics!.notes, results: scoreSession(a.quickPhonics!) }));
 }
 
 /** The latest result for each skill set (a set may have been assessed on different dates). */

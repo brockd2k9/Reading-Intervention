@@ -301,6 +301,92 @@ const SECTIONS: { group: string; topics: Topic[] }[] = [
     ],
   },
   {
+    group: 'Quick Phonics Assessment',
+    topics: [
+      {
+        id: 'qpa-overview',
+        title: 'What the Quick Phonics Assessment is',
+        text: 'quick phonics assessment 13 skill sets letter names sounds cvc digraphs blends silent e r-controlled vowel teams multisyllabic original informal',
+        body: (
+          <>
+            <P>Quick Phonics (in the sidebar, or Phonics Assessment on a student's profile) is an individual, teacher-administered check of 13 phonics skill sets, from letter names and sounds to multisyllabic words. Each skill set has one or two tasks (Task A and Task B) and every item is scored separately.</P>
+            <P>The items in Forms A and B were written for this application. The assessment is informal: it is not standardized or norm-referenced, and it is not validated against or identical to any published assessment. Use the results alongside your own observations.</P>
+          </>
+        ),
+      },
+      {
+        id: 'qpa-give',
+        title: 'Giving an assessment',
+        text: 'start assessment student form mode full single selected skill sets student display second screen window full screen one item list',
+        body: (
+          <>
+            <P>Choose the student, date, form and mode (full assessment, one skill set, or selected skill sets or a saved custom assessment), then Start assessment.</P>
+            <L
+              items={[
+                'Show the items to the student in the Student window (drag it to a second screen) or in Full-screen student view. The student sees only letters and words: no answers, scores, notes or earlier results.',
+                'Choose One item at a time or Whole list for each task. Hide items from the student (B) while you give directions.',
+                'Score on the teacher screen. Keys: 1 correct, 2 incorrect, 3 self-corrected, 4 not attempted, 5 part credit (where a task allows it), 0 clear, arrow keys to move. Clicking a score keeps you on the item; the keys move on.',
+                'For an incorrect item you can type what the student said, choose an error category and add a note.',
+                'Stop this skill set ends a skill set early: items not scored count as not attempted.',
+              ]}
+            />
+          </>
+        ),
+      },
+      {
+        id: 'qpa-drafts',
+        title: 'Pausing, resuming and finishing',
+        text: 'pause resume draft unfinished autosave finish save edit scores',
+        body: (
+          <P>Every response is saved as you go. Pause returns to the setup page; the assessment is listed under Unfinished assessments (also on the student's Phonics Assessment tab) until you resume it. Finish and save asks you to score or stop any items still unscored. A finished result can be opened and its item scores edited later: the change is saved over that result only when you finish, and earlier results are never replaced.</P>
+        ),
+      },
+      {
+        id: 'qpa-scoring',
+        title: 'How scores are calculated',
+        text: 'score calculation task total combined percent part credit consonants vowels self-correction not attempted',
+        body: (
+          <L
+            items={[
+              'Correct and self-corrected items earn the item’s points; incorrect and not-attempted items earn none.',
+              'Part-credit items (Skill Set 3, Task B) earn 2 points for the whole word read correctly, 1 point for every sound correct but not blended, and 0 otherwise.',
+              'Task scores are kept separately. The skill set score is the sum of its tasks, and the percent is that sum divided by the points available.',
+              'Skill Set 2 also reports consonant sounds (out of 21) and vowel sounds (out of 5).',
+            ]}
+          />
+        ),
+      },
+      {
+        id: 'qpa-levels',
+        title: 'Levels, error patterns and suggestions',
+        text: 'levels mastery thresholds strong developing needs further instruction settings error categories suggestions recommendations reasons fluency passages skill tracker',
+        body: (
+          <>
+            <P>No mastery levels are built in. In Settings &gt; Quick Phonics you can choose your own percentages for “strong” and “developing” (for all skill sets or for individual ones). Until you do, results show scores and percentages only. These are your levels, not standardized benchmarks.</P>
+            <P>Error patterns count the error categories you recorded. Suggested instructional focus lists skill sets below your levels (or, without levels, the lowest results), each with the reasons it was suggested, possible next steps and matching passages from the Fluency library. Nothing is assigned automatically and the Skill Tracker changes only if you choose new statuses yourself.</P>
+            <P>Error patterns and suggestions describe this assessment's items. They are not a diagnosis.</P>
+          </>
+        ),
+      },
+      {
+        id: 'qpa-progress',
+        title: 'Progress, history and reports',
+        text: 'student phonics progress history compare chart report print pdf csv parent conference plan goal',
+        body: (
+          <P>Student Phonics Progress (and the profile tab) shows the latest and previous result on each skill set, a chart of all 13, improvements, areas needing more instruction, a skill set's history and a side-by-side comparison of two assessments. Results on different forms are marked as using different items. Reports print a single assessment, a progress report suited to parent conferences, or a class summary. Add to plan progress records a skill set's result on an intervention plan goal. Settings &gt; Data &amp; backups exports Quick Phonics results and item responses as CSV.</P>
+        ),
+      },
+      {
+        id: 'qpa-custom',
+        title: 'Your own item sets and custom assessments',
+        text: 'item library copy edit custom item set version custom assessment beginning short vowel advanced multisyllabic',
+        body: (
+          <P>Item Library shows every item in each form. Built-in forms cannot be changed: Copy to a new item set makes an editable copy, where you can change, add, remove and reorder items. Each save counts the version up, and every result keeps a copy of the items it used, so editing or deleting an item set never changes saved results. Custom Assessments saves a choice of skill sets (Beginning, Short Vowel, Advanced and Multisyllabic are built in) for quick, focused checks.</P>
+        ),
+      },
+    ],
+  },
+  {
     group: 'Assessment Importer',
     topics: [
       {

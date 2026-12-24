@@ -310,3 +310,9 @@
     color-scheme: light;
   }
 }
+
+/* Quick Phonics student display: Inter's tailed lowercase l and serifed capital I keep l, I and 1 distinct. */
+.qpa-item {
+  font-feature-settings: 'cv05', 'cv08';
+  font-variant-ligatures: none;
+}

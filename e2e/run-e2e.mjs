@@ -1020,6 +1020,315 @@ await check('30 Fluency data in backups and CSV exports; settings apply', async 
   return `backup has ${b.data.fluencyPractice.length} practice, 1 assignment, 1 favorite; 2 CSV files; rules saved`;
 });
 
+// ---------------------------------------------------------------------------
+// Quick Phonics Assessment (1.3)
+const QP_FIRST = 'Quinn';
+const QP_LAST = 'Phonicsby';
+const QP = `${QP_FIRST} ${QP_LAST}`;
+let qpId = '';
+let qpResultId = '';
+const keys = async (k, n = 1) => {
+  await page.getByTestId('qpa-task-score').waitFor(); // the scoring screen is ready
+  for (let i = 0; i < n; i++) await page.keyboard.press(k);
+};
+const taskScore = () => page.getByTestId('qpa-task-score').innerText();
+const setRow = (n) => page.getByTestId('qpa-set-row').nth(n - 1);
+
+await check('31 Quick Phonics: start from the student profile, item scoring, part credit, stop early, pause and resume', async () => {
+  await addStudent(QP_FIRST, QP_LAST, '1');
+  await go('students');
+  await page.getByRole('link', { name: QP }).first().click();
+  await page.waitForURL(/#\/students\/[^/?]+/);
+  qpId = page.url().split('#/students/')[1].split('?')[0];
+  await page.getByRole('tab', { name: 'Phonics Assessment' }).click();
+  await page.getByTestId('qpa-start-from-profile').click();
+  await page.waitForURL(/#\/phonics\?student=/);
+  assert((await page.locator('#qpa-student').inputValue()) === qpId, 'student not preselected from the profile');
+  await page.getByRole('radio', { name: 'Selected skill sets' }).click();
+  await page.getByTestId('qpa-set-choices').waitFor();
+  await page.getByTestId('qpa-start').click();
+  await page.waitForURL(/#\/phonics\/session\//);
+  await expectText('Skill Set 1 · 1 of 3: Letter Names');
+  await expectText('0 of 3 skill sets completed');
+  // Skill Set 1: 24 correct, 1 incorrect, 1 self-corrected = 25/26
+  await keys('1', 24);
+  await keys('2');
+  await keys('3');
+  assert((await taskScore()) === '25/26', `SS1 score ${await taskScore()}`);
+  await expectText('1 of 3 skill sets completed');
+  // Skill Set 2: 20 correct, then stop early (the rest count as not attempted)
+  await page.getByTestId('qpa-next-task').click();
+  await keys('1', 20);
+  await page.getByRole('button', { name: 'Stop this skill set' }).click();
+  await dialog().getByRole('button', { name: 'Stop skill set' }).click();
+  await expectText('This skill set was stopped early');
+  assert((await taskScore()) === '20/26', `SS2 score ${await taskScore()}`);
+  // Skill Set 3 Task A: 8 correct, 2 incorrect, with a typed response on item 9
+  await page.getByTestId('qpa-next-task').click();
+  await keys('1', 8);
+  await keys('2');
+  await page.getByLabel('Student response for item 9').fill('pit');
+  await page.getByLabel('Student response for item 9').blur();
+  await keys('2');
+  assert((await taskScore()) === '8/10', `SS3A score ${await taskScore()}`);
+  await page.getByTestId('qpa-save-status').getByText('All responses saved').waitFor();
+  // Pause, then resume from the unfinished list: nothing is lost
+  await page.getByTestId('qpa-pause').click();
+  await page.waitForURL(/#\/phonics\?student=/);
+  const row = page.getByTestId('qpa-draft-row').filter({ hasText: QP });
+  await row.waitFor();
+  await row.getByText('2 of 3 skill sets complete').waitFor();
+  await row.getByRole('button', { name: 'Resume' }).click();
+  await page.waitForURL(/#\/phonics\/session\//);
+  assert((await taskScore()) === '8/10', `after resume ${await taskScore()}`);
+  assert((await page.getByLabel('Student response for item 9').inputValue()) === 'pit', 'typed response lost');
+  // Skill Set 3 Task B (part credit, 2 points each): 8 whole words, 1 part credit, 1 not read = 17/20
+  await page.getByTestId('qpa-next-task').click();
+  await page.getByTestId('qpa-parts-legend').waitFor();
+  await keys('1', 8);
+  await keys('5');
+  await keys('2');
+  assert((await taskScore()) === '17/20', `SS3B score ${await taskScore()}`);
+  await page.getByTestId('qpa-finish').click();
+  await page.waitForURL(/#\/phonics\/results\//);
+  qpResultId = page.url().split('/phonics/results/')[1].split('?')[0];
+  // Optional Skill Tracker offer: nothing is changed unless the teacher chooses
+  await page.getByTestId('qpa-skill-offer').waitFor();
+  await dialog().getByRole('button', { name: 'Skip' }).click();
+  await setRow(1).getByText('26').first().waitFor();
+  assert((await setRow(1).innerText()).includes('25/26'), 'SS1 total');
+  const r2 = await setRow(2).innerText();
+  assert(r2.includes('20/26') && r2.includes('stopped early'), `SS2 row: ${r2}`);
+  const r3 = await setRow(3).innerText();
+  assert(r3.includes('Task A: 8/10') && r3.includes('Task B: 17/20') && r3.includes('25/30'), `SS3 row: ${r3}`);
+  assert((await setRow(4).innerText()).includes('Not assessed'), 'SS4 should be not assessed');
+  await page.getByTestId('qpa-overall').getByText('70/82').waitFor();
+  return 'SS1 25/26, SS2 20/26 (stopped), SS3 A 8/10 + B 17/20 = 25/30; total 70/82; draft resumed intact';
+});
+
+await check('32 Quick Phonics: teacher levels, error patterns, suggestions with reasons, history and dashboard', async () => {
+  await go(`phonics/results/${qpResultId}`);
+  await page.getByText('No levels are set', { exact: true }).waitFor();
+  assert((await setRow(3).innerText()).includes('Score only'), 'band shown without teacher levels');
+  await go('settings?tab=phonics');
+  await page.getByLabel('Strong at or above (%)').fill('90');
+  await page.getByLabel('Developing at or above (%)').fill('80');
+  await page.getByTestId('qpa-save-levels').click();
+  await expectText('Levels saved');
+  await go(`phonics/results/${qpResultId}`);
+  assert((await setRow(1).innerText()).includes('Strong'), 'SS1 strong (96.2%)');
+  assert((await setRow(3).innerText()).includes('Developing'), 'SS3 developing (83.3%)');
+  assert((await setRow(2).innerText()).includes('Needs instruction'), 'SS2 needs (76.9%)');
+  const errs = await page.getByTestId('qpa-errors').innerText();
+  assert(/Short-vowel confusion/i.test(errs) && errs.includes('pit'), `error patterns: ${errs.slice(0, 200)}`);
+  const focus = await page.getByTestId('qpa-focus').innerText();
+  assert(focus.includes('Skill Set 2') && focus.includes('Skill Set 3') && /Why/i.test(focus) && focus.includes('80%'), `focus: ${focus.slice(0, 300)}`);
+  assert(!focus.includes('Skill Set 1:'), 'strong set suggested');
+  await go(`phonics/history?student=${qpId}`);
+  assert((await page.getByTestId('qpa-history-table').locator('tbody tr').count()) === 1, 'history row');
+  await go(`students/${qpId}?tab=phonics`);
+  const dash = page.getByTestId('qpa-dashboard');
+  await dash.getByText('Most recent assessment').waitFor();
+  const needs = await page.getByTestId('qpa-needs').innerText();
+  assert(needs.includes('Letter Sounds') && needs.includes('VC and CVC'), `needs: ${needs}`);
+  return 'levels applied (strong/developing/needs), errors with response, 2 suggestions with reasons, dashboard updated';
+});
+
+await check('33 Quick Phonics: edit item scores without a second result; second assessment compared', async () => {
+  await go(`phonics/results/${qpResultId}`);
+  await page.getByRole('button', { name: 'Edit scores' }).click();
+  await page.waitForURL(/#\/phonics\/session\//);
+  await expectText('editing a saved result');
+  // Item 25 of Skill Set 1 was incorrect: mark it correct
+  await page.getByRole('group', { name: /Score item 25,/ }).getByRole('button', { name: 'Correct', exact: true }).click();
+  assert((await taskScore()) === '26/26', `edited SS1 ${await taskScore()}`);
+  await page.getByTestId('qpa-finish').click();
+  await page.waitForURL(new RegExp(`#/phonics/results/${qpResultId}`));
+  assert((await setRow(1).innerText()).includes('26/26'), 'edit not saved');
+  await go(`phonics/history?student=${qpId}`);
+  assert((await page.getByTestId('qpa-history-table').locator('tbody tr').count()) === 1, 'edit created a second result');
+  // A second assessment on Form B, Skill Set 3 only
+  await go(`phonics?student=${qpId}`);
+  await page.locator('#qpa-form').selectOption('qpa-b');
+  await page.getByRole('radio', { name: 'One skill set' }).click();
+  await page.locator('#qpa-single').selectOption('3');
+  await page.getByTestId('qpa-start').click();
+  await page.waitForURL(/#\/phonics\/session\//);
+  await keys('1', 10);
+  await page.getByTestId('qpa-next-task').click();
+  await keys('1', 10);
+  await page.getByTestId('qpa-finish').click();
+  await page.waitForURL(/#\/phonics\/results\//);
+  if (await page.getByTestId('qpa-skill-offer').count()) await dialog().getByRole('button', { name: 'Skip' }).click();
+  assert((await setRow(3).innerText()).includes('30/30'), 'second result');
+  await go(`phonics/progress?student=${qpId}`);
+  const cmp = await page.getByTestId('qpa-compare').innerText();
+  assert(cmp.includes('different forms') && cmp.includes('+16.7'), `compare: ${cmp.slice(0, 400)}`);
+  const up = await page.getByTestId('qpa-improved').innerText();
+  assert(up.includes('VC and CVC'), `improvements: ${up}`);
+  await go(`phonics/history?student=${qpId}`);
+  assert((await page.getByTestId('qpa-history-table').locator('tbody tr').count()) === 2, 'two results expected');
+  return 'edit kept one result (SS1 26/26); Form B result 30/30; comparison +16.7 points with a different-forms notice';
+});
+
+await check('34 Quick Phonics: student display shows items only; a second window follows the teacher', async () => {
+  await go(`phonics?student=${qpId}`);
+  await page.getByRole('radio', { name: 'One skill set' }).click();
+  await page.locator('#qpa-single').selectOption('4');
+  await page.getByTestId('qpa-start').click();
+  await page.waitForURL(/#\/phonics\/session\//);
+  const draftId = page.url().split('/phonics/session/')[1];
+  await page.getByRole('radio', { name: 'One item at a time' }).click();
+  await page.getByTestId('qpa-student-view').click();
+  const stage = page.getByTestId('qpa-stage');
+  await stage.getByText('ship', { exact: true }).waitFor();
+  const overlay = await page.getByRole('dialog', { name: 'Student view' }).innerText();
+  for (const hidden of ['Correct', 'Incorrect', 'Listen for', '/10', 'Notes', 'sh']) assert(!overlay.split(/\s+/).includes(hidden) && !overlay.includes('Listen'), `student view shows "${hidden}"`);
+  await keys('1');
+  await stage.getByText('chin', { exact: true }).waitFor();
+  await page.getByTestId('qpa-close-student-view').click();
+  assert((await taskScore()) === '1/10', 'score from the student view');
+  // Second window (same browser storage)
+  const win = await ctx.newPage();
+  watch(win);
+  await win.goto(url(`phonics/present/${draftId}`));
+  await win.getByTestId('qpa-present').getByText('chin', { exact: true }).waitFor({ timeout: 5000 });
+  const winText = await win.getByTestId('qpa-present').innerText();
+  assert(!/Correct|Incorrect|Score|Skill Set|Notes/.test(winText), `student window shows teacher content: ${winText}`);
+  await keys('1');
+  await win.getByTestId('qpa-present').getByText('that', { exact: true }).waitFor({ timeout: 5000 });
+  await page.getByRole('button', { name: 'Hide items from the student' }).click();
+  await win.getByTestId('qpa-present').getByText('that', { exact: true }).waitFor({ state: 'hidden', timeout: 5000 });
+  await page.getByRole('button', { name: 'Discard assessment' }).click();
+  await dialog().getByRole('button', { name: 'Discard' }).click();
+  await page.waitForURL(/#\/phonics$/);
+  await win.getByText('This assessment has finished').waitFor({ timeout: 5000 });
+  await win.close();
+  return 'student view and second window show only the item; follows scoring and hiding; draft discarded';
+});
+
+await check('35 Quick Phonics: custom assessment and own item set; built-in forms unchanged', async () => {
+  await go('phonics/custom');
+  const before = await page.getByTestId('qpa-config-row').count();
+  await page.getByTestId('qpa-new-config').click();
+  await dialog().locator('#qpc-name').fill('Digraphs and blends check');
+  await dialog().getByText('4. Common Beginning').click();
+  await dialog().getByText('5. CVCC and CCVC').click();
+  await page.getByTestId('qpa-save-config').click();
+  await dialog().waitFor({ state: 'hidden' });
+  assert((await page.getByTestId('qpa-config-row').count()) === before + 1, 'config not saved');
+  await page.getByTestId('qpa-config-row').filter({ hasText: 'Digraphs and blends check' }).getByRole('button', { name: 'Use' }).click();
+  await page.waitForURL(/config=/);
+  await expectText('2 skill sets · 40 items');
+  // Own item set: copy Form A, change an item, save (version 2); Form A is unchanged
+  await go('phonics/items');
+  await page.getByTestId('qpa-copy-form').click();
+  await dialog().getByLabel('Name').fill('My Form A');
+  await dialog().getByRole('button', { name: 'Create item set' }).click();
+  await page.waitForURL(/\/edit$/);
+  await page.getByLabel('Item 1 shown to the student').first().fill('Q');
+  await page.getByLabel('Item 1 expected response').first().fill('Q (the letter name)');
+  await page.getByTestId('qpa-add-item').first().click();
+  await page.getByLabel('Item 27 shown to the student').fill('x');
+  await page.getByTestId('qpa-save-form').click();
+  await expectText('Saved as version 2');
+  await go('phonics/items');
+  const cards = page.getByTestId('qpa-form-card');
+  assert((await cards.count()) === 3, 'expected Form A, Form B and the copy');
+  await cards.filter({ hasText: 'Form A' }).first().click();
+  const first = await page.locator('section.card p.qpa-item').first().locator('span').allInnerTexts();
+  assert(first.length === 26 && first[0] === 'r' && !(await page.locator('section.card').innerText()).includes('(/27)'), `built-in Form A changed: ${first.slice(0, 3)}`);
+  await cards.filter({ hasText: 'My Form A' }).click();
+  await expectText('(/27)');
+  await go(`phonics?student=${qpId}`);
+  await page.locator('#qpa-form').selectOption({ label: 'My Form A (your item set)' });
+  await expectText('Task A /27');
+  return 'config saved and used (2 skill sets, 40 items); item set version 2 with 27 letter names; Form A unchanged';
+});
+
+await check('36 Quick Phonics: printable report PDF, CSV exports and backup with all phonics data', async () => {
+  await go(`phonics/reports?type=result&assessment=${qpResultId}`);
+  const report = page.getByTestId('report');
+  await report.getByText(QP).first().waitFor();
+  await report.getByText('Suggested instructional focus').waitFor();
+  await page.emulateMedia({ media: 'print' });
+  const pdf = path.join(ART, 'e2e-quick-phonics-report.pdf');
+  await page.pdf({ path: pdf, preferCSSPageSize: true });
+  await page.emulateMedia({ media: 'screen' });
+  const pdftotext = ['/usr/bin/pdftotext', '/usr/local/bin/pdftotext'].find((p) => fs.existsSync(p));
+  let pdfNote = `PDF ${fs.statSync(pdf).size} bytes`;
+  if (pdftotext) {
+    const t = execFileSync(pdftotext, [pdf, '-']).toString();
+    assert(t.includes(QP) && t.includes('Letter Sounds') && /not\s+standardized/.test(t) && /Page 1 of \d+/.test(t), 'PDF content');
+    assert(t.includes('A 8/10') && t.includes('B 17/20'), 'PDF task scores');
+    pdfNote += ', text checked';
+  }
+  await go(`phonics/reports?type=progress&student=${qpId}`);
+  await page.getByTestId('report').getByText('Phonics progress report').waitFor();
+  await go('settings?tab=data');
+  const card = page.locator('.card').filter({ hasText: 'Export spreadsheets (CSV)' });
+  const res = fs.readFileSync(await download(() => card.getByRole('button', { name: 'Quick Phonics results', exact: true }).click()), 'utf8');
+  const items = fs.readFileSync(await download(() => card.getByRole('button', { name: 'Quick Phonics item responses', exact: true }).click()), 'utf8');
+  const resRows = res.split(/\r?\n/).filter((l) => l.includes(QP));
+  assert(resRows.length === 6, `results CSV rows for ${QP}: ${resRows.length}`); // 4 tasks + 2 tasks
+  const itemRows = items.split(/\r?\n/).filter((l) => l.includes(QP));
+  assert(itemRows.length === 72 + 20, `item CSV rows: ${itemRows.length}`); // 26 + 26 + 10 + 10, then 10 + 10
+  assert(items.includes('pit'), 'typed response missing from item CSV');
+  const file = await download(() => page.getByRole('button', { name: 'Download backup file' }).click());
+  const b = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const qa = b.data.assessments.filter((a) => a.studentId === qpId && a.quickPhonics);
+  assert(qa.length === 2, `QPA results in backup: ${qa.length}`);
+  assert(qa.every((a) => a.quickPhonics.form?.tasks?.length && Object.keys(a.quickPhonics.responses).length), 'item detail in backup');
+  assert(b.data.phonicsConfigs?.some((c) => c.name === 'Digraphs and blends check'), 'config in backup');
+  assert(b.data.phonicsForms?.some((f) => f.name === 'My Form A' && f.version === '2'), 'item set in backup');
+  assert(b.settings?.phonics?.strong === 90 && b.settings?.phonics?.developing === 80, 'teacher levels in backup');
+  return `${pdfNote}; CSV ${resRows.length} task rows + ${itemRows.length} item rows; backup has 2 results, item set and custom assessment`;
+});
+
+await check('37 Quick Phonics: backup restores results, an unfinished draft, item sets and custom assessments', async () => {
+  // Leave one assessment paused so the backup holds a draft
+  await go(`phonics?student=${qpId}`);
+  await page.getByRole('radio', { name: 'One skill set' }).click();
+  await page.locator('#qpa-single').selectOption('6');
+  await page.getByTestId('qpa-start').click();
+  await page.waitForURL(/#\/phonics\/session\//);
+  await keys('1', 4);
+  await page.getByTestId('qpa-pause').click();
+  await page.waitForURL(/#\/phonics\?student=/);
+  await go('settings?tab=data');
+  const file = await download(() => page.getByRole('button', { name: 'Download backup file' }).click());
+  const b = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert(b.data.phonicsDrafts?.length === 1, `drafts in backup: ${b.data.phonicsDrafts?.length}`);
+  // Clear everything, then restore into the empty workspace
+  await page.getByRole('button', { name: 'Clear all data' }).click();
+  const clr = dialog();
+  await clr.locator('#confirm-typed').fill('DELETE ALL');
+  await clr.getByRole('button', { name: 'Delete everything' }).click();
+  await clr.waitFor({ state: 'hidden' });
+  await go('phonics/history');
+  await expectText('No results');
+  await go('settings?tab=data');
+  await page.locator('#restore-file').setInputFiles(file);
+  await dialog().getByText('Review backup before restoring').waitFor();
+  await dialog().getByRole('radio', { name: 'Add missing records' }).click();
+  await dialog().getByRole('button', { name: 'Add missing records' }).click();
+  await page.getByRole('dialog').first().waitFor({ state: 'hidden', timeout: 10000 });
+  await go(`phonics/history?student=${qpId}`);
+  await page.getByTestId('qpa-history-table').waitFor();
+  assert((await page.getByTestId('qpa-history-table').locator('tbody tr').count()) === 2, 'results not restored');
+  const draft = page.getByTestId('qpa-draft-row').filter({ hasText: QP });
+  await draft.getByRole('button', { name: 'Resume' }).click();
+  await page.waitForURL(/#\/phonics\/session\//);
+  assert((await taskScore()) === '4/10', `restored draft score ${await taskScore()}`);
+  await go(`phonics/results/${qpResultId}`);
+  assert((await setRow(3).innerText()).includes('Task B: 17/20'), 'restored item detail');
+  await go('phonics/items');
+  await page.getByTestId('qpa-form-card').filter({ hasText: 'My Form A' }).waitFor();
+  await go('phonics/custom');
+  await page.getByTestId('qpa-config-row').filter({ hasText: 'Digraphs and blends check' }).waitFor();
+  return 'cleared and restored: 2 results with item detail, a resumable draft (4/10), item set and custom assessment';
+});
+
 await check('12 Offline: no network requests, no remote assets in the HTML', async () => {
   const fullHtml = fs.readFileSync(FILE, 'utf8');
   // Embedded engine blocks (PDF.js, Tesseract) are inert text that is never parsed as markup or CSS;

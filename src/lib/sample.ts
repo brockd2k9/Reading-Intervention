@@ -19,6 +19,12 @@ import type {
 import type { BackupData, BackupFile } from './backup';
 import { BACKUP_APP_ID, BACKUP_FORMAT_VERSION, APP_VERSION } from './backup';
 import { defaultSettings } from './defaults';
+import { BUILT_IN_PASSAGES } from './fluency/passages';
+import { fromBuiltIn } from './fluency/library';
+import { DEFAULT_RULES, scoreReading } from './fluency/scoring';
+import { detailsFor } from './fluency/store';
+import { GRADE_LABEL, PURPOSE_LABEL } from './fluency/labels';
+import type { AssessmentPurpose, PassageAssignment, PracticeAttempt, WordMark } from './fluency/types';
 
 function ts(date: string, hour = 15, minute = 0): string {
   const [y, m, d] = date.split('-').map(Number);
@@ -565,6 +571,52 @@ export function buildSampleData(today = todayISO()): BackupData {
     },
   ];
 
+  // ---------- Fluency Passage Library (1.2): word-level readings and repeated reading practice ----------
+  const libPassage = (id: string) => fromBuiltIn(BUILT_IN_PASSAGES.find((p) => p.id === id)!);
+  const reading = (studentId: string, date: string, passageId: string, seconds: number, last: number, errors: [number, WordMark['type']][], sc: number[] = []) => {
+    const passage = libPassage(passageId);
+    const marks: WordMark[] = [...errors.map(([wordIndex, type]) => ({ wordIndex, type })), ...sc.map((wordIndex) => ({ wordIndex, type: 'substitution' as const, selfCorrected: true }))];
+    const score = scoreReading({ totalWords: passage.wordCount, lastWordIndex: last, marks, elapsedSeconds: seconds, plannedSeconds: 60, rules: DEFAULT_RULES });
+    return { studentId, date, passage, plannedSeconds: 60, lastWordIndex: last, marks, rules: DEFAULT_RULES, score };
+  };
+  const formalReading = (r: ReturnType<typeof reading>, purpose: AssessmentPurpose, notes?: string) =>
+    addA({
+      studentId: r.studentId,
+      templateId: 'tpl-fluency',
+      category: 'fluency',
+      date: r.date,
+      assessmentType: PURPOSE_LABEL[purpose],
+      values: {},
+      notes,
+      fluency: {
+        passage: r.passage.title,
+        passageLevel: GRADE_LABEL[r.passage.grade],
+        seconds: r.score.elapsedSeconds,
+        wordsAttempted: r.score.wordsAttempted,
+        errors: r.score.countedErrors,
+        wcpm: r.score.wcpm,
+        accuracy: r.score.accuracy,
+        details: detailsFor(r, purpose),
+      },
+    });
+  formalReading(reading(theo.id, d(-21), 'flp-3-02', 60, 71, [[8, 'substitution'], [19, 'hesitation'], [33, 'omission'], [47, 'mispronunciation'], [60, 'substitution']], [25]), 'progress-monitoring', 'Fictional sample. Word-by-word on longer sentences.');
+  formalReading(reading(theo.id, d(-4), 'flp-3-09', 60, 81, [[12, 'substitution'], [40, 'mispronunciation'], [66, 'teacher-supplied']], [28, 52]), 'progress-monitoring', 'Fictional sample. Better phrasing; two self-corrections.');
+
+  const practice: PracticeAttempt[] = [];
+  const assignments: PassageAssignment[] = [];
+  const pPassage = libPassage('flp-2-08');
+  const asg: PassageAssignment = { id: sid('assign'), studentId: theo.id, passageId: pPassage.id, passageTitle: pPassage.title, kind: 'practice', targetReadings: 3, assignedDate: d(-10), status: 'active', ...base(d(-10)) };
+  assignments.push(asg);
+  (
+    [
+      [d(-10), 60, 63, [[5, 'substitution'], [22, 'hesitation'], [41, 'omission'], [55, 'substitution']]],
+      [d(-8), 60, 77, [[22, 'hesitation'], [58, 'substitution']]],
+    ] as [string, number, number, [number, WordMark['type']][]][]
+  ).forEach(([date, secs, last, errs], i) => {
+    const r = reading(theo.id, date, pPassage.id, secs, last, errs);
+    practice.push({ id: sid('practice'), studentId: theo.id, passageId: pPassage.id, passageTitle: pPassage.title, passageText: pPassage.text, assignmentId: asg.id, attemptNumber: i + 1, date, plannedSeconds: 60, elapsedSeconds: secs, lastWordIndex: last, marks: r.marks, rules: DEFAULT_RULES, score: r.score, ...base(date) });
+  });
+
   return {
     students,
     templates: [],
@@ -577,6 +629,8 @@ export function buildSampleData(today = todayISO()): BackupData {
     sessions,
     groups,
     resources,
+    fluencyPractice: practice,
+    passageAssignments: assignments,
   } as unknown as BackupData;
 }
 

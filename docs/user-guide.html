@@ -11,7 +11,7 @@
   <body>
     <p class="eyebrow">Version {{VERSION}}</p>
     <h1>Reading Intervention Manager<br />User Guide</h1>
-    <p class="lede">An offline application for organizing reading intervention records: students, assessments, phonics skills, intervention plans, session logs, reading groups, progress monitoring and printable reports. Version 1.1 adds the Assessment Importer, which turns PDF assessments into templates and grades completed copies for your review.</p>
+    <p class="lede">An offline application for organizing reading intervention records: students, assessments, phonics skills, intervention plans, session logs, reading groups, progress monitoring and printable reports. Version 1.1 added the Assessment Importer. Version 1.2 adds a Fluency Passage Library of 100 original passages with timed oral reading assessments, word-by-word error marking, repeated reading practice and fluency reports.</p>
     <hr class="rule" />
 
     <h3>Contents</h3>
@@ -33,6 +33,7 @@
       <li>Progress monitoring</li>
       <li>Reports and printing</li>
       <li>Assessment Importer (new in 1.1)</li>
+      <li>Fluency Passage Library and fluency assessments (new in 1.2)</li>
       <li>Resources</li>
       <li>Settings</li>
       <li>Backups, restoring and exports</li>
@@ -121,6 +122,7 @@
       <li><strong>Accuracy</strong> = (words attempted − errors) ÷ words attempted × 100</li>
     </ul>
     <p>Example: 50 words attempted with 4 errors in 60 seconds gives 46 WCPM and 92% accuracy. Values are rounded to one decimal place. The calculation is not shown, and the assessment cannot be saved, when the time is zero, a value is negative or not a number, or errors exceed words attempted.</p>
+    <p>To time a reading and mark errors word by word on a passage, use the Fluency Assessment screen (chapter 18). Those results are calculated with the same formulas and appear in the same fluency history.</p>
     <p>Reading rate is one indicator of reading development, not a measure of reading ability on its own. Consider it together with accuracy, expression, comprehension and your own observations.</p>
 
     <h2>10. Comprehension and rating scales</h2>
@@ -231,23 +233,122 @@
       <li>Use <em>Settings &gt; Assessment Importer &gt; Test document engines</em> to check that importing works in your browser.</li>
     </ul>
 
-    <h2>18. Resources</h2>
+    <h2>18. Fluency Passage Library and fluency assessments</h2>
+    <p>Open <strong>Fluency</strong> in the sidebar. Six sections are listed under the page title: Passage Library, Fluency Assessment, Practice Sessions, My Passages, Student Fluency Progress and Fluency Reports.</p>
+    <div class="box">
+      <p><strong>About the passages.</strong> The 100 built-in passages are original writing created for this application. They are practice and progress-monitoring passages. They are <strong>not</strong> standardized, norm-referenced or equated for difficulty with each other, and a passage's grade label is the author's guidance, not a reading-level placement. Results on different passages are not directly comparable.</p>
+    </div>
+
+    <h3>The Passage Library</h3>
+    <p>The library has 25 passages for kindergarten and grade 1, 20 for grade 2, 20 for grade 3, 15 for grade 4, 10 for grade 5 and 10 for grade 6, in four genres (fiction, nonfiction, informational and narrative). Each passage has a title, grade, difficulty (Beginning, Developing, Intermediate or Advanced), genre, topic, phonics focus, length (Short, Medium or Long for its grade), a word count, an estimated reading time, vocabulary words and comprehension questions.</p>
+    <ul>
+      <li><strong>Filters</strong> combine: choices inside one group widen the list (Grade 2 <em>or</em> Grade 3); different groups narrow it (Grade 2 <em>and</em> Informational). You can also show only built-in passages, only your own, or only favorites.</li>
+      <li><strong>Search</strong> looks at titles, topics, vocabulary and the passage text. Every word you type must be found.</li>
+      <li><strong>Sort</strong> by grade, difficulty, word count, title or recently added.</li>
+      <li>Select the star on a passage to add it to your favorites.</li>
+    </ul>
+    <p>Opening a passage shows the full text and its details, with <em>Start Fluency Assessment</em>, <em>Start Practice Session</em>, <em>Assign to Student</em>, <em>Print Passage</em>, <em>Add to Favorites</em>, <em>Edit</em> (your own passages), the students who have read it, and a full-screen <em>Student view</em> with a text-size control for the student to read from.</p>
+    <figure>{{SHOT:library}}<figcaption>The Passage Library with filters.</figcaption></figure>
+
+    <h3>How words are counted</h3>
+    <p>Word counts are calculated by the application, never typed in. Words are separated by spaces, line breaks and dashes. A contraction (<em>don't</em>) and a hyphenated word (<em>well-known</em>) each count as one word. Numbers (<em>3</em>, <em>1990</em>, <em>4:30</em>) count as words. Punctuation on its own is not a word. A blank line starts a new paragraph.</p>
+
+    <h3>Giving a timed fluency assessment</h3>
+    <ol class="steps">
+      <li>Open <strong>Fluency Assessment</strong>, or <em>Start Fluency Assessment</em> on a passage. Choose the student, the passage, the date, the length of the timed reading (30, 60, 90 or 120 seconds, or a custom length from 10 to 600 seconds; 60 by default) and the assessment type (progress monitoring, benchmark, diagnostic or other). Suggested passages for the student appear beside the form, each with its reasons.</li>
+      <li>Select <strong>Open the passage</strong>. The passage is shown in large text. Change the text size with the − and + buttons.</li>
+      <li>Select <strong>Start</strong> as the student begins. The countdown shows the time left. <em>Pause</em> stops the clock; <em>Finish</em> ends the reading early.</li>
+      <li>While the student reads, select a word to mark it (see the table below). Marked words are colored: red for errors that count, amber for marks recorded but not counted, green for self-corrections. <em>Undo</em> (<span class="key">Ctrl</span> + <span class="key">Z</span>) steps back. The bar at the top shows a running count of errors and self-corrections.</li>
+      <li>When time is up, select the <strong>last word the student read</strong>, or <em>Read the whole passage</em>. Words after it are dimmed.</li>
+      <li>Select <strong>See results</strong>. Check WCPM, accuracy and the error breakdown. You can still change the marks, the reading time, the date, the type and your comments, answer the comprehension questions, or mark the reading as incomplete.</li>
+      <li>Select <strong>Save</strong>. The reading is added to the student's fluency history as a new result. Earlier results are never replaced.</li>
+    </ol>
+    <table>
+      <tr><th style="width: 12%">Key</th><th style="width: 28%">Mark</th><th>Use for</th></tr>
+      <tr><td>1</td><td>Substitution</td><td>The student said a different word</td></tr>
+      <tr><td>2</td><td>Omission</td><td>The student skipped the word</td></tr>
+      <tr><td>3</td><td>Mispronunciation</td><td>The word was said incorrectly</td></tr>
+      <tr><td>4</td><td>Hesitation</td><td>A long pause on the word (about three seconds)</td></tr>
+      <tr><td>5</td><td>Teacher-supplied word</td><td>You told the student the word</td></tr>
+      <tr><td>6</td><td>Repetition</td><td>The student repeated the word or phrase</td></tr>
+      <tr><td>S</td><td>Self-correction</td><td>The student corrected an error without help</td></tr>
+      <tr><td>I</td><td>Insertion</td><td>The student added a word after this one</td></tr>
+      <tr><td>L</td><td>Last word read</td><td>Where the reading stopped</td></tr>
+      <tr><td>0</td><td>Clear</td><td>Remove the marks on this word</td></tr>
+    </table>
+    <figure>{{SHOT:fluencyread}}<figcaption>Marking errors during a timed reading.</figcaption></figure>
+
+    <h3>How WCPM and accuracy are scored</h3>
+    <ul>
+      <li><strong>Words attempted</strong> runs from the first word to the last word read.</li>
+      <li><strong>WCPM</strong> = (words attempted − errors counted) ÷ minutes actually read. If a reading stops early, the time actually read is used, not the planned length.</li>
+      <li><strong>Accuracy</strong> = (words attempted − errors counted) ÷ words attempted × 100.</li>
+      <li>By default, substitutions, omissions, mispronunciations, hesitations and teacher-supplied words count as errors. Insertions, repetitions and self-corrections are recorded but not counted. Change this in <em>Settings &gt; Fluency</em>. Each result keeps the rules it was scored with.</li>
+      <li>With no time recorded, WCPM is not calculated; with no words attempted, accuracy is not calculated. The results screen explains any unusual reading, such as a very short reading or one stopped before the time was up.</li>
+    </ul>
+    <figure>{{SHOT:fluencyresult}}<figcaption>A saved fluency assessment with the error breakdown and the marked passage.</figcaption></figure>
+
+    <h3>Comprehension questions</h3>
+    <p>Passages can include multiple-choice, true/false, short-answer and open-response questions. Multiple-choice and true/false answers are scored automatically against the answer key; you can change any score. Short and open answers are scored by you (correct, partly correct or incorrect). Comprehension results are shown separately and never change WCPM or accuracy.</p>
+
+    <h3>Repeated reading practice</h3>
+    <p>Practice readings are kept separate from formal assessments. They are labelled <em>Practice</em> and are never included in formal progress trends.</p>
+    <ol class="steps">
+      <li>On <strong>Practice Sessions</strong>, select <strong>Assign a passage</strong>. Choose the student, the passage and the number of readings: one, three, five or a custom number. (You can also assign a passage for a formal assessment.)</li>
+      <li>Select <strong>Start reading</strong> on the assignment. Each reading is timed and marked like an assessment and saved as reading 1, 2, 3 and so on, with its date, time, WCPM, accuracy and notes.</li>
+      <li>The practice history shows a chart and a table of every reading on each passage, and the change from the first to the latest reading.</li>
+      <li>Select <strong>Mark complete</strong> when the student has finished. Completed assignments can be reopened.</li>
+    </ol>
+    <p>Gains across repeated readings of the same passage are expected as the passage becomes familiar. They show practice progress on that passage, not a formal change in reading.</p>
+    <figure>{{SHOT:practice}}<figcaption>A repeated reading assignment with two readings done.</figcaption></figure>
+
+    <h3>Student Fluency Progress</h3>
+    <p><strong>Student Fluency Progress</strong>, and the <strong>Fluency</strong> tab on each student's profile, show the latest and previous WCPM and accuracy, the change between them, charts of WCPM and accuracy over time, the assessment history with passages, errors, self-corrections, comprehension and comments, and practice. Filter by date range, assessment type, passage, passage grade, and formal or practice. WCPM charts show benchmarks you entered in Settings and WCPM goals from intervention plans.</p>
+    <p>When two readings used different passages, a note says how comparable they are. A higher WCPM on an easier or familiar passage does not by itself show improvement. <em>Compare two readings</em> puts any two results side by side with this note.</p>
+    <figure>{{SHOT:fluencyprogress}}<figcaption>Fluency progress for a sample student.</figcaption></figure>
+
+    <h3>Suggested passages</h3>
+    <p>When you choose a student on the assessment or practice screen, the application suggests passages and lists the reasons for each: the student's grade, the accuracy of the latest assessment (below 90% suggests one grade lower; 97% or above suggests harder passages), phonics skills marked as introduced, developing, practicing or needing review in the Skill Tracker, phonics named in active intervention plans, and passages the student has already read. Suggestions never use WCPM alone to set a level, are never assigned automatically, and are not reading-level placements. Choose any passage you prefer.</p>
+
+    <h3>My Passages: your own passages</h3>
+    <ol class="steps">
+      <li>Open <strong>My Passages</strong> and select <strong>New passage</strong>.</li>
+      <li>Type or paste the text, leaving a blank line between paragraphs, or select <strong>Import TXT or PDF</strong>. The word count updates as you type. <em>Preview</em> shows the passage as students will see it.</li>
+      <li>For a PDF, the text is read on this computer. If the PDF has a text layer, the text is exact; check paragraph breaks and remove page numbers or headers. A scanned PDF or image is read with text recognition: uncertain words are listed, and you must tick <em>I have checked this text against the original document</em> before saving.</li>
+      <li>Add the grade, difficulty, genre, topic, phonics focus, vocabulary, comprehension questions and private teacher notes, then save.</li>
+    </ol>
+    <p>Your passages work like the built-in ones. Deleting one keeps every result that used it, because each result keeps its own copy of the text.</p>
+
+    <h3>Printing passages</h3>
+    <p>Select <strong>Print Passage</strong> and choose a layout:</p>
+    <ul>
+      <li><strong>Student copy:</strong> large, clean text with lines for the student's name, the date and the teacher's name. Questions can be added on a separate page.</li>
+      <li><strong>Teacher copy:</strong> the passage with every tenth word numbered, a running word count for each line of text, the total word count, a scoring box, a scoring reference, your teacher notes and the answer key.</li>
+    </ul>
+    <p>Both are laid out for US Letter paper, and paragraphs are kept from splitting across pages where possible. Choose <em>Save as PDF</em> in the print dialog to make a PDF.</p>
+    <figure>{{SHOT:passageprint}}<figcaption>The teacher copy of a passage.</figcaption></figure>
+
+    <h3>Fluency reports</h3>
+    <p><strong>Fluency Reports</strong> prints a <em>Student fluency report</em> (summary, charts, every formal assessment, error patterns, comprehension, comments and a separate practice section, for any date range), a <em>Single assessment</em> with the marked passage, or a <em>Class fluency summary</em> with the latest result for each active student. Each report states that the passages are not standardized and that practice is reported separately.</p>
+
+    <h2>19. Resources</h2>
     <p>Keep a library of reading passages, activities, intervention strategies, notes, teaching resources and links, each with a category and tags. Search and filter by type and category. Add only materials you have the right to use. Links open in your browser only when you click them; the application itself never connects to the internet.</p>
 
-    <h2>19. Settings</h2>
+    <h2>20. Settings</h2>
     <table>
       <tr><th style="width: 26%">Tab</th><th>What you can change</th></tr>
       <tr><td>General</td><td>Your name, school or organization, academic year, default grade, theme (Light, Dark or Match computer), date format, goal update and backup reminders, and the welcome tour</td></tr>
       <tr><td>Assessments &amp; scoring</td><td>Rating scale labels, custom assessment types, benchmarks, grade levels and reading concern options</td></tr>
+      <tr><td>Fluency</td><td>Scoring rules (which marks count as errors, with presets), the default timed reading length and the passage text size</td></tr>
       <tr><td>Assessment Importer</td><td>Confidence needed for automatic grading, reviewing every scanned answer, keeping copies of imported PDFs, the page limit, day-first dates, Skill Tracker offers, deleting stored documents, and a test of the document engines</td></tr>
       <tr><td>Reports</td><td>Default report options and a footer note</td></tr>
       <tr><td>Data &amp; backups</td><td>Storage status, backups, restore, CSV exports, sample data and clearing all data</td></tr>
       <tr><td>Privacy</td><td>How the application handles information</td></tr>
     </table>
 
-    <h2>20. Backups, restoring and exports</h2>
+    <h2>21. Backups, restoring and exports</h2>
     <h3>Download a backup</h3>
-    <p>Settings &gt; Data &amp; backups &gt; <strong>Download backup file</strong> saves a file named like <code>RIM-Backup-2026-09-15-1530.json</code> to your Downloads folder. It contains every student, assessment, skill record, plan, session, group, resource, custom setting and preference. Tick <em>Leave out sample data</em> to exclude sample records. Move the file to a safe location approved by your school, such as an encrypted or school-managed drive.</p>
+    <p>Settings &gt; Data &amp; backups &gt; <strong>Download backup file</strong> saves a file named like <code>RIM-Backup-2026-09-15-1530.json</code> to your Downloads folder. It contains every student, assessment (including fluency assessments with their marks), skill record, plan, session, group, resource, practice reading, passage assignment, custom passage, favorite, custom setting and preference. Backups made with earlier versions can still be restored. Tick <em>Leave out sample data</em> to exclude sample records. Move the file to a safe location approved by your school, such as an encrypted or school-managed drive.</p>
     <h3>Restore from a backup</h3>
     <ol>
       <li>Choose <strong>Choose backup file</strong> and select a backup.</li>
@@ -257,13 +358,13 @@
     </ol>
     <p>A restore is all or nothing: if anything goes wrong part way through, no records are changed.</p>
     <h3>CSV exports</h3>
-    <p>Export spreadsheets of students, assessments, detailed assessment results, the session log, skill status history, and plans and goals. CSV files open in Excel, Google Sheets or Numbers. They are for reporting and analysis; use backup files to restore records.</p>
+    <p>Export spreadsheets of students, assessments, detailed assessment results, the session log, skill status history, plans and goals, fluency assessments (with error counts by type) and fluency practice readings. CSV files open in Excel, Google Sheets or Numbers. They are for reporting and analysis; use backup files to restore records.</p>
     <h3>Sample data file</h3>
     <p>SAMPLE-DATA.json in the download folder is a backup file containing the fictional sample records. Its dates are fixed at the time this version was produced; sample data loaded from inside the application uses dates relative to today.</p>
     <h3>Clear all data</h3>
     <p>Clear all data permanently removes every record from this browser. You can keep your settings. It asks you to type <code>DELETE ALL</code> to confirm. Download a backup first.</p>
 
-    <h2>21. Moving to a new computer or browser</h2>
+    <h2>22. Moving to a new computer or browser</h2>
     <ol>
       <li>On the old computer, download a backup file.</li>
       <li>Copy the application folder and the backup file to the new computer, for example with a school-approved drive.</li>
@@ -271,7 +372,7 @@
       <li>Skip the welcome tour, go to Settings &gt; Data &amp; backups and restore the backup.</li>
     </ol>
 
-    <h2>22. Troubleshooting</h2>
+    <h2>23. Troubleshooting</h2>
     <table>
       <tr><th style="width: 34%">Problem</th><th>What to do</th></tr>
       <tr><td>My records are missing</td><td>Open the application in the same browser and profile you used before. Do not use a private or incognito window. If browser data was cleared, the application may offer a recovery copy when it opens; otherwise restore your most recent backup.</td></tr>
@@ -283,23 +384,26 @@
       <tr><td>The importer found the wrong structure</td><td>Correct it on the review screen before saving. PDFs created from a word processor are recognized best; scanned blank forms need more checking.</td></tr>
       <tr><td>Many answers need review on a scan</td><td>Rescan at 300 dpi in grayscale with the page straight and no shadows. Typed and filled-in PDFs are read exactly.</td></tr>
       <tr><td>"Test document engines" fails</td><td>Use the latest Chrome or Edge. Some managed computers block parts of the browser the importer needs; the rest of the application still works.</td></tr>
+      <tr><td>The timer seems off or stopped</td><td>The timer pauses if you leave the reading screen. Select Resume to continue, or change the reading time on the results screen before saving.</td></tr>
       <tr><td>Records disappear every time I sign out</td><td>Some managed computers clear browser data on sign-out. Restore your backup at the start of each session and download a new one before signing out, or ask your IT team.</td></tr>
     </table>
 
-    <h2>23. Privacy</h2>
+    <h2>24. Privacy</h2>
     <ul>
       <li>All records stay on your computer, in your browser. There are no accounts and no cloud storage.</li>
       <li>The application makes no network connections, and contains no analytics, tracking, advertising or third-party services.</li>
       <li>Imported PDFs and scans are read on your computer and are never uploaded. They are discarded after processing unless you choose to keep a copy. Kept copies stay in this browser, are not included in backups, and can be deleted in Settings &gt; Assessment Importer.</li>
+      <li>The passage library is built into the application. Fluency readings are timed on your computer; no audio is recorded. Passage files you import are read on your computer and are not kept.</li>
       <li>Backup files and CSV exports are saved where you choose, and contain the information you entered. Store and share them according to your school's policies.</li>
       <li>The application does not make claims about compliance with any privacy law or regulation. You are responsible for following your school or district's policies for student information.</li>
     </ul>
 
-    <h2>24. Keyboard use and accessibility</h2>
+    <h2>25. Keyboard use and accessibility</h2>
     <ul>
       <li>Every control can be reached with <span class="key">Tab</span> and activated with <span class="key">Enter</span> or <span class="key">Space</span>. A visible outline shows where you are.</li>
       <li><span class="key">Esc</span> closes dialogs and menus. Focus returns to where you were.</li>
       <li><span class="key">Ctrl</span> + <span class="key">Enter</span> saves the session form.</li>
+      <li>On the fluency reading screen, every word is a button: use <span class="key">Tab</span> to reach it, <span class="key">Enter</span> to open its menu and the keys 1–6, S, I, L or 0 to mark it.</li>
       <li>Status information always uses text labels as well as color. Browser zoom (<span class="key">Ctrl</span> + <span class="key">+</span>) enlarges everything.</li>
     </ul>
     <p class="small" style="margin-top: 18pt">Reading Intervention Manager version {{VERSION}}. See PRIVACY-AND-LICENSE.txt for license terms and third-party notices.</p>

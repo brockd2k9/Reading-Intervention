@@ -26,8 +26,10 @@ const NAME = 'Reading-Intervention-Manager';
 const DIST = path.join(root, 'dist', `v${VERSION}`);
 const OUT = path.join(DIST, NAME);
 const ZIP = path.join(DIST, `${NAME}-v${VERSION}.zip`);
-if (VERSION === '1.0.0') {
-  console.error('[package] Refusing to rebuild version 1.0.0: it has been released. Bump the version first.');
+// Released versions are never rebuilt or overwritten.
+const RELEASED = ['1.0.0', '1.1.0'];
+if (RELEASED.includes(VERSION) || fs.existsSync(ZIP)) {
+  console.error(`[package] Refusing to rebuild version ${VERSION}: it has already been released. Bump the version first.`);
   process.exit(1);
 }
 const BUILD_HTML = path.join(root, 'build', 'index.html');
@@ -226,6 +228,25 @@ async function takeScreenshots(context) {
   shots.plan = await shot('plans/sample-plan-marcus');
   shots.progress = await shot('progress?student=sample-student-theo');
   shots.reports = await shot('reports?type=student&student=sample-student-marcus');
+
+  // Fluency Passage Library (1.2)
+  shots.library = await shot('fluency');
+  shots.fluencyread = await shot('fluency/assess?student=sample-student-theo&passage=flp-3-05', async () => {
+    await page.getByRole('button', { name: 'Open the passage' }).click();
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
+    for (const [w, key] of [[4, '1'], [11, '4'], [18, '1'], [18, 's'], [26, '2']]) {
+      await page.locator(`[data-word="${w}"]`).click();
+      await page.keyboard.press(key);
+    }
+    await page.getByRole('button', { name: 'Pause' }).click();
+  });
+  shots.fluencyresult = await shot('fluency/progress?student=sample-student-theo', async () => {
+    await page.getByTestId('formal-table').locator('a').first().click();
+    await page.getByTestId('score-stats').waitFor();
+  });
+  shots.practice = await shot('fluency/practice?student=sample-student-theo');
+  shots.fluencyprogress = await shot('fluency/progress?student=sample-student-theo');
+  shots.passageprint = await shot('fluency/passages/flp-3-05/print?layout=teacher');
 
   // Assessment Importer: recognize a blank (synthetic) phonics check, then grade a scanned copy.
   const FX = path.join(root, 'e2e/fixtures');

@@ -1,0 +1,141 @@
+READING INTERVENTION MANAGER - CHANGELOG
+======================================================================
+
+Version 1.2.0 (2026-12-24)
+----------------------------------------------------------------------
+Adds the Fluency Passage Library and fluency assessments. Everything
+from versions 1.0 and 1.1 works as before, and existing records,
+backups and settings carry over.
+
+  - Fluency (new section) with a Passage Library of 100 original
+    passages written for this application: 25 for kindergarten and
+    grade 1, 20 for grade 2, 20 for grade 3, 15 for grade 4, 10 for
+    grade 5 and 10 for grade 6, in fiction, nonfiction, informational
+    and narrative genres. Each has a difficulty, topic, phonics focus,
+    length, word count, estimated reading time, vocabulary words and
+    comprehension questions. The passages are not standardized,
+    norm-referenced or equated for difficulty.
+  - Combined filters (grade, difficulty, genre, topic, phonics focus,
+    length, built-in or your own, favorites), search across titles,
+    topics, vocabulary and text, sorting, and favorites.
+  - Word counts are calculated by a word-counting utility with
+    documented rules (contractions and hyphenated words count as one
+    word; numbers count; punctuation does not).
+  - Timed oral reading assessments: 30, 60, 90 or 120 seconds or a
+    custom length, start/pause/resume/finish, word-by-word marking of
+    substitutions, omissions, mispronunciations, hesitations,
+    teacher-supplied words, repetitions, insertions and
+    self-corrections, undo, keyboard shortcuts, and the last word read.
+  - Words correct per minute and accuracy from the marks and the time
+    actually read, with configurable scoring rules (Settings > Fluency).
+    Results can be checked and edited before saving and are added to
+    the student's history; earlier results are never overwritten.
+  - Repeated reading practice: assign a passage for one, three, five or
+    a custom number of readings, numbered readings with WCPM and
+    accuracy, a practice chart and Mark complete. Practice is kept
+    separate from formal assessments and never included in formal
+    trends.
+  - Student Fluency Progress and a Fluency tab on each student: latest
+    and previous results, change, WCPM and accuracy charts with your
+    benchmarks and plan goals, history, practice, filters, and a
+    comparison of any two readings with a note when different passages
+    make results hard to compare.
+  - Suggested passages with the reasons for each (grade, accuracy of
+    the latest reading, Skill Tracker phonics, plan goals, passages
+    already read). Suggestions are never assigned automatically and
+    never use WCPM alone to set a level.
+  - My Passages: add your own passages by typing, pasting or importing
+    a TXT or PDF file (read on this computer; scanned text must be
+    checked before saving), with vocabulary, questions and notes.
+  - Comprehension questions (multiple choice, true/false, short answer,
+    open response), scored separately from fluency.
+  - Printable student and teacher copies of every passage (numbered
+    words, running line counts, scoring box, answer key) and fluency
+    reports for a student, a single assessment or a class.
+  - Backups and CSV exports include fluency assessments, practice
+    readings, assignments, your passages and favorites. Backups from
+    1.0 and 1.1 still restore.
+
+Version 1.1.0 (2026-12-21)
+----------------------------------------------------------------------
+Adds the Assessment Importer. Everything from version 1.0 works as
+before, and existing records, backups and settings carry over.
+
+  - Assessment Importer (new section): drag in or browse for a PDF
+    (or a PNG/JPEG scan). Documents are read on this computer by a
+    built-in PDF reader and text-recognition engine; nothing is sent
+    over the internet.
+  - Blank assessments become templates: the importer finds the title,
+    assessment type, sections, phonics skill sets (1-13), tasks,
+    questions, maximum scores, answer spaces, multiple-choice options,
+    name/date/form labels and any printed answer key. Uncertain items
+    are highlighted beside the page, and nothing is saved until you
+    review and save the template.
+  - Template editor: rename, reorder, add and remove sections, tasks
+    and questions; change question types and points; enter answer keys
+    with alternative spellings, case and punctuation rules, numeric
+    tolerances and rubrics; choose scoring rules.
+  - Template library: grade a copy, edit, duplicate, archive, delete
+    (refused while results use it), and export/import templates as a
+    file to share with colleagues. Templates are kept separately from
+    student records.
+  - Completed copies are graded with a template: typed PDFs, fillable
+    PDF forms, scans and handwriting are read; circled, ticked and
+    shaded choices are detected; pages that are rotated or slightly
+    crooked are straightened.
+  - Teacher review before saving: every answer shows the image, what
+    was read, an estimated confidence, the answer key and the proposed
+    score. Answers the importer is unsure of are marked "Needs review"
+    and must be resolved before saving. You can accept, correct the
+    answer, mark correct or incorrect, give partial credit, mark
+    unanswered or skip.
+  - The student is never chosen automatically; similar names are
+    suggested. Written answers and oral items are always scored by
+    you. Answer keys are never invented.
+  - Results are added to the student's history (never overwriting an
+    earlier result) with section, task and question-level detail, the
+    form used, and how each answer was graded. Scores can be adjusted
+    later and are marked as adjusted.
+  - Optional Skill Tracker update after a phonics import. Statuses are
+    never changed automatically.
+  - New reports: Imported assessment, Question-level grading, Phonics
+    assessment (13 skill sets), Spelling assessment, Assessment
+    comparison (shows forms; forms are not assumed to be equivalent)
+    and Student progress.
+  - New assessment category: Spelling.
+  - Settings > Assessment Importer: confidence needed for automatic
+    grading, review every scanned answer, whether to keep copies of
+    PDFs, page limit, day-first dates, Skill Tracker offers, stored
+    document clean-up and an offline engine self-test.
+  - Backups now include assessment templates. Stored PDF copies are not
+    included in backups.
+
+Version 1.0.0 (2026-12-21)
+----------------------------------------------------------------------
+First release.
+
+  - Students: add, edit, archive, restore and permanently delete (with
+    confirmation); search, grade filter and sorting.
+  - Assessments: phonics, fluency, comprehension and general reading
+    types; custom assessment types and fields; teacher-defined
+    benchmarks; dated history that is never overwritten; side-by-side
+    comparison across dates.
+  - Fluency: words correct per minute and accuracy calculated from
+    words attempted, errors and reading time, with input validation and
+    trend charts.
+  - Comprehension and rating scales with customizable labels.
+  - Phonics Skill Tracker: 14 categories, six statuses, dated history
+    with notes, custom skills and categories, class view.
+  - Intervention plans with multiple goals, goal progress records,
+    timeline and printable plan.
+  - Session logs with quick entry, group sessions, filters, and weekly
+    and monthly summaries.
+  - Reading groups with multiple memberships, weekly schedules, group
+    sessions and printable rosters.
+  - Progress monitoring with date ranges and clear labeling of
+    measured results, teacher ratings and observations.
+  - Eight printable US Letter reports with page numbers.
+  - Resource library.
+  - Automatic saving, recovery copy, JSON backup and validated restore
+    (merge or replace, with undo), CSV exports, sample data, clear all.
+  - Light and dark themes, welcome tour, built-in help.

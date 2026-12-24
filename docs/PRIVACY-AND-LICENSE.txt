@@ -44,6 +44,17 @@ Assessment Importer and uploaded documents
     asks you to review uncertain answers and never saves a result until
     you finalize it.
 
+Fluency passages and readings
+  - The 100 built-in passages are part of the application file. Timed
+    readings, error marks, practice readings, assignments, favorites and
+    passages you write or import are stored in the browser on this
+    computer with your other records and are included in backups.
+  - The reading timer runs on this computer. No audio or video is
+    recorded.
+  - TXT and PDF files imported into My Passages are read on this
+    computer, including any text recognition of scanned pages. The file
+    itself is not kept; only the text you review and save is stored.
+
 Files you create
   Backup files (.json), CSV exports and PDFs you print are saved where
   you choose and contain the information you entered. Store, share and
@@ -78,7 +89,12 @@ arithmetic on the values you enter. Scores produced by the Assessment
 Importer are calculated from answers that you review and confirm; the
 importer does not judge mastery, does not treat different forms of an
 assessment as equivalent, and does not change skill statuses on its
-own. Professional decisions remain with
+own. The fluency passages are original practice and
+progress-monitoring passages; they are not standardized,
+norm-referenced or equated for difficulty, and their grade labels are
+not reading-level placements. Passage suggestions are offered with
+their reasons and are never assigned automatically. Professional
+decisions remain with
 qualified educators and teams following their school's procedures.
 
 

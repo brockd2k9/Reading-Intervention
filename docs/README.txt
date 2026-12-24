@@ -5,8 +5,10 @@ Version {{VERSION}}
 An offline application for organizing reading intervention records:
 students, assessments, phonics skills, intervention plans, session
 logs, reading groups, progress monitoring and printable reports.
-Version 1.1 adds the Assessment Importer, which turns PDF assessments
-into templates and grades completed copies for your review.
+Version 1.1 added the Assessment Importer. Version 1.2 adds a Fluency
+Passage Library of 100 original passages, timed oral reading
+assessments with word-by-word error marking, repeated reading practice
+and fluency reports.
 
 For the full guide, open USER-GUIDE.pdf. For a one-page introduction,
 open START-HERE.pdf.
@@ -85,6 +87,42 @@ Good to know:
     copies are not included in backups.
   - Use Settings > Assessment Importer > Test document engines to check
     that the PDF reader and text recognition work in your browser.
+
+
+FLUENCY PASSAGES AND ASSESSMENTS (NEW IN 1.2)
+----------------------------------------------------------------------
+Open "Fluency" in the sidebar.
+
+  - Passage Library: 100 original passages (K-1: 25, grade 2: 20,
+    grade 3: 20, grade 4: 15, grade 5: 10, grade 6: 10) with filters,
+    search, favorites, printable student and teacher copies, and
+    comprehension questions.
+  - Fluency Assessment: choose a student, a passage and a length (30,
+    60, 90, 120 seconds or custom). Start the timer, select words to
+    mark errors (keys 1-6, S for self-correction, I for insertion),
+    then select the last word read. WCPM and accuracy are calculated
+    from the time actually read. Check the results and save; earlier
+    results are never replaced.
+  - Practice Sessions: assign a passage for repeated reading (1, 3, 5
+    or a custom number of readings). Practice is kept separate and is
+    never mixed into formal progress trends.
+  - My Passages: add your own passages by typing, pasting or importing
+    a TXT or PDF file. Text read from a scan must be checked before it
+    can be saved.
+  - Student Fluency Progress and Fluency Reports show charts, history,
+    comparisons and printable reports.
+
+Good to know:
+  - The passages are original practice and progress-monitoring
+    passages. They are NOT standardized, norm-referenced or equated for
+    difficulty, and grade labels are guidance, not reading-level
+    placements. Results on different passages are not directly
+    comparable; the application says so when you compare them.
+  - Suggested passages list their reasons and are never assigned
+    automatically. WCPM alone never sets a passage level.
+  - Scoring rules (which marks count as errors) are in
+    Settings > Fluency. Each result keeps the rules it was scored with.
+  - No audio is recorded.
 
 
 WHERE YOUR RECORDS ARE KEPT

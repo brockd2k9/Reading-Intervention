@@ -24,6 +24,8 @@ This file is for developers. Customers never need Node.js or any build tools. Th
 - **Routing**: a hash router (`src/app/router.ts`, URLs like `#/students/<id>?tab=skills`). It works on `file://` and survives reloads.
 - **Document engines (1.1)**: PDF.js (legacy build) and Tesseract.js run fully offline. `scripts/embedded-assets.mjs` (a Vite plugin) embeds their workers, wasm decoders, PDF standard fonts, the Tesseract core and the English `best_int` traineddata as inert `<script type="text/plain">` / `application/octet-stream` blocks (`id="rim-asset-…"`). `src/lib/importer/engines.ts` turns them into blob URLs at run time. This is why the 1.1 HTML is about 12.7 MB instead of about 1.5 MB.
 
+- **Fluency (1.2)**: the 100 built-in passages are TypeScript data in `src/lib/fluency/passages/`, so they ship inside the HTML and need no storage or migration. Only custom passages, favorites, practice readings and assignments are stored. Formal fluency readings are normal `Assessment` records (`templateId: 'tpl-fluency'`) with a `fluency.details` block, so the 1.0 charts, reports and CSVs keep working. The 1.2 HTML is about 13.3 MB.
+
 ### Source layout
 
 ```
@@ -63,11 +65,25 @@ src/
       skillSets.ts      the 13 phonics skill sets
       store.ts          template library, stored documents, saving results as Assessments
       selftest.ts       "Test document engines"
+    fluency/            Fluency Passage Library (1.2), framework-free
+      types.ts          Passage, WordMark, ScoringRules, FluencyDetails, PracticeAttempt, PassageAssignment
+      wordcount.ts      the word-counting rules (tokenize, countWords, normalizePassageText)
+      scoring.ts        scoreReading: words attempted, counted errors, WCPM, accuracy, warnings
+      timer.ts          ReadingTimer with an injectable clock (pause, resume, finish, restore)
+      passages/         grade-k1.ts ... grade-6.ts (the 100 passages) and counts.ts (generated)
+      library.ts        filters, search, sort, built-in/custom merge
+      recommend.ts      passage suggestions, each with its reasons and cautions
+      history.ts        formal vs practice history, comparability notes, latest change
+      store.ts          all fluency writes: formal saves, practice, assignments, custom passages
+      importText.ts     TXT decoding and PDF/OCR text extraction for My Passages (reuses importer engines)
+      csv.ts, labels.ts, lengths.ts, patterns.ts
   pages/                one folder per section; reports/reportDocs.tsx holds the 8 v1.0 printable
                         reports, reports/importedReports.tsx the 6 importer reports;
                         importer/ holds the importer screens (library, template editor, grading review)
 docs/                   customer documents (HTML for the PDFs, and TXT templates)
 scripts/package.mjs     builds dist/v<version>/
+scripts/count-passages.mts   regenerates passages/counts.ts from the word counter (never type counts by hand)
+scripts/check-passages.mts   checks one passage file: counts, grade ranges, vocabulary in text, questions
 scripts/embedded-assets.mjs  embeds the offline document engines into the HTML
 tests/                  Vitest unit and data tests; tests/importer/ runs the real PDF.js and
                         Tesseract in Node (@napi-rs/canvas) against generated PDFs
@@ -92,6 +108,9 @@ skew and rotation. They are synthetic; no real student work is in the repository
 - **Deleting a student** is allowed only after archiving and cascades to all of that student's records. Templates and skills in use cannot be deleted.
 - **Imported results (1.1)** are normal `Assessment` records with an `imported` block (question-level detail and a snapshot of the template). Each import template has a linked `AssessmentTemplate` with id `imp-<templateId>` (one score field per section plus `total`), so history, charts and the v1.0 reports keep working.
 - **Importer safety rules** are enforced in code, not only in the UI: a result cannot be finalized while any item is `uncertain`; an OCR read that disagrees with the key is always `uncertain`; auto-accept uses the stricter of the template's and the settings' threshold; no key means the teacher scores it; skill statuses change only when the teacher ticks them.
+- **Fluency readings (1.2)** are saved through `fluency/store.ts`. A formal reading stores a snapshot of the passage text, every mark, the scoring rules and the computed score; `repo.saveAssessment` recomputes WCPM and accuracy. Editing a reading updates only that record. Practice readings go to `fluencyPractice` and are never read by formal history (`history.ts: filterFormal`).
+- **Word counts** are always computed by `wordcount.ts`. After editing a passage file run `node --experimental-strip-types scripts/count-passages.mts` and `scripts/check-passages.mts <file>`; `tests/fluency/passages.test.ts` fails if a stored count differs from the counter.
+- **Database version 3** adds `customPassages`, `passageFavorites`, `fluencyPractice` and `passageAssignments`, all included in backups. 1.0 and 1.1 backups still validate and restore.
 - **Database version 2** adds `importTemplates` (included in backups) and `importDocuments` (stored source PDFs, never included in backups). Version 1.0 backups still validate and restore.
 
 ## Storage strategy (and what was verified)
@@ -157,11 +176,12 @@ Charts in reports use a fixed width with animation off, so the first print frame
    - export a CSV and open it in Excel.
 4. Update `docs/CHANGELOG.txt`, the `version` in `package.json` (used for document and ZIP names) and `APP_VERSION` in `src/lib/backup.ts` (shown in the app and written into backups). Keep them the same.
 5. Run the E2E suite against the packaged HTML and check the new screenshots in the USER-GUIDE.pdf.
-6. Upload `dist/v<version>/Reading-Intervention-Manager-v<version>.zip`. Never rebuild into an earlier version's folder; `scripts/package.mjs` refuses to package 1.0.0, so the 1.0 release in `dist/` stays as shipped.
+6. Upload `dist/v<version>/Reading-Intervention-Manager-v<version>.zip`. Never rebuild into an earlier version's folder: `scripts/package.mjs` refuses to package 1.0.0 or 1.1.0, or any version whose ZIP already exists, so earlier releases stay as shipped. To repackage a version that has not been released yet, delete its `dist/v<version>/` folder first.
 
 ## Conventions
 
 - Strict TypeScript with `noUnusedLocals` and `noUnusedParameters`.
 - All writes go through `src/lib/repo.ts` or `src/lib/backup.ts`, so rules live in one tested place.
 - Sample data uses only fictional names and original text.
+- Passages must be original writing. Do not copy or lightly rewrite passages from commercial programs, published assessments or textbooks, and never describe the passages as standardized, norm-referenced or equated.
 - No wording may claim standardized or validated assessment, diagnosis, prescribed interventions, or legal compliance.

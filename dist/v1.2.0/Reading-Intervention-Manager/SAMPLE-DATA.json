@@ -1,0 +1,3328 @@
+{
+  "app": "reading-intervention-manager",
+  "formatVersion": 1,
+  "appVersion": "1.2.0",
+  "exportedAt": "2026-12-24T01:49:06.546Z",
+  "settings": null,
+  "data": {
+    "students": [
+      {
+        "id": "sample-student-lena",
+        "status": "active",
+        "dateAdded": "2026-10-15",
+        "concerns": [
+          "Phonemic awareness",
+          "Letter sounds"
+        ],
+        "interventionStatus": "tier-2",
+        "targetSkills": [
+          "Letter sounds",
+          "Initial sound isolation"
+        ],
+        "createdAt": "2026-10-15T15:00:00.000Z",
+        "updatedAt": "2026-10-15T15:00:00.000Z",
+        "isSample": true,
+        "firstName": "Lena",
+        "lastName": "Ortiz",
+        "grade": "K",
+        "nextAssessmentDate": "2027-01-02",
+        "readingLevel": "Emergent",
+        "notes": "Fictional sample student. Enthusiastic during games; benefits from multisensory letter practice."
+      },
+      {
+        "id": "sample-student-marcus",
+        "status": "active",
+        "dateAdded": "2026-10-15",
+        "concerns": [
+          "Phonics / decoding",
+          "Fluency"
+        ],
+        "interventionStatus": "tier-3",
+        "targetSkills": [
+          "Short vowels",
+          "Consonant blends"
+        ],
+        "createdAt": "2026-10-15T15:00:00.000Z",
+        "updatedAt": "2026-10-15T15:00:00.000Z",
+        "isSample": true,
+        "firstName": "Marcus",
+        "lastName": "Bell",
+        "grade": "1",
+        "nextAssessmentDate": "2026-12-28",
+        "readingLevel": "Early grade 1",
+        "notes": "Fictional sample student. Confuses short e and short i; strong oral vocabulary."
+      },
+      {
+        "id": "sample-student-priya",
+        "status": "active",
+        "dateAdded": "2026-10-15",
+        "concerns": [
+          "Comprehension"
+        ],
+        "interventionStatus": "tier-2",
+        "targetSkills": [
+          "Making inferences",
+          "Retelling"
+        ],
+        "createdAt": "2026-10-15T15:00:00.000Z",
+        "updatedAt": "2026-10-15T15:00:00.000Z",
+        "isSample": true,
+        "firstName": "Priya",
+        "lastName": "Raman",
+        "grade": "2",
+        "readingLevel": "Grade 2",
+        "notes": "Fictional sample student. Accurate decoder; working on explaining thinking about texts."
+      },
+      {
+        "id": "sample-student-theo",
+        "status": "active",
+        "dateAdded": "2026-10-15",
+        "concerns": [
+          "Fluency",
+          "Reading confidence"
+        ],
+        "interventionStatus": "tier-2",
+        "targetSkills": [
+          "Vowel teams",
+          "Phrasing"
+        ],
+        "createdAt": "2026-10-15T15:00:00.000Z",
+        "updatedAt": "2026-10-15T15:00:00.000Z",
+        "isSample": true,
+        "firstName": "Theo",
+        "lastName": "Walsh",
+        "grade": "3",
+        "nextAssessmentDate": "2026-12-21",
+        "readingLevel": "Late grade 2",
+        "notes": "Fictional sample student. Reads word by word on longer texts; responds well to repeated reading."
+      },
+      {
+        "id": "sample-student-sofia",
+        "status": "active",
+        "dateAdded": "2026-10-15",
+        "concerns": [
+          "Vocabulary",
+          "Phonics / decoding"
+        ],
+        "interventionStatus": "monitoring",
+        "targetSkills": [
+          "Multisyllabic decoding",
+          "Common suffixes"
+        ],
+        "createdAt": "2026-10-15T15:00:00.000Z",
+        "updatedAt": "2026-10-15T15:00:00.000Z",
+        "isSample": true,
+        "firstName": "Sofia",
+        "lastName": "Nguyen",
+        "grade": "4",
+        "readingLevel": "Grade 4",
+        "notes": "Fictional sample student. Strong comprehension; slows down on unfamiliar multisyllabic words."
+      }
+    ],
+    "templates": [],
+    "benchmarks": [],
+    "skillCategories": [],
+    "skills": [],
+    "assessments": [
+      {
+        "id": "sample-assess-1",
+        "createdAt": "2026-10-22T15:00:00.000Z",
+        "updatedAt": "2026-10-22T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-lena",
+        "templateId": "tpl-phonics",
+        "category": "phonics",
+        "date": "2026-10-22",
+        "assessmentType": "Screening",
+        "values": {
+          "letterId": {
+            "correct": 14,
+            "total": 26
+          },
+          "letterSounds": {
+            "correct": 9,
+            "total": 26
+          },
+          "beginningSounds": {
+            "correct": 4,
+            "total": 10
+          }
+        },
+        "notes": "Knows letters in her name; guesses on b/d."
+      },
+      {
+        "id": "sample-assess-2",
+        "createdAt": "2026-11-19T15:00:00.000Z",
+        "updatedAt": "2026-11-19T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-lena",
+        "templateId": "tpl-phonics",
+        "category": "phonics",
+        "date": "2026-11-19",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "letterId": {
+            "correct": 19,
+            "total": 26
+          },
+          "letterSounds": {
+            "correct": 14,
+            "total": 26
+          },
+          "beginningSounds": {
+            "correct": 6,
+            "total": 10
+          }
+        }
+      },
+      {
+        "id": "sample-assess-3",
+        "createdAt": "2026-12-17T15:00:00.000Z",
+        "updatedAt": "2026-12-17T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-lena",
+        "templateId": "tpl-phonics",
+        "category": "phonics",
+        "date": "2026-12-17",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "letterId": {
+            "correct": 23,
+            "total": 26
+          },
+          "letterSounds": {
+            "correct": 19,
+            "total": 26
+          },
+          "beginningSounds": {
+            "correct": 8,
+            "total": 10
+          },
+          "endingSounds": {
+            "correct": 4,
+            "total": 10
+          }
+        },
+        "notes": "Now isolating initial sounds reliably with picture support."
+      },
+      {
+        "id": "sample-assess-4",
+        "createdAt": "2026-11-14T15:00:00.000Z",
+        "updatedAt": "2026-11-14T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-lena",
+        "templateId": "tpl-general",
+        "category": "general",
+        "date": "2026-11-14",
+        "assessmentType": "Informal check",
+        "values": {
+          "sightWords": {
+            "correct": 3,
+            "total": 20
+          },
+          "confidence": 2,
+          "observations": "Engaged; tracks print left to right with a finger."
+        }
+      },
+      {
+        "id": "sample-assess-5",
+        "createdAt": "2026-10-25T15:00:00.000Z",
+        "updatedAt": "2026-10-25T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "templateId": "tpl-phonics",
+        "category": "phonics",
+        "date": "2026-10-25",
+        "assessmentType": "Diagnostic",
+        "values": {
+          "letterSounds": {
+            "correct": 24,
+            "total": 26
+          },
+          "shortVowels": {
+            "correct": 5,
+            "total": 15
+          },
+          "blends": {
+            "correct": 2,
+            "total": 10
+          },
+          "digraphs": {
+            "correct": 3,
+            "total": 10
+          },
+          "decoding": {
+            "correct": 8,
+            "total": 20
+          }
+        },
+        "notes": "Short e / short i confusion. Reads CVC words sound by sound."
+      },
+      {
+        "id": "sample-assess-6",
+        "createdAt": "2026-12-12T15:00:00.000Z",
+        "updatedAt": "2026-12-12T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "templateId": "tpl-phonics",
+        "category": "phonics",
+        "date": "2026-12-12",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "letterSounds": {
+            "correct": 26,
+            "total": 26
+          },
+          "shortVowels": {
+            "correct": 11,
+            "total": 15
+          },
+          "blends": {
+            "correct": 5,
+            "total": 10
+          },
+          "digraphs": {
+            "correct": 6,
+            "total": 10
+          },
+          "decoding": {
+            "correct": 13,
+            "total": 20
+          }
+        }
+      },
+      {
+        "id": "sample-assess-7",
+        "createdAt": "2026-10-29T15:00:00.000Z",
+        "updatedAt": "2026-10-29T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "templateId": "tpl-fluency",
+        "category": "fluency",
+        "date": "2026-10-29",
+        "assessmentType": "Benchmark - Fall",
+        "values": {
+          "expression": 1,
+          "phrasing": 0,
+          "prosody": 0
+        },
+        "fluency": {
+          "passage": "The Red Hen Gets Wet",
+          "passageLevel": "Grade 1 (early)",
+          "seconds": 60,
+          "wordsAttempted": 30,
+          "errors": 9,
+          "wcpm": 21,
+          "accuracy": 70
+        }
+      },
+      {
+        "id": "sample-assess-8",
+        "createdAt": "2026-11-12T15:00:00.000Z",
+        "updatedAt": "2026-11-12T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "templateId": "tpl-fluency",
+        "category": "fluency",
+        "date": "2026-11-12",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "expression": 1,
+          "phrasing": 1,
+          "prosody": 1
+        },
+        "fluency": {
+          "passage": "Sam and the Big Bus",
+          "passageLevel": "Grade 1 (early)",
+          "seconds": 60,
+          "wordsAttempted": 34,
+          "errors": 8,
+          "wcpm": 26,
+          "accuracy": 76.5
+        }
+      },
+      {
+        "id": "sample-assess-9",
+        "createdAt": "2026-11-26T15:00:00.000Z",
+        "updatedAt": "2026-11-26T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "templateId": "tpl-fluency",
+        "category": "fluency",
+        "date": "2026-11-26",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "expression": 1,
+          "phrasing": 1,
+          "prosody": 1
+        },
+        "fluency": {
+          "passage": "A Trip to the Pond",
+          "passageLevel": "Grade 1 (early)",
+          "seconds": 60,
+          "wordsAttempted": 38,
+          "errors": 7,
+          "wcpm": 31,
+          "accuracy": 81.6
+        }
+      },
+      {
+        "id": "sample-assess-10",
+        "createdAt": "2026-12-10T15:00:00.000Z",
+        "updatedAt": "2026-12-10T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "templateId": "tpl-fluency",
+        "category": "fluency",
+        "date": "2026-12-10",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "expression": 2,
+          "phrasing": 1,
+          "prosody": 1
+        },
+        "fluency": {
+          "passage": "The Lost Mitten",
+          "passageLevel": "Grade 1 (early)",
+          "seconds": 60,
+          "wordsAttempted": 41,
+          "errors": 6,
+          "wcpm": 35,
+          "accuracy": 85.4
+        }
+      },
+      {
+        "id": "sample-assess-11",
+        "createdAt": "2026-12-22T15:00:00.000Z",
+        "updatedAt": "2026-12-22T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "templateId": "tpl-fluency",
+        "category": "fluency",
+        "date": "2026-12-22",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "expression": 2,
+          "phrasing": 2,
+          "prosody": 2
+        },
+        "fluency": {
+          "passage": "Fun at the Fair",
+          "passageLevel": "Grade 1 (early)",
+          "seconds": 60,
+          "wordsAttempted": 46,
+          "errors": 5,
+          "wcpm": 41,
+          "accuracy": 89.1
+        },
+        "notes": "Self-corrected two errors."
+      },
+      {
+        "id": "sample-assess-12",
+        "createdAt": "2026-10-27T15:00:00.000Z",
+        "updatedAt": "2026-10-27T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "templateId": "tpl-comprehension",
+        "category": "comprehension",
+        "date": "2026-10-27",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "mainIdea": 2,
+          "details": 2,
+          "sequencing": 2,
+          "inference": 1,
+          "vocabulary": 2,
+          "retelling": 1,
+          "literal": 3,
+          "inferential": 1,
+          "text": "Fictional passage: \"The Garden Club\"",
+          "questions": {
+            "correct": 5,
+            "total": 10
+          }
+        },
+        "notes": "Retell lists events without connecting them."
+      },
+      {
+        "id": "sample-assess-13",
+        "createdAt": "2026-11-24T15:00:00.000Z",
+        "updatedAt": "2026-11-24T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "templateId": "tpl-comprehension",
+        "category": "comprehension",
+        "date": "2026-11-24",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "mainIdea": 2,
+          "details": 3,
+          "sequencing": 3,
+          "inference": 2,
+          "vocabulary": 2,
+          "retelling": 2,
+          "literal": 3,
+          "inferential": 2,
+          "text": "Fictional passage: \"Rain Day Plans\"",
+          "questions": {
+            "correct": 7,
+            "total": 10
+          }
+        }
+      },
+      {
+        "id": "sample-assess-14",
+        "createdAt": "2026-12-19T15:00:00.000Z",
+        "updatedAt": "2026-12-19T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "templateId": "tpl-comprehension",
+        "category": "comprehension",
+        "date": "2026-12-19",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "mainIdea": 3,
+          "details": 3,
+          "sequencing": 3,
+          "inference": 2,
+          "vocabulary": 3,
+          "retelling": 3,
+          "literal": 3,
+          "inferential": 2,
+          "text": "Fictional passage: \"The New Neighbor\"",
+          "questions": {
+            "correct": 8,
+            "total": 10
+          }
+        },
+        "notes": "Used text evidence for one inference without prompting."
+      },
+      {
+        "id": "sample-assess-15",
+        "createdAt": "2026-10-28T15:00:00.000Z",
+        "updatedAt": "2026-10-28T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "templateId": "tpl-fluency",
+        "category": "fluency",
+        "date": "2026-10-28",
+        "assessmentType": "Benchmark - Fall",
+        "values": {
+          "expression": 2,
+          "phrasing": 2,
+          "prosody": 2
+        },
+        "fluency": {
+          "passage": "The Garden Club",
+          "passageLevel": "Grade 2",
+          "seconds": 60,
+          "wordsAttempted": 82,
+          "errors": 3,
+          "wcpm": 79,
+          "accuracy": 96.3
+        }
+      },
+      {
+        "id": "sample-assess-16",
+        "createdAt": "2026-12-18T15:00:00.000Z",
+        "updatedAt": "2026-12-18T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "templateId": "tpl-fluency",
+        "category": "fluency",
+        "date": "2026-12-18",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "expression": 3,
+          "phrasing": 2,
+          "prosody": 2
+        },
+        "fluency": {
+          "passage": "The New Neighbor",
+          "passageLevel": "Grade 2",
+          "seconds": 60,
+          "wordsAttempted": 91,
+          "errors": 2,
+          "wcpm": 89,
+          "accuracy": 97.8
+        }
+      },
+      {
+        "id": "sample-assess-17",
+        "createdAt": "2026-10-23T15:00:00.000Z",
+        "updatedAt": "2026-10-23T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "templateId": "tpl-fluency",
+        "category": "fluency",
+        "date": "2026-10-23",
+        "assessmentType": "Benchmark - Fall",
+        "values": {
+          "expression": 1,
+          "phrasing": 1,
+          "prosody": 1
+        },
+        "fluency": {
+          "passage": "River Rescue",
+          "passageLevel": "Grade 3",
+          "seconds": 60,
+          "wordsAttempted": 66,
+          "errors": 7,
+          "wcpm": 59,
+          "accuracy": 89.4
+        },
+        "notes": "Word-by-word reading on vowel team words."
+      },
+      {
+        "id": "sample-assess-18",
+        "createdAt": "2026-11-06T15:00:00.000Z",
+        "updatedAt": "2026-11-06T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "templateId": "tpl-fluency",
+        "category": "fluency",
+        "date": "2026-11-06",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "expression": 1,
+          "phrasing": 1,
+          "prosody": 1
+        },
+        "fluency": {
+          "passage": "The Science Fair",
+          "passageLevel": "Grade 3",
+          "seconds": 60,
+          "wordsAttempted": 70,
+          "errors": 6,
+          "wcpm": 64,
+          "accuracy": 91.4
+        }
+      },
+      {
+        "id": "sample-assess-19",
+        "createdAt": "2026-11-20T15:00:00.000Z",
+        "updatedAt": "2026-11-20T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "templateId": "tpl-fluency",
+        "category": "fluency",
+        "date": "2026-11-20",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "expression": 1,
+          "phrasing": 2,
+          "prosody": 1
+        },
+        "fluency": {
+          "passage": "Camping Under Stars",
+          "passageLevel": "Grade 3",
+          "seconds": 60,
+          "wordsAttempted": 72,
+          "errors": 6,
+          "wcpm": 66,
+          "accuracy": 91.7
+        }
+      },
+      {
+        "id": "sample-assess-20",
+        "createdAt": "2026-12-04T15:00:00.000Z",
+        "updatedAt": "2026-12-04T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "templateId": "tpl-fluency",
+        "category": "fluency",
+        "date": "2026-12-04",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "expression": 2,
+          "phrasing": 2,
+          "prosody": 2
+        },
+        "fluency": {
+          "passage": "The Kite Contest",
+          "passageLevel": "Grade 3",
+          "seconds": 60,
+          "wordsAttempted": 76,
+          "errors": 5,
+          "wcpm": 71,
+          "accuracy": 93.4
+        }
+      },
+      {
+        "id": "sample-assess-21",
+        "createdAt": "2026-12-16T15:00:00.000Z",
+        "updatedAt": "2026-12-16T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "templateId": "tpl-fluency",
+        "category": "fluency",
+        "date": "2026-12-16",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "expression": 2,
+          "phrasing": 2,
+          "prosody": 2
+        },
+        "fluency": {
+          "passage": "Market Morning",
+          "passageLevel": "Grade 3",
+          "seconds": 60,
+          "wordsAttempted": 81,
+          "errors": 4,
+          "wcpm": 77,
+          "accuracy": 95.1
+        },
+        "notes": "Smoother phrasing after repeated reading."
+      },
+      {
+        "id": "sample-assess-22",
+        "createdAt": "2026-11-04T15:00:00.000Z",
+        "updatedAt": "2026-11-04T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "templateId": "tpl-phonics",
+        "category": "phonics",
+        "date": "2026-11-04",
+        "assessmentType": "Diagnostic",
+        "values": {
+          "vowelTeams": {
+            "correct": 9,
+            "total": 20
+          },
+          "multisyllabic": {
+            "correct": 6,
+            "total": 15
+          },
+          "longVowels": {
+            "correct": 13,
+            "total": 15
+          }
+        }
+      },
+      {
+        "id": "sample-assess-23",
+        "createdAt": "2026-12-03T15:00:00.000Z",
+        "updatedAt": "2026-12-03T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "templateId": "tpl-general",
+        "category": "general",
+        "date": "2026-12-03",
+        "assessmentType": "Informal check",
+        "values": {
+          "confidence": 1,
+          "vocabulary": 2,
+          "readingLevel": "Late grade 2",
+          "observations": "Prefers to read aloud only to the teacher. Responds well to partner reading."
+        }
+      },
+      {
+        "id": "sample-assess-24",
+        "createdAt": "2026-11-09T15:00:00.000Z",
+        "updatedAt": "2026-11-09T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-sofia",
+        "templateId": "tpl-phonics",
+        "category": "phonics",
+        "date": "2026-11-09",
+        "assessmentType": "Diagnostic",
+        "values": {
+          "syllables": {
+            "correct": 12,
+            "total": 20
+          },
+          "multisyllabic": {
+            "correct": 9,
+            "total": 20
+          },
+          "decoding": {
+            "correct": 17,
+            "total": 20
+          }
+        }
+      },
+      {
+        "id": "sample-assess-25",
+        "createdAt": "2026-12-14T15:00:00.000Z",
+        "updatedAt": "2026-12-14T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-sofia",
+        "templateId": "tpl-phonics",
+        "category": "phonics",
+        "date": "2026-12-14",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "syllables": {
+            "correct": 16,
+            "total": 20
+          },
+          "multisyllabic": {
+            "correct": 14,
+            "total": 20
+          },
+          "decoding": {
+            "correct": 19,
+            "total": 20
+          }
+        }
+      },
+      {
+        "id": "sample-assess-26",
+        "createdAt": "2026-11-10T15:00:00.000Z",
+        "updatedAt": "2026-11-10T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-sofia",
+        "templateId": "tpl-comprehension",
+        "category": "comprehension",
+        "date": "2026-11-10",
+        "assessmentType": "Benchmark - Fall",
+        "values": {
+          "mainIdea": 3,
+          "details": 3,
+          "sequencing": 3,
+          "inference": 3,
+          "vocabulary": 2,
+          "retelling": 3,
+          "literal": 4,
+          "inferential": 3,
+          "text": "Fictional article: \"How Bridges Stand\"",
+          "questions": {
+            "correct": 8,
+            "total": 10
+          }
+        }
+      },
+      {
+        "id": "sample-assess-27",
+        "createdAt": "2026-11-10T15:00:00.000Z",
+        "updatedAt": "2026-11-10T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-sofia",
+        "templateId": "tpl-fluency",
+        "category": "fluency",
+        "date": "2026-11-10",
+        "assessmentType": "Benchmark - Fall",
+        "values": {
+          "expression": 2,
+          "phrasing": 2,
+          "prosody": 2
+        },
+        "fluency": {
+          "passage": "How Bridges Stand",
+          "passageLevel": "Grade 4",
+          "seconds": 60,
+          "wordsAttempted": 104,
+          "errors": 5,
+          "wcpm": 99,
+          "accuracy": 95.2
+        }
+      },
+      {
+        "id": "sample-assess-28",
+        "createdAt": "2026-12-15T15:00:00.000Z",
+        "updatedAt": "2026-12-15T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-sofia",
+        "templateId": "tpl-fluency",
+        "category": "fluency",
+        "date": "2026-12-15",
+        "assessmentType": "Progress monitoring",
+        "values": {
+          "expression": 3,
+          "phrasing": 3,
+          "prosody": 3
+        },
+        "fluency": {
+          "passage": "The Lighthouse Keeper",
+          "passageLevel": "Grade 4",
+          "seconds": 60,
+          "wordsAttempted": 112,
+          "errors": 3,
+          "wcpm": 109,
+          "accuracy": 97.3
+        }
+      },
+      {
+        "id": "sample-assess-160",
+        "createdAt": "2026-12-03T15:00:00.000Z",
+        "updatedAt": "2026-12-03T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "templateId": "tpl-fluency",
+        "category": "fluency",
+        "date": "2026-12-03",
+        "assessmentType": "Progress monitoring",
+        "values": {},
+        "notes": "Fictional sample. Word-by-word on longer sentences.",
+        "fluency": {
+          "passage": "Beavers: Builders of the Pond",
+          "passageLevel": "Grade 3",
+          "seconds": 60,
+          "wordsAttempted": 72,
+          "errors": 5,
+          "wcpm": 67,
+          "accuracy": 93.1,
+          "details": {
+            "passageId": "flp-3-02",
+            "passageTitle": "Beavers: Builders of the Pond",
+            "passageGrade": "3",
+            "passageDifficulty": "intermediate",
+            "passageWordCount": 206,
+            "passageBuiltIn": true,
+            "contentVersion": 1,
+            "passageText": "Few animals change the land around them as much as the beaver does. With strong orange front teeth that never stop growing, a beaver can chew through a small tree in a single night. It uses the branches and logs to build dams across streams.\n\nWhy would an animal block a stream? A dam slows the moving water and turns it into a calm, deep pond. Beavers feel safest in deep water, where they can swim away from foxes, wolves, and other hunters. Beavers are clumsy on land, but in the water they are powerful swimmers. Their wide, flat tails work like rudders, and their back feet are webbed like a duck's.\n\nIn the middle of the pond, a beaver family builds a lodge out of sticks and mud. From the outside, a lodge looks like a messy pile of branches. Inside, it has a dry room above the water line where the family sleeps and raises its young. The doorways are underwater, so most visitors can't get in.\n\nA beaver pond helps many other creatures too. Frogs, ducks, fish, and dragonflies all find homes in the still water. Scientists sometimes call beavers \"ecosystem engineers\" because their work shapes a whole community of plants and animals.",
+            "purpose": "progress-monitoring",
+            "plannedSeconds": 60,
+            "elapsedSeconds": 60,
+            "lastWordIndex": 71,
+            "marks": [
+              {
+                "wordIndex": 8,
+                "type": "substitution"
+              },
+              {
+                "wordIndex": 19,
+                "type": "hesitation"
+              },
+              {
+                "wordIndex": 33,
+                "type": "omission"
+              },
+              {
+                "wordIndex": 47,
+                "type": "mispronunciation"
+              },
+              {
+                "wordIndex": 60,
+                "type": "substitution"
+              },
+              {
+                "wordIndex": 25,
+                "type": "substitution",
+                "selfCorrected": true
+              }
+            ],
+            "rules": {
+              "name": "Default rules",
+              "counted": {
+                "substitution": true,
+                "omission": true,
+                "mispronunciation": true,
+                "hesitation": true,
+                "teacher-supplied": true,
+                "insertion": false,
+                "repetition": false
+              },
+              "countSelfCorrections": false
+            },
+            "score": {
+              "totalWords": 206,
+              "wordsAttempted": 72,
+              "countedErrors": 5,
+              "uncountedMarks": 0,
+              "selfCorrections": 1,
+              "wordsCorrect": 67,
+              "elapsedSeconds": 60,
+              "wcpm": 67,
+              "accuracy": 93.1,
+              "byType": {
+                "substitution": 2,
+                "omission": 1,
+                "insertion": 0,
+                "mispronunciation": 1,
+                "hesitation": 1,
+                "repetition": 0,
+                "teacher-supplied": 0
+              },
+              "ignoredMarks": 0,
+              "finishedPassage": false,
+              "warnings": []
+            }
+          }
+        }
+      },
+      {
+        "id": "sample-assess-161",
+        "createdAt": "2026-12-20T15:00:00.000Z",
+        "updatedAt": "2026-12-20T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "templateId": "tpl-fluency",
+        "category": "fluency",
+        "date": "2026-12-20",
+        "assessmentType": "Progress monitoring",
+        "values": {},
+        "notes": "Fictional sample. Better phrasing; two self-corrections.",
+        "fluency": {
+          "passage": "Pickles Comes Home for the Weekend",
+          "passageLevel": "Grade 3",
+          "seconds": 60,
+          "wordsAttempted": 82,
+          "errors": 3,
+          "wcpm": 79,
+          "accuracy": 96.3,
+          "details": {
+            "passageId": "flp-3-09",
+            "passageTitle": "Pickles Comes Home for the Weekend",
+            "passageGrade": "3",
+            "passageDifficulty": "beginning",
+            "passageWordCount": 183,
+            "passageBuiltIn": true,
+            "contentVersion": 1,
+            "passageText": "Kenji had waited all year for his turn. On Friday, Mr. Hassan handed him a wire cage with a sleepy brown hamster curled up in the corner. \"Pickles is yours until Monday,\" he said. \"Fresh water, a scoop of food each morning, and no surprises, please.\"\n\nAt home, Kenji set the cage on his dresser and read the care sheet three times. Pickles mostly slept. Kenji was disappointed. He had hoped for more excitement.\n\nThat night, he woke up to a strange squeaking noise. Kenji switched on his lamp. Pickles was running on his wheel as if he were in a race. Kenji remembered that hamsters are nocturnal, which means they sleep during the day and stay busy at night.\n\nOn Saturday, Kenji built a maze out of cardboard tubes and an old shoebox. He tucked a sunflower seed at the end of each path. Pickles sniffed his way through every tunnel until he found all the seeds.\n\nOn Monday morning, Kenji gave the cage back to Mr. Hassan. \"No surprises?\" his teacher asked.\n\n\"Just one,\" Kenji said. \"Pickles is a night owl.\"",
+            "purpose": "progress-monitoring",
+            "plannedSeconds": 60,
+            "elapsedSeconds": 60,
+            "lastWordIndex": 81,
+            "marks": [
+              {
+                "wordIndex": 12,
+                "type": "substitution"
+              },
+              {
+                "wordIndex": 40,
+                "type": "mispronunciation"
+              },
+              {
+                "wordIndex": 66,
+                "type": "teacher-supplied"
+              },
+              {
+                "wordIndex": 28,
+                "type": "substitution",
+                "selfCorrected": true
+              },
+              {
+                "wordIndex": 52,
+                "type": "substitution",
+                "selfCorrected": true
+              }
+            ],
+            "rules": {
+              "name": "Default rules",
+              "counted": {
+                "substitution": true,
+                "omission": true,
+                "mispronunciation": true,
+                "hesitation": true,
+                "teacher-supplied": true,
+                "insertion": false,
+                "repetition": false
+              },
+              "countSelfCorrections": false
+            },
+            "score": {
+              "totalWords": 183,
+              "wordsAttempted": 82,
+              "countedErrors": 3,
+              "uncountedMarks": 0,
+              "selfCorrections": 2,
+              "wordsCorrect": 79,
+              "elapsedSeconds": 60,
+              "wcpm": 79,
+              "accuracy": 96.3,
+              "byType": {
+                "substitution": 1,
+                "omission": 0,
+                "insertion": 0,
+                "mispronunciation": 1,
+                "hesitation": 0,
+                "repetition": 0,
+                "teacher-supplied": 1
+              },
+              "ignoredMarks": 0,
+              "finishedPassage": false,
+              "warnings": []
+            }
+          }
+        }
+      }
+    ],
+    "skillRecords": [
+      {
+        "id": "sample-skill-29",
+        "studentId": "sample-student-lena",
+        "skillId": "sk-alphabet-1",
+        "status": "developing",
+        "date": "2026-10-22",
+        "createdAt": "2026-10-22T15:00:00.000Z",
+        "updatedAt": "2026-10-22T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-30",
+        "studentId": "sample-student-lena",
+        "skillId": "sk-alphabet-1",
+        "status": "mastered",
+        "date": "2026-12-04",
+        "note": "All uppercase letters named quickly.",
+        "createdAt": "2026-12-04T15:00:00.000Z",
+        "updatedAt": "2026-12-04T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-31",
+        "studentId": "sample-student-lena",
+        "skillId": "sk-alphabet-2",
+        "status": "introduced",
+        "date": "2026-10-22",
+        "createdAt": "2026-10-22T15:00:00.000Z",
+        "updatedAt": "2026-10-22T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-32",
+        "studentId": "sample-student-lena",
+        "skillId": "sk-alphabet-2",
+        "status": "developing",
+        "date": "2026-11-19",
+        "createdAt": "2026-11-19T15:00:00.000Z",
+        "updatedAt": "2026-11-19T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-33",
+        "studentId": "sample-student-lena",
+        "skillId": "sk-alphabet-2",
+        "status": "practicing",
+        "date": "2026-12-17",
+        "createdAt": "2026-12-17T15:00:00.000Z",
+        "updatedAt": "2026-12-17T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-34",
+        "studentId": "sample-student-lena",
+        "skillId": "sk-letter-sounds-1",
+        "status": "developing",
+        "date": "2026-10-22",
+        "createdAt": "2026-10-22T15:00:00.000Z",
+        "updatedAt": "2026-10-22T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-35",
+        "studentId": "sample-student-lena",
+        "skillId": "sk-letter-sounds-1",
+        "status": "practicing",
+        "date": "2026-12-17",
+        "createdAt": "2026-12-17T15:00:00.000Z",
+        "updatedAt": "2026-12-17T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-36",
+        "studentId": "sample-student-lena",
+        "skillId": "sk-letter-sounds-2",
+        "status": "introduced",
+        "date": "2026-11-14",
+        "createdAt": "2026-11-14T15:00:00.000Z",
+        "updatedAt": "2026-11-14T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-37",
+        "studentId": "sample-student-lena",
+        "skillId": "sk-letter-sounds-2",
+        "status": "developing",
+        "date": "2026-12-14",
+        "createdAt": "2026-12-14T15:00:00.000Z",
+        "updatedAt": "2026-12-14T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-38",
+        "studentId": "sample-student-lena",
+        "skillId": "sk-phonemic-1",
+        "status": "practicing",
+        "date": "2026-10-25",
+        "createdAt": "2026-10-25T15:00:00.000Z",
+        "updatedAt": "2026-10-25T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-39",
+        "studentId": "sample-student-lena",
+        "skillId": "sk-phonemic-1",
+        "status": "mastered",
+        "date": "2026-11-29",
+        "createdAt": "2026-11-29T15:00:00.000Z",
+        "updatedAt": "2026-11-29T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-40",
+        "studentId": "sample-student-lena",
+        "skillId": "sk-phonemic-3",
+        "status": "introduced",
+        "date": "2026-11-04",
+        "createdAt": "2026-11-04T15:00:00.000Z",
+        "updatedAt": "2026-11-04T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-41",
+        "studentId": "sample-student-lena",
+        "skillId": "sk-phonemic-3",
+        "status": "practicing",
+        "date": "2026-12-17",
+        "note": "Isolates initial sounds with picture cards.",
+        "createdAt": "2026-12-17T15:00:00.000Z",
+        "updatedAt": "2026-12-17T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-42",
+        "studentId": "sample-student-lena",
+        "skillId": "sk-phonemic-4",
+        "status": "introduced",
+        "date": "2026-12-10",
+        "createdAt": "2026-12-10T15:00:00.000Z",
+        "updatedAt": "2026-12-10T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-43",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-letter-sounds-1",
+        "status": "mastered",
+        "date": "2026-10-25",
+        "createdAt": "2026-10-25T15:00:00.000Z",
+        "updatedAt": "2026-10-25T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-44",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-letter-sounds-2",
+        "status": "developing",
+        "date": "2026-10-25",
+        "createdAt": "2026-10-25T15:00:00.000Z",
+        "updatedAt": "2026-10-25T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-45",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-letter-sounds-2",
+        "status": "practicing",
+        "date": "2026-12-12",
+        "createdAt": "2026-12-12T15:00:00.000Z",
+        "updatedAt": "2026-12-12T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-46",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-short-vowels-1",
+        "status": "practicing",
+        "date": "2026-10-25",
+        "createdAt": "2026-10-25T15:00:00.000Z",
+        "updatedAt": "2026-10-25T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-47",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-short-vowels-1",
+        "status": "mastered",
+        "date": "2026-11-24",
+        "createdAt": "2026-11-24T15:00:00.000Z",
+        "updatedAt": "2026-11-24T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-48",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-short-vowels-2",
+        "status": "developing",
+        "date": "2026-10-25",
+        "createdAt": "2026-10-25T15:00:00.000Z",
+        "updatedAt": "2026-10-25T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-49",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-short-vowels-2",
+        "status": "practicing",
+        "date": "2026-12-12",
+        "note": "Still slows on short e in CVC words.",
+        "createdAt": "2026-12-12T15:00:00.000Z",
+        "updatedAt": "2026-12-12T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-50",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-short-vowels-3",
+        "status": "developing",
+        "date": "2026-10-25",
+        "createdAt": "2026-10-25T15:00:00.000Z",
+        "updatedAt": "2026-10-25T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-51",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-short-vowels-3",
+        "status": "needs-review",
+        "date": "2026-11-28",
+        "note": "Confusing short i with short e.",
+        "createdAt": "2026-11-28T15:00:00.000Z",
+        "updatedAt": "2026-11-28T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-52",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-short-vowels-3",
+        "status": "practicing",
+        "date": "2026-12-19",
+        "createdAt": "2026-12-19T15:00:00.000Z",
+        "updatedAt": "2026-12-19T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-53",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-short-vowels-4",
+        "status": "practicing",
+        "date": "2026-11-09",
+        "createdAt": "2026-11-09T15:00:00.000Z",
+        "updatedAt": "2026-11-09T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-54",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-short-vowels-4",
+        "status": "mastered",
+        "date": "2026-12-09",
+        "createdAt": "2026-12-09T15:00:00.000Z",
+        "updatedAt": "2026-12-09T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-55",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-short-vowels-6",
+        "status": "developing",
+        "date": "2026-10-25",
+        "createdAt": "2026-10-25T15:00:00.000Z",
+        "updatedAt": "2026-10-25T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-56",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-short-vowels-6",
+        "status": "practicing",
+        "date": "2026-12-12",
+        "createdAt": "2026-12-12T15:00:00.000Z",
+        "updatedAt": "2026-12-12T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-57",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-blends-1",
+        "status": "introduced",
+        "date": "2026-11-26",
+        "createdAt": "2026-11-26T15:00:00.000Z",
+        "updatedAt": "2026-11-26T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-58",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-blends-1",
+        "status": "developing",
+        "date": "2026-12-15",
+        "createdAt": "2026-12-15T15:00:00.000Z",
+        "updatedAt": "2026-12-15T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-59",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-digraphs-1",
+        "status": "introduced",
+        "date": "2026-11-14",
+        "createdAt": "2026-11-14T15:00:00.000Z",
+        "updatedAt": "2026-11-14T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-60",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-digraphs-1",
+        "status": "developing",
+        "date": "2026-12-12",
+        "createdAt": "2026-12-12T15:00:00.000Z",
+        "updatedAt": "2026-12-12T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-61",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-blending-2",
+        "status": "practicing",
+        "date": "2026-10-25",
+        "createdAt": "2026-10-25T15:00:00.000Z",
+        "updatedAt": "2026-10-25T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-62",
+        "studentId": "sample-student-marcus",
+        "skillId": "sk-blending-2",
+        "status": "mastered",
+        "date": "2026-12-04",
+        "createdAt": "2026-12-04T15:00:00.000Z",
+        "updatedAt": "2026-12-04T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-63",
+        "studentId": "sample-student-priya",
+        "skillId": "sk-vowel-teams-1",
+        "status": "mastered",
+        "date": "2026-10-27",
+        "createdAt": "2026-10-27T15:00:00.000Z",
+        "updatedAt": "2026-10-27T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-64",
+        "studentId": "sample-student-priya",
+        "skillId": "sk-vowel-teams-2",
+        "status": "mastered",
+        "date": "2026-10-27",
+        "createdAt": "2026-10-27T15:00:00.000Z",
+        "updatedAt": "2026-10-27T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-65",
+        "studentId": "sample-student-priya",
+        "skillId": "sk-r-controlled-3",
+        "status": "practicing",
+        "date": "2026-11-14",
+        "createdAt": "2026-11-14T15:00:00.000Z",
+        "updatedAt": "2026-11-14T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-66",
+        "studentId": "sample-student-priya",
+        "skillId": "sk-r-controlled-3",
+        "status": "mastered",
+        "date": "2026-12-14",
+        "createdAt": "2026-12-14T15:00:00.000Z",
+        "updatedAt": "2026-12-14T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-67",
+        "studentId": "sample-student-priya",
+        "skillId": "sk-decoding-2",
+        "status": "mastered",
+        "date": "2026-11-24",
+        "createdAt": "2026-11-24T15:00:00.000Z",
+        "updatedAt": "2026-11-24T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-68",
+        "studentId": "sample-student-theo",
+        "skillId": "sk-vowel-teams-1",
+        "status": "practicing",
+        "date": "2026-10-23",
+        "createdAt": "2026-10-23T15:00:00.000Z",
+        "updatedAt": "2026-10-23T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-69",
+        "studentId": "sample-student-theo",
+        "skillId": "sk-vowel-teams-1",
+        "status": "mastered",
+        "date": "2026-11-24",
+        "createdAt": "2026-11-24T15:00:00.000Z",
+        "updatedAt": "2026-11-24T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-70",
+        "studentId": "sample-student-theo",
+        "skillId": "sk-vowel-teams-3",
+        "status": "developing",
+        "date": "2026-10-23",
+        "createdAt": "2026-10-23T15:00:00.000Z",
+        "updatedAt": "2026-10-23T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-71",
+        "studentId": "sample-student-theo",
+        "skillId": "sk-vowel-teams-3",
+        "status": "practicing",
+        "date": "2026-11-24",
+        "createdAt": "2026-11-24T15:00:00.000Z",
+        "updatedAt": "2026-11-24T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-72",
+        "studentId": "sample-student-theo",
+        "skillId": "sk-vowel-teams-4",
+        "status": "developing",
+        "date": "2026-11-04",
+        "createdAt": "2026-11-04T15:00:00.000Z",
+        "updatedAt": "2026-11-04T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-73",
+        "studentId": "sample-student-theo",
+        "skillId": "sk-vowel-teams-4",
+        "status": "needs-review",
+        "date": "2026-12-02",
+        "note": "Reads \"igh\" words inconsistently in connected text.",
+        "createdAt": "2026-12-02T15:00:00.000Z",
+        "updatedAt": "2026-12-02T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-74",
+        "studentId": "sample-student-theo",
+        "skillId": "sk-vowel-teams-8",
+        "status": "introduced",
+        "date": "2026-11-14",
+        "createdAt": "2026-11-14T15:00:00.000Z",
+        "updatedAt": "2026-11-14T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-75",
+        "studentId": "sample-student-theo",
+        "skillId": "sk-vowel-teams-8",
+        "status": "developing",
+        "date": "2026-12-09",
+        "createdAt": "2026-12-09T15:00:00.000Z",
+        "updatedAt": "2026-12-09T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-76",
+        "studentId": "sample-student-theo",
+        "skillId": "sk-syllables-4",
+        "status": "introduced",
+        "date": "2026-11-19",
+        "createdAt": "2026-11-19T15:00:00.000Z",
+        "updatedAt": "2026-11-19T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-77",
+        "studentId": "sample-student-theo",
+        "skillId": "sk-syllables-4",
+        "status": "developing",
+        "date": "2026-12-12",
+        "createdAt": "2026-12-12T15:00:00.000Z",
+        "updatedAt": "2026-12-12T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-78",
+        "studentId": "sample-student-theo",
+        "skillId": "sk-word-recognition-3",
+        "status": "developing",
+        "date": "2026-10-23",
+        "createdAt": "2026-10-23T15:00:00.000Z",
+        "updatedAt": "2026-10-23T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-79",
+        "studentId": "sample-student-theo",
+        "skillId": "sk-word-recognition-3",
+        "status": "practicing",
+        "date": "2026-12-16",
+        "createdAt": "2026-12-16T15:00:00.000Z",
+        "updatedAt": "2026-12-16T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-80",
+        "studentId": "sample-student-sofia",
+        "skillId": "sk-syllables-1",
+        "status": "mastered",
+        "date": "2026-11-09",
+        "createdAt": "2026-11-09T15:00:00.000Z",
+        "updatedAt": "2026-11-09T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-81",
+        "studentId": "sample-student-sofia",
+        "skillId": "sk-syllables-2",
+        "status": "mastered",
+        "date": "2026-11-09",
+        "createdAt": "2026-11-09T15:00:00.000Z",
+        "updatedAt": "2026-11-09T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-82",
+        "studentId": "sample-student-sofia",
+        "skillId": "sk-syllables-7",
+        "status": "developing",
+        "date": "2026-11-09",
+        "createdAt": "2026-11-09T15:00:00.000Z",
+        "updatedAt": "2026-11-09T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-83",
+        "studentId": "sample-student-sofia",
+        "skillId": "sk-syllables-7",
+        "status": "practicing",
+        "date": "2026-12-14",
+        "createdAt": "2026-12-14T15:00:00.000Z",
+        "updatedAt": "2026-12-14T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-84",
+        "studentId": "sample-student-sofia",
+        "skillId": "sk-decoding-3",
+        "status": "developing",
+        "date": "2026-11-24",
+        "createdAt": "2026-11-24T15:00:00.000Z",
+        "updatedAt": "2026-11-24T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-85",
+        "studentId": "sample-student-sofia",
+        "skillId": "sk-decoding-3",
+        "status": "practicing",
+        "date": "2026-12-14",
+        "createdAt": "2026-12-14T15:00:00.000Z",
+        "updatedAt": "2026-12-14T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-86",
+        "studentId": "sample-student-sofia",
+        "skillId": "sk-decoding-4",
+        "status": "introduced",
+        "date": "2026-11-24",
+        "createdAt": "2026-11-24T15:00:00.000Z",
+        "updatedAt": "2026-11-24T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-skill-87",
+        "studentId": "sample-student-sofia",
+        "skillId": "sk-decoding-4",
+        "status": "developing",
+        "date": "2026-12-14",
+        "createdAt": "2026-12-14T15:00:00.000Z",
+        "updatedAt": "2026-12-14T15:00:00.000Z",
+        "isSample": true
+      }
+    ],
+    "plans": [
+      {
+        "id": "sample-plan-marcus",
+        "studentId": "sample-student-marcus",
+        "title": "Short vowel decoding and fluency",
+        "startDate": "2026-10-27",
+        "reviewDate": "2027-01-05",
+        "targetSkill": "Short vowels",
+        "baselineSummary": "30 words attempted, 21 correct per minute (Fall benchmark passage). Short vowels 5/15.",
+        "strategy": "Explicit phonics instruction with sound boxes, word building and decodable text rereading.",
+        "frequency": "4 times per week",
+        "duration": "30 minutes per session, 10 weeks",
+        "monitoringMethod": "Weekly one-minute oral reading on grade 1 passages; short vowel word list every 2 weeks.",
+        "notes": "Fictional sample plan.",
+        "status": "active",
+        "goals": [
+          {
+            "id": "sample-goal-m1",
+            "description": "Read grade 1 passages at an increased rate with accuracy",
+            "measure": "Words correct per minute",
+            "baseline": 21,
+            "target": 45,
+            "targetDate": "2027-01-23",
+            "status": "in-progress",
+            "progress": [
+              {
+                "id": "sample-gp-1",
+                "date": "2026-11-12",
+                "value": 26
+              },
+              {
+                "id": "sample-gp-2",
+                "date": "2026-11-26",
+                "value": 31
+              },
+              {
+                "id": "sample-gp-3",
+                "date": "2026-12-10",
+                "value": 35
+              },
+              {
+                "id": "sample-gp-4",
+                "date": "2026-12-22",
+                "value": 41,
+                "note": "Self-corrected two errors."
+              }
+            ]
+          },
+          {
+            "id": "sample-goal-m2",
+            "description": "Decode short vowel CVC words",
+            "measure": "Words correct out of 15",
+            "baseline": 5,
+            "target": 14,
+            "targetDate": "2027-01-13",
+            "status": "in-progress",
+            "progress": [
+              {
+                "id": "sample-gp-5",
+                "date": "2026-12-12",
+                "value": 11
+              }
+            ]
+          }
+        ],
+        "createdAt": "2026-10-27T15:00:00.000Z",
+        "updatedAt": "2026-10-27T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-plan-theo",
+        "studentId": "sample-student-theo",
+        "title": "Fluency and phrasing",
+        "startDate": "2026-10-25",
+        "reviewDate": "2026-12-20",
+        "targetSkill": "Fluency",
+        "baselineSummary": "59 WCPM, 89% accuracy on grade 3 passage. Word-by-word reading.",
+        "strategy": "Repeated reading with modeling, phrase-cued text and partner reading.",
+        "frequency": "3 times per week",
+        "duration": "20 minutes per session",
+        "monitoringMethod": "Biweekly one-minute oral reading on unpracticed grade 3 passages.",
+        "status": "active",
+        "goals": [
+          {
+            "id": "sample-goal-t1",
+            "description": "Increase words correct per minute on unpracticed grade 3 passages",
+            "measure": "WCPM",
+            "baseline": 59,
+            "target": 85,
+            "targetDate": "2027-02-07",
+            "status": "in-progress",
+            "progress": [
+              {
+                "id": "sample-gp-6",
+                "date": "2026-11-06",
+                "value": 64
+              },
+              {
+                "id": "sample-gp-7",
+                "date": "2026-11-20",
+                "value": 66
+              },
+              {
+                "id": "sample-gp-8",
+                "date": "2026-12-04",
+                "value": 71
+              },
+              {
+                "id": "sample-gp-9",
+                "date": "2026-12-16",
+                "value": 77
+              }
+            ]
+          },
+          {
+            "id": "sample-goal-t2",
+            "description": "Read vowel team words accurately in isolation",
+            "measure": "Words correct out of 20",
+            "baseline": 9,
+            "target": 18,
+            "status": "in-progress",
+            "progress": []
+          }
+        ],
+        "createdAt": "2026-10-25T15:00:00.000Z",
+        "updatedAt": "2026-10-25T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-plan-priya",
+        "studentId": "sample-student-priya",
+        "title": "Inferential comprehension",
+        "startDate": "2026-10-30",
+        "reviewDate": "2027-01-13",
+        "targetSkill": "Making inferences",
+        "baselineSummary": "Inference rated Beginning; 5/10 comprehension questions correct.",
+        "strategy": "Think-alouds, question-answer relationships and text evidence sentence frames.",
+        "frequency": "2 times per week",
+        "duration": "25 minutes per session",
+        "monitoringMethod": "Comprehension check every 3-4 weeks using a 10-question set.",
+        "status": "active",
+        "goals": [
+          {
+            "id": "sample-goal-p1",
+            "description": "Answer comprehension questions correctly, including inferential questions",
+            "measure": "Questions correct out of 10",
+            "baseline": 5,
+            "target": 8,
+            "targetDate": "2027-01-18",
+            "status": "met",
+            "progress": [
+              {
+                "id": "sample-gp-10",
+                "date": "2026-11-24",
+                "value": 7
+              },
+              {
+                "id": "sample-gp-11",
+                "date": "2026-12-19",
+                "value": 8
+              }
+            ]
+          }
+        ],
+        "createdAt": "2026-10-30T15:00:00.000Z",
+        "updatedAt": "2026-10-30T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-plan-lena",
+        "studentId": "sample-student-lena",
+        "title": "Letter-sound correspondence",
+        "startDate": "2026-10-25",
+        "reviewDate": "2027-01-08",
+        "targetSkill": "Letter sounds",
+        "baselineSummary": "Letter sounds 9/26.",
+        "strategy": "Multisensory letter-sound practice and picture sorts.",
+        "frequency": "Daily",
+        "duration": "15 minutes",
+        "monitoringMethod": "Letter-sound check every 4 weeks.",
+        "status": "active",
+        "goals": [
+          {
+            "id": "sample-goal-l1",
+            "description": "Produce letter sounds for all 26 letters",
+            "measure": "Letter sounds out of 26",
+            "baseline": 9,
+            "target": 26,
+            "targetDate": "2027-02-02",
+            "status": "in-progress",
+            "progress": [
+              {
+                "id": "sample-gp-12",
+                "date": "2026-11-19",
+                "value": 14
+              },
+              {
+                "id": "sample-gp-13",
+                "date": "2026-12-17",
+                "value": 19
+              }
+            ]
+          }
+        ],
+        "createdAt": "2026-10-25T15:00:00.000Z",
+        "updatedAt": "2026-10-25T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-plan-sofia",
+        "studentId": "sample-student-sofia",
+        "title": "Multisyllabic word strategies",
+        "startDate": "2027-01-07",
+        "reviewDate": "2027-02-22",
+        "targetSkill": "Multisyllabic decoding",
+        "baselineSummary": "Multisyllabic decoding 14/20 (most recent).",
+        "strategy": "Syllable division routines and morphology (prefix / suffix) work.",
+        "frequency": "2 times per week",
+        "duration": "20 minutes",
+        "monitoringMethod": "Multisyllabic word list every 3 weeks.",
+        "status": "planned",
+        "goals": [
+          {
+            "id": "sample-goal-s1",
+            "description": "Decode multisyllabic words accurately",
+            "measure": "Words correct out of 20",
+            "baseline": 14,
+            "target": 18,
+            "status": "in-progress",
+            "progress": []
+          }
+        ],
+        "createdAt": "2026-12-21T15:00:00.000Z",
+        "updatedAt": "2026-12-21T15:00:00.000Z",
+        "isSample": true
+      }
+    ],
+    "sessions": [
+      {
+        "id": "sample-session-88",
+        "createdAt": "2026-10-28T16:28:00.000Z",
+        "updatedAt": "2026-10-28T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-10-28",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Short vowels",
+        "activity": "Sound boxes with CVC words",
+        "strategy": "Explicit phonics instruction",
+        "performance": "Needed some support",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-89",
+        "createdAt": "2026-10-26T16:29:00.000Z",
+        "updatedAt": "2026-10-26T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-10-26",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Consonant blends",
+        "activity": "Blend sort and decodable reader",
+        "strategy": "Guided practice",
+        "performance": "Needed significant support",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-90",
+        "createdAt": "2026-11-04T16:30:00.000Z",
+        "updatedAt": "2026-11-04T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-11-04",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Repeated reading of decodable text",
+        "strategy": "Repeated reading",
+        "performance": "Needed some support",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-91",
+        "createdAt": "2026-11-02T16:31:00.000Z",
+        "updatedAt": "2026-11-02T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-11-02",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Short vowels",
+        "activity": "Word building with letter tiles",
+        "strategy": "Word chains",
+        "performance": "Needed significant support",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-92",
+        "createdAt": "2026-11-11T16:32:00.000Z",
+        "updatedAt": "2026-11-11T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-11-11",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Consonant blends",
+        "activity": "Blend sort and decodable reader",
+        "strategy": "Guided practice",
+        "performance": "Needed some support",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-93",
+        "createdAt": "2026-11-09T16:33:00.000Z",
+        "updatedAt": "2026-11-09T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-11-09",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Short vowels",
+        "activity": "Sound boxes with CVC words",
+        "strategy": "Explicit phonics instruction",
+        "performance": "Needed significant support",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-94",
+        "createdAt": "2026-11-18T16:34:00.000Z",
+        "updatedAt": "2026-11-18T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-11-18",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Short vowels",
+        "activity": "Word building with letter tiles",
+        "strategy": "Word chains",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-95",
+        "createdAt": "2026-11-16T16:35:00.000Z",
+        "updatedAt": "2026-11-16T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-11-16",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Repeated reading of decodable text",
+        "strategy": "Repeated reading",
+        "performance": "Needed some support",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-96",
+        "createdAt": "2026-11-25T16:36:00.000Z",
+        "updatedAt": "2026-11-25T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-11-25",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Short vowels",
+        "activity": "Sound boxes with CVC words",
+        "strategy": "Explicit phonics instruction",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-marcus",
+        "notes": "Mixed up short e and short i in word chains.",
+        "nextSteps": "Add mouth-position cue cards for e / i."
+      },
+      {
+        "id": "sample-session-97",
+        "createdAt": "2026-11-23T16:37:00.000Z",
+        "updatedAt": "2026-11-23T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-11-23",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Consonant blends",
+        "activity": "Blend sort and decodable reader",
+        "strategy": "Guided practice",
+        "performance": "Needed some support",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-98",
+        "createdAt": "2026-12-02T16:38:00.000Z",
+        "updatedAt": "2026-12-02T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-12-02",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Repeated reading of decodable text",
+        "strategy": "Repeated reading",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-99",
+        "createdAt": "2026-11-30T16:39:00.000Z",
+        "updatedAt": "2026-11-30T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-11-30",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Short vowels",
+        "activity": "Word building with letter tiles",
+        "strategy": "Word chains",
+        "performance": "Needed some support",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-100",
+        "createdAt": "2026-12-09T16:40:00.000Z",
+        "updatedAt": "2026-12-09T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-12-09",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Consonant blends",
+        "activity": "Blend sort and decodable reader",
+        "strategy": "Guided practice",
+        "performance": "Independent",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-101",
+        "createdAt": "2026-12-07T16:41:00.000Z",
+        "updatedAt": "2026-12-07T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-12-07",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Short vowels",
+        "activity": "Sound boxes with CVC words",
+        "strategy": "Explicit phonics instruction",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-102",
+        "createdAt": "2026-12-16T16:42:00.000Z",
+        "updatedAt": "2026-12-16T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-12-16",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Short vowels",
+        "activity": "Word building with letter tiles",
+        "strategy": "Word chains",
+        "performance": "Independent",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-103",
+        "createdAt": "2026-12-14T16:43:00.000Z",
+        "updatedAt": "2026-12-14T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-12-14",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Repeated reading of decodable text",
+        "strategy": "Repeated reading",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-104",
+        "createdAt": "2026-12-23T16:44:00.000Z",
+        "updatedAt": "2026-12-23T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-12-23",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Short vowels",
+        "activity": "Sound boxes with CVC words",
+        "strategy": "Explicit phonics instruction",
+        "performance": "Independent",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-105",
+        "createdAt": "2026-12-21T16:45:00.000Z",
+        "updatedAt": "2026-12-21T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-12-21",
+        "startTime": "10:00",
+        "durationMinutes": 30,
+        "skill": "Consonant blends",
+        "activity": "Blend sort and decodable reader",
+        "strategy": "Guided practice",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-marcus"
+      },
+      {
+        "id": "sample-session-106",
+        "createdAt": "2026-10-26T16:46:00.000Z",
+        "updatedAt": "2026-10-26T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "date": "2026-10-26",
+        "startTime": "13:30",
+        "durationMinutes": 20,
+        "skill": "Vowel teams",
+        "activity": "Vowel team word sort and sentence reading",
+        "strategy": "Explicit phonics instruction",
+        "performance": "Needed some support",
+        "planId": "sample-plan-theo"
+      },
+      {
+        "id": "sample-session-107",
+        "createdAt": "2026-11-02T16:47:00.000Z",
+        "updatedAt": "2026-11-02T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "date": "2026-11-02",
+        "startTime": "13:30",
+        "durationMinutes": 20,
+        "skill": "Fluency",
+        "activity": "Repeated reading with phrase-cued text",
+        "strategy": "Repeated reading",
+        "performance": "Needed some support",
+        "planId": "sample-plan-theo"
+      },
+      {
+        "id": "sample-session-108",
+        "createdAt": "2026-11-09T16:48:00.000Z",
+        "updatedAt": "2026-11-09T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "date": "2026-11-09",
+        "startTime": "13:30",
+        "durationMinutes": 20,
+        "skill": "Vowel teams",
+        "activity": "Vowel team word sort and sentence reading",
+        "strategy": "Explicit phonics instruction",
+        "performance": "Needed some support",
+        "planId": "sample-plan-theo"
+      },
+      {
+        "id": "sample-session-109",
+        "createdAt": "2026-11-16T16:49:00.000Z",
+        "updatedAt": "2026-11-16T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "date": "2026-11-16",
+        "startTime": "13:30",
+        "durationMinutes": 20,
+        "skill": "Fluency",
+        "activity": "Repeated reading with phrase-cued text",
+        "strategy": "Repeated reading",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-theo"
+      },
+      {
+        "id": "sample-session-110",
+        "createdAt": "2026-11-23T16:50:00.000Z",
+        "updatedAt": "2026-11-23T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "date": "2026-11-23",
+        "startTime": "13:30",
+        "durationMinutes": 20,
+        "skill": "Vowel teams",
+        "activity": "Vowel team word sort and sentence reading",
+        "strategy": "Explicit phonics instruction",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-theo"
+      },
+      {
+        "id": "sample-session-111",
+        "createdAt": "2026-11-30T16:51:00.000Z",
+        "updatedAt": "2026-11-30T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "date": "2026-11-30",
+        "startTime": "13:30",
+        "durationMinutes": 20,
+        "skill": "Fluency",
+        "activity": "Repeated reading with phrase-cued text",
+        "strategy": "Repeated reading",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-theo"
+      },
+      {
+        "id": "sample-session-112",
+        "createdAt": "2026-12-07T16:52:00.000Z",
+        "updatedAt": "2026-12-07T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "date": "2026-12-07",
+        "startTime": "13:30",
+        "durationMinutes": 20,
+        "skill": "Vowel teams",
+        "activity": "Vowel team word sort and sentence reading",
+        "strategy": "Explicit phonics instruction",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-theo"
+      },
+      {
+        "id": "sample-session-113",
+        "createdAt": "2026-12-14T16:53:00.000Z",
+        "updatedAt": "2026-12-14T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "date": "2026-12-14",
+        "startTime": "13:30",
+        "durationMinutes": 20,
+        "skill": "Fluency",
+        "activity": "Repeated reading with phrase-cued text",
+        "strategy": "Repeated reading",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-theo"
+      },
+      {
+        "id": "sample-session-114",
+        "createdAt": "2026-12-21T16:54:00.000Z",
+        "updatedAt": "2026-12-21T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "date": "2026-12-21",
+        "startTime": "13:30",
+        "durationMinutes": 20,
+        "skill": "Vowel teams",
+        "activity": "Vowel team word sort and sentence reading",
+        "strategy": "Explicit phonics instruction",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-theo"
+      },
+      {
+        "id": "sample-session-115",
+        "createdAt": "2026-11-03T16:55:00.000Z",
+        "updatedAt": "2026-11-03T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "date": "2026-11-03",
+        "startTime": "11:00",
+        "durationMinutes": 25,
+        "skill": "Making inferences",
+        "activity": "Think-aloud with picture book",
+        "strategy": "Think-alouds",
+        "performance": "Needed some support",
+        "planId": "sample-plan-priya"
+      },
+      {
+        "id": "sample-session-116",
+        "createdAt": "2026-11-10T16:56:00.000Z",
+        "updatedAt": "2026-11-10T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "date": "2026-11-10",
+        "startTime": "11:00",
+        "durationMinutes": 25,
+        "skill": "Making inferences",
+        "activity": "Question-answer relationships with short text",
+        "strategy": "Think-alouds",
+        "performance": "Needed some support",
+        "planId": "sample-plan-priya"
+      },
+      {
+        "id": "sample-session-117",
+        "createdAt": "2026-11-17T16:57:00.000Z",
+        "updatedAt": "2026-11-17T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "date": "2026-11-17",
+        "startTime": "11:00",
+        "durationMinutes": 25,
+        "skill": "Making inferences",
+        "activity": "Think-aloud with picture book",
+        "strategy": "Think-alouds",
+        "performance": "Needed some support",
+        "planId": "sample-plan-priya"
+      },
+      {
+        "id": "sample-session-118",
+        "createdAt": "2026-11-24T16:58:00.000Z",
+        "updatedAt": "2026-11-24T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "date": "2026-11-24",
+        "startTime": "11:00",
+        "durationMinutes": 25,
+        "skill": "Making inferences",
+        "activity": "Question-answer relationships with short text",
+        "strategy": "Think-alouds",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-priya"
+      },
+      {
+        "id": "sample-session-119",
+        "createdAt": "2026-12-01T16:59:00.000Z",
+        "updatedAt": "2026-12-01T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "date": "2026-12-01",
+        "startTime": "11:00",
+        "durationMinutes": 25,
+        "skill": "Making inferences",
+        "activity": "Think-aloud with picture book",
+        "strategy": "Think-alouds",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-priya"
+      },
+      {
+        "id": "sample-session-120",
+        "createdAt": "2026-12-08T16:00:00.000Z",
+        "updatedAt": "2026-12-08T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "date": "2026-12-08",
+        "startTime": "11:00",
+        "durationMinutes": 25,
+        "skill": "Making inferences",
+        "activity": "Question-answer relationships with short text",
+        "strategy": "Think-alouds",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-priya"
+      },
+      {
+        "id": "sample-session-121",
+        "createdAt": "2026-12-15T16:01:00.000Z",
+        "updatedAt": "2026-12-15T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "date": "2026-12-15",
+        "startTime": "11:00",
+        "durationMinutes": 25,
+        "skill": "Making inferences",
+        "activity": "Think-aloud with picture book",
+        "strategy": "Think-alouds",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-priya"
+      },
+      {
+        "id": "sample-session-122",
+        "createdAt": "2026-12-22T16:02:00.000Z",
+        "updatedAt": "2026-12-22T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "date": "2026-12-22",
+        "startTime": "11:00",
+        "durationMinutes": 25,
+        "skill": "Making inferences",
+        "activity": "Question-answer relationships with short text",
+        "strategy": "Think-alouds",
+        "performance": "Mostly independent",
+        "planId": "sample-plan-priya"
+      },
+      {
+        "id": "sample-session-123",
+        "createdAt": "2026-11-01T16:03:00.000Z",
+        "updatedAt": "2026-11-01T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-lena",
+        "date": "2026-11-01",
+        "startTime": "09:15",
+        "durationMinutes": 25,
+        "skill": "Letter sounds",
+        "activity": "Letter-sound sort and mirror practice",
+        "strategy": "Multisensory practice",
+        "performance": "Needed some support",
+        "groupId": "sample-group-phonics",
+        "groupSessionId": "sample-gs-ph-7",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-124",
+        "createdAt": "2026-11-01T16:04:00.000Z",
+        "updatedAt": "2026-11-01T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-11-01",
+        "startTime": "09:15",
+        "durationMinutes": 25,
+        "skill": "Letter sounds",
+        "activity": "Letter-sound sort and mirror practice",
+        "strategy": "Multisensory practice",
+        "performance": "Mostly independent",
+        "groupId": "sample-group-phonics",
+        "groupSessionId": "sample-gs-ph-7",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-125",
+        "createdAt": "2026-11-08T16:05:00.000Z",
+        "updatedAt": "2026-11-08T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-lena",
+        "date": "2026-11-08",
+        "startTime": "09:15",
+        "durationMinutes": 25,
+        "skill": "Blending",
+        "activity": "Onset-rime blending game",
+        "strategy": "Multisensory practice",
+        "performance": "Needed some support",
+        "groupId": "sample-group-phonics",
+        "groupSessionId": "sample-gs-ph-6",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-126",
+        "createdAt": "2026-11-08T16:06:00.000Z",
+        "updatedAt": "2026-11-08T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-11-08",
+        "startTime": "09:15",
+        "durationMinutes": 25,
+        "skill": "Blending",
+        "activity": "Onset-rime blending game",
+        "strategy": "Multisensory practice",
+        "performance": "Mostly independent",
+        "groupId": "sample-group-phonics",
+        "groupSessionId": "sample-gs-ph-6",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-127",
+        "createdAt": "2026-11-15T16:07:00.000Z",
+        "updatedAt": "2026-11-15T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-lena",
+        "date": "2026-11-15",
+        "startTime": "09:15",
+        "durationMinutes": 25,
+        "skill": "Letter sounds",
+        "activity": "Letter-sound sort and mirror practice",
+        "strategy": "Multisensory practice",
+        "performance": "Needed some support",
+        "groupId": "sample-group-phonics",
+        "groupSessionId": "sample-gs-ph-5",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-128",
+        "createdAt": "2026-11-15T16:08:00.000Z",
+        "updatedAt": "2026-11-15T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-11-15",
+        "startTime": "09:15",
+        "durationMinutes": 25,
+        "skill": "Letter sounds",
+        "activity": "Letter-sound sort and mirror practice",
+        "strategy": "Multisensory practice",
+        "performance": "Mostly independent",
+        "groupId": "sample-group-phonics",
+        "groupSessionId": "sample-gs-ph-5",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-129",
+        "createdAt": "2026-11-22T16:09:00.000Z",
+        "updatedAt": "2026-11-22T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-lena",
+        "date": "2026-11-22",
+        "startTime": "09:15",
+        "durationMinutes": 25,
+        "skill": "Blending",
+        "activity": "Onset-rime blending game",
+        "strategy": "Multisensory practice",
+        "performance": "Needed some support",
+        "groupId": "sample-group-phonics",
+        "groupSessionId": "sample-gs-ph-4",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-130",
+        "createdAt": "2026-11-22T16:10:00.000Z",
+        "updatedAt": "2026-11-22T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-11-22",
+        "startTime": "09:15",
+        "durationMinutes": 25,
+        "skill": "Blending",
+        "activity": "Onset-rime blending game",
+        "strategy": "Multisensory practice",
+        "performance": "Mostly independent",
+        "groupId": "sample-group-phonics",
+        "groupSessionId": "sample-gs-ph-4",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-131",
+        "createdAt": "2026-11-29T16:11:00.000Z",
+        "updatedAt": "2026-11-29T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-lena",
+        "date": "2026-11-29",
+        "startTime": "09:15",
+        "durationMinutes": 25,
+        "skill": "Letter sounds",
+        "activity": "Letter-sound sort and mirror practice",
+        "strategy": "Multisensory practice",
+        "groupId": "sample-group-phonics",
+        "groupSessionId": "sample-gs-ph-3",
+        "attendance": "absent"
+      },
+      {
+        "id": "sample-session-132",
+        "createdAt": "2026-11-29T16:12:00.000Z",
+        "updatedAt": "2026-11-29T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-11-29",
+        "startTime": "09:15",
+        "durationMinutes": 25,
+        "skill": "Letter sounds",
+        "activity": "Letter-sound sort and mirror practice",
+        "strategy": "Multisensory practice",
+        "performance": "Mostly independent",
+        "groupId": "sample-group-phonics",
+        "groupSessionId": "sample-gs-ph-3",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-133",
+        "createdAt": "2026-12-06T16:13:00.000Z",
+        "updatedAt": "2026-12-06T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-lena",
+        "date": "2026-12-06",
+        "startTime": "09:15",
+        "durationMinutes": 25,
+        "skill": "Blending",
+        "activity": "Onset-rime blending game",
+        "strategy": "Multisensory practice",
+        "performance": "Needed some support",
+        "groupId": "sample-group-phonics",
+        "groupSessionId": "sample-gs-ph-2",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-134",
+        "createdAt": "2026-12-06T16:14:00.000Z",
+        "updatedAt": "2026-12-06T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-12-06",
+        "startTime": "09:15",
+        "durationMinutes": 25,
+        "skill": "Blending",
+        "activity": "Onset-rime blending game",
+        "strategy": "Multisensory practice",
+        "performance": "Mostly independent",
+        "groupId": "sample-group-phonics",
+        "groupSessionId": "sample-gs-ph-2",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-135",
+        "createdAt": "2026-12-13T16:15:00.000Z",
+        "updatedAt": "2026-12-13T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-lena",
+        "date": "2026-12-13",
+        "startTime": "09:15",
+        "durationMinutes": 25,
+        "skill": "Letter sounds",
+        "activity": "Letter-sound sort and mirror practice",
+        "strategy": "Multisensory practice",
+        "performance": "Needed some support",
+        "groupId": "sample-group-phonics",
+        "groupSessionId": "sample-gs-ph-1",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-136",
+        "createdAt": "2026-12-13T16:16:00.000Z",
+        "updatedAt": "2026-12-13T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-12-13",
+        "startTime": "09:15",
+        "durationMinutes": 25,
+        "skill": "Letter sounds",
+        "activity": "Letter-sound sort and mirror practice",
+        "strategy": "Multisensory practice",
+        "performance": "Mostly independent",
+        "groupId": "sample-group-phonics",
+        "groupSessionId": "sample-gs-ph-1",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-137",
+        "createdAt": "2026-12-20T16:17:00.000Z",
+        "updatedAt": "2026-12-20T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-lena",
+        "date": "2026-12-20",
+        "startTime": "09:15",
+        "durationMinutes": 25,
+        "skill": "Blending",
+        "activity": "Onset-rime blending game",
+        "strategy": "Multisensory practice",
+        "performance": "Needed some support",
+        "groupId": "sample-group-phonics",
+        "groupSessionId": "sample-gs-ph-0",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-138",
+        "createdAt": "2026-12-20T16:18:00.000Z",
+        "updatedAt": "2026-12-20T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-marcus",
+        "date": "2026-12-20",
+        "startTime": "09:15",
+        "durationMinutes": 25,
+        "skill": "Blending",
+        "activity": "Onset-rime blending game",
+        "strategy": "Multisensory practice",
+        "performance": "Mostly independent",
+        "groupId": "sample-group-phonics",
+        "groupSessionId": "sample-gs-ph-0",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-139",
+        "createdAt": "2026-11-07T16:19:00.000Z",
+        "updatedAt": "2026-11-07T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "date": "2026-11-07",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Mostly independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-6",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-140",
+        "createdAt": "2026-11-07T16:20:00.000Z",
+        "updatedAt": "2026-11-07T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "date": "2026-11-07",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-6",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-141",
+        "createdAt": "2026-11-07T16:21:00.000Z",
+        "updatedAt": "2026-11-07T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-sofia",
+        "date": "2026-11-07",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-6",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-142",
+        "createdAt": "2026-11-14T16:22:00.000Z",
+        "updatedAt": "2026-11-14T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "date": "2026-11-14",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Mostly independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-5",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-143",
+        "createdAt": "2026-11-14T16:23:00.000Z",
+        "updatedAt": "2026-11-14T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "date": "2026-11-14",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-5",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-144",
+        "createdAt": "2026-11-14T16:24:00.000Z",
+        "updatedAt": "2026-11-14T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-sofia",
+        "date": "2026-11-14",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-5",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-145",
+        "createdAt": "2026-11-21T16:25:00.000Z",
+        "updatedAt": "2026-11-21T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "date": "2026-11-21",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Mostly independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-4",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-146",
+        "createdAt": "2026-11-21T16:26:00.000Z",
+        "updatedAt": "2026-11-21T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "date": "2026-11-21",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-4",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-147",
+        "createdAt": "2026-11-21T16:27:00.000Z",
+        "updatedAt": "2026-11-21T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-sofia",
+        "date": "2026-11-21",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-4",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-148",
+        "createdAt": "2026-11-28T16:28:00.000Z",
+        "updatedAt": "2026-11-28T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "date": "2026-11-28",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Mostly independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-3",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-149",
+        "createdAt": "2026-11-28T16:29:00.000Z",
+        "updatedAt": "2026-11-28T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "date": "2026-11-28",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-3",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-150",
+        "createdAt": "2026-11-28T16:30:00.000Z",
+        "updatedAt": "2026-11-28T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-sofia",
+        "date": "2026-11-28",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-3",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-151",
+        "createdAt": "2026-12-05T16:31:00.000Z",
+        "updatedAt": "2026-12-05T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "date": "2026-12-05",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Mostly independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-2",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-152",
+        "createdAt": "2026-12-05T16:32:00.000Z",
+        "updatedAt": "2026-12-05T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "date": "2026-12-05",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-2",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-153",
+        "createdAt": "2026-12-05T16:33:00.000Z",
+        "updatedAt": "2026-12-05T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-sofia",
+        "date": "2026-12-05",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-2",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-154",
+        "createdAt": "2026-12-12T16:34:00.000Z",
+        "updatedAt": "2026-12-12T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "date": "2026-12-12",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Mostly independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-1",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-155",
+        "createdAt": "2026-12-12T16:35:00.000Z",
+        "updatedAt": "2026-12-12T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "date": "2026-12-12",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-1",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-156",
+        "createdAt": "2026-12-12T16:36:00.000Z",
+        "updatedAt": "2026-12-12T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-sofia",
+        "date": "2026-12-12",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-1",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-157",
+        "createdAt": "2026-12-19T16:37:00.000Z",
+        "updatedAt": "2026-12-19T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-theo",
+        "date": "2026-12-19",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Mostly independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-0",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-158",
+        "createdAt": "2026-12-19T16:38:00.000Z",
+        "updatedAt": "2026-12-19T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-priya",
+        "date": "2026-12-19",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-0",
+        "attendance": "present"
+      },
+      {
+        "id": "sample-session-159",
+        "createdAt": "2026-12-19T16:39:00.000Z",
+        "updatedAt": "2026-12-19T15:00:00.000Z",
+        "isSample": true,
+        "studentId": "sample-student-sofia",
+        "date": "2026-12-19",
+        "startTime": "13:30",
+        "durationMinutes": 30,
+        "skill": "Fluency",
+        "activity": "Readers theater rehearsal",
+        "strategy": "Repeated reading",
+        "performance": "Independent",
+        "groupId": "sample-group-fluency",
+        "groupSessionId": "sample-gs-fl-0",
+        "attendance": "present"
+      }
+    ],
+    "groups": [
+      {
+        "id": "sample-group-phonics",
+        "name": "Early Phonics Group",
+        "studentIds": [
+          "sample-student-lena",
+          "sample-student-marcus"
+        ],
+        "targetSkills": [
+          "Letter sounds",
+          "Short vowels",
+          "Blending"
+        ],
+        "frequency": "3 times per week",
+        "durationMinutes": 25,
+        "schedule": [
+          {
+            "id": "sample-slot-1",
+            "day": "Mon",
+            "start": "09:15"
+          },
+          {
+            "id": "sample-slot-2",
+            "day": "Wed",
+            "start": "09:15"
+          },
+          {
+            "id": "sample-slot-3",
+            "day": "Fri",
+            "start": "09:15"
+          }
+        ],
+        "location": "Reading room",
+        "notes": "Fictional sample group.",
+        "active": true,
+        "createdAt": "2026-10-29T15:00:00.000Z",
+        "updatedAt": "2026-10-29T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-group-fluency",
+        "name": "Fluency Builders",
+        "studentIds": [
+          "sample-student-theo",
+          "sample-student-priya",
+          "sample-student-sofia"
+        ],
+        "targetSkills": [
+          "Fluency",
+          "Phrasing",
+          "Vowel teams"
+        ],
+        "frequency": "2 times per week",
+        "durationMinutes": 30,
+        "schedule": [
+          {
+            "id": "sample-slot-4",
+            "day": "Tue",
+            "start": "13:30"
+          },
+          {
+            "id": "sample-slot-5",
+            "day": "Thu",
+            "start": "13:30"
+          }
+        ],
+        "location": "Room 12",
+        "active": true,
+        "createdAt": "2026-11-04T15:00:00.000Z",
+        "updatedAt": "2026-11-04T15:00:00.000Z",
+        "isSample": true
+      }
+    ],
+    "resources": [
+      {
+        "id": "sample-res-1",
+        "title": "Sound boxes routine",
+        "type": "activity",
+        "category": "Phonemic awareness",
+        "content": "Draw three or four boxes. Say a word, have the student push a counter into a box for each sound, then replace counters with letters. Use for segmenting and spelling CVC words.",
+        "tags": [
+          "segmenting",
+          "CVC",
+          "multisensory"
+        ],
+        "createdAt": "2026-11-04T15:00:00.000Z",
+        "updatedAt": "2026-11-04T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-res-2",
+        "title": "Repeated reading procedure",
+        "type": "strategy",
+        "category": "Fluency",
+        "content": "1. Model reading the passage aloud.\n2. Student reads the same passage 3 times, with brief feedback after each read.\n3. Chart words correct per minute for the first and final read.\n4. Discuss phrasing and expression, not only speed.",
+        "tags": [
+          "fluency",
+          "prosody"
+        ],
+        "createdAt": "2026-11-06T15:00:00.000Z",
+        "updatedAt": "2026-11-06T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-res-3",
+        "title": "Practice passage: The Little Boat (original sample text)",
+        "type": "passage",
+        "category": "Passages",
+        "content": "Ben has a little red boat. He sets it on the pond. The wind is soft, and the boat drifts past the reeds. A frog sits on a log and looks at the boat. \"Will it sink?\" asks Ben. The boat bobs up and down, but it does not sink. Ben grins and claps his hands.",
+        "tags": [
+          "grade 1",
+          "short vowels",
+          "sample"
+        ],
+        "createdAt": "2026-11-09T15:00:00.000Z",
+        "updatedAt": "2026-11-09T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-res-4",
+        "title": "Text evidence sentence frames",
+        "type": "resource",
+        "category": "Comprehension",
+        "content": "I think ___ because the text says ___.\nThe clue ___ helps me know ___.\nThe character feels ___. I know this because ___.",
+        "tags": [
+          "inference",
+          "discussion"
+        ],
+        "createdAt": "2026-11-14T15:00:00.000Z",
+        "updatedAt": "2026-11-14T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-res-5",
+        "title": "Parent meeting notes template",
+        "type": "note",
+        "category": "Planning",
+        "content": "Strengths observed:\nCurrent focus skills:\nHow progress is being monitored:\nIdeas for reading at home:\nNext review date:",
+        "tags": [
+          "meetings"
+        ],
+        "createdAt": "2026-11-24T15:00:00.000Z",
+        "updatedAt": "2026-11-24T15:00:00.000Z",
+        "isSample": true
+      }
+    ],
+    "fluencyPractice": [
+      {
+        "id": "sample-practice-163",
+        "studentId": "sample-student-theo",
+        "passageId": "flp-2-08",
+        "passageTitle": "Where Do Fall Colors Come From?",
+        "passageText": "In the fall, many trees trade their green leaves for red, yellow, and orange ones. How does that happen?\n\nAll summer long, leaves are busy making food for the tree. To do this, they use sunlight, air, and water. Leaves are filled with a green coloring that helps them make food. There is so much green that it hides the other colors.\n\nWhen fall comes, the days get shorter. There is less sunlight. The tree slows down and stops making as much food. The green coloring fades away. Now the yellow and orange that were hiding in the leaves all along can show.\n\nSome trees, like many maples, also make new red coloring in the fall. That is why they can turn such a bright red.\n\nAfter a while, the leaves dry out and drop to the ground. The tree rests during the cold winter. In spring, new green leaves will grow.",
+        "assignmentId": "sample-assign-162",
+        "attemptNumber": 1,
+        "date": "2026-12-14",
+        "plannedSeconds": 60,
+        "elapsedSeconds": 60,
+        "lastWordIndex": 63,
+        "marks": [
+          {
+            "wordIndex": 5,
+            "type": "substitution"
+          },
+          {
+            "wordIndex": 22,
+            "type": "hesitation"
+          },
+          {
+            "wordIndex": 41,
+            "type": "omission"
+          },
+          {
+            "wordIndex": 55,
+            "type": "substitution"
+          }
+        ],
+        "rules": {
+          "name": "Default rules",
+          "counted": {
+            "substitution": true,
+            "omission": true,
+            "mispronunciation": true,
+            "hesitation": true,
+            "teacher-supplied": true,
+            "insertion": false,
+            "repetition": false
+          },
+          "countSelfCorrections": false
+        },
+        "score": {
+          "totalWords": 152,
+          "wordsAttempted": 64,
+          "countedErrors": 4,
+          "uncountedMarks": 0,
+          "selfCorrections": 0,
+          "wordsCorrect": 60,
+          "elapsedSeconds": 60,
+          "wcpm": 60,
+          "accuracy": 93.8,
+          "byType": {
+            "substitution": 2,
+            "omission": 1,
+            "insertion": 0,
+            "mispronunciation": 0,
+            "hesitation": 1,
+            "repetition": 0,
+            "teacher-supplied": 0
+          },
+          "ignoredMarks": 0,
+          "finishedPassage": false,
+          "warnings": []
+        },
+        "createdAt": "2026-12-14T15:00:00.000Z",
+        "updatedAt": "2026-12-14T15:00:00.000Z",
+        "isSample": true
+      },
+      {
+        "id": "sample-practice-164",
+        "studentId": "sample-student-theo",
+        "passageId": "flp-2-08",
+        "passageTitle": "Where Do Fall Colors Come From?",
+        "passageText": "In the fall, many trees trade their green leaves for red, yellow, and orange ones. How does that happen?\n\nAll summer long, leaves are busy making food for the tree. To do this, they use sunlight, air, and water. Leaves are filled with a green coloring that helps them make food. There is so much green that it hides the other colors.\n\nWhen fall comes, the days get shorter. There is less sunlight. The tree slows down and stops making as much food. The green coloring fades away. Now the yellow and orange that were hiding in the leaves all along can show.\n\nSome trees, like many maples, also make new red coloring in the fall. That is why they can turn such a bright red.\n\nAfter a while, the leaves dry out and drop to the ground. The tree rests during the cold winter. In spring, new green leaves will grow.",
+        "assignmentId": "sample-assign-162",
+        "attemptNumber": 2,
+        "date": "2026-12-16",
+        "plannedSeconds": 60,
+        "elapsedSeconds": 60,
+        "lastWordIndex": 77,
+        "marks": [
+          {
+            "wordIndex": 22,
+            "type": "hesitation"
+          },
+          {
+            "wordIndex": 58,
+            "type": "substitution"
+          }
+        ],
+        "rules": {
+          "name": "Default rules",
+          "counted": {
+            "substitution": true,
+            "omission": true,
+            "mispronunciation": true,
+            "hesitation": true,
+            "teacher-supplied": true,
+            "insertion": false,
+            "repetition": false
+          },
+          "countSelfCorrections": false
+        },
+        "score": {
+          "totalWords": 152,
+          "wordsAttempted": 78,
+          "countedErrors": 2,
+          "uncountedMarks": 0,
+          "selfCorrections": 0,
+          "wordsCorrect": 76,
+          "elapsedSeconds": 60,
+          "wcpm": 76,
+          "accuracy": 97.4,
+          "byType": {
+            "substitution": 1,
+            "omission": 0,
+            "insertion": 0,
+            "mispronunciation": 0,
+            "hesitation": 1,
+            "repetition": 0,
+            "teacher-supplied": 0
+          },
+          "ignoredMarks": 0,
+          "finishedPassage": false,
+          "warnings": []
+        },
+        "createdAt": "2026-12-16T15:00:00.000Z",
+        "updatedAt": "2026-12-16T15:00:00.000Z",
+        "isSample": true
+      }
+    ],
+    "passageAssignments": [
+      {
+        "id": "sample-assign-162",
+        "studentId": "sample-student-theo",
+        "passageId": "flp-2-08",
+        "passageTitle": "Where Do Fall Colors Come From?",
+        "kind": "practice",
+        "targetReadings": 3,
+        "assignedDate": "2026-12-14",
+        "status": "active",
+        "createdAt": "2026-12-14T15:00:00.000Z",
+        "updatedAt": "2026-12-14T15:00:00.000Z",
+        "isSample": true
+      }
+    ]
+  }
+}

@@ -16,6 +16,7 @@ import type {
 } from './types';
 import type { ImportTemplate, StoredDocument } from './importer/types';
 import type { CustomPassage, PassageAssignment, PassageFavorite, PracticeAttempt } from './fluency/types';
+import type { CustomPhonicsConfig, CustomPhonicsForm, PhonicsDraft } from './phonics/types';
 import { defaultSettings } from './defaults';
 import { normalizeRules } from './fluency/scoring';
 
@@ -40,6 +41,9 @@ export class RimDatabase extends Dexie {
   passageFavorites!: Table<PassageFavorite, string>; // v1.2
   fluencyPractice!: Table<PracticeAttempt, string>; // v1.2 repeated-reading practice attempts (kept apart from formal assessments)
   passageAssignments!: Table<PassageAssignment, string>; // v1.2
+  phonicsDrafts!: Table<PhonicsDraft, string>; // v1.3 unfinished Quick Phonics Assessments (never part of history)
+  phonicsForms!: Table<CustomPhonicsForm, string>; // v1.3 teacher-made item sets (built-in forms live in code)
+  phonicsConfigs!: Table<CustomPhonicsConfig, string>; // v1.3 saved custom assessment configurations
 
   constructor(name = DB_NAME) {
     super(name);
@@ -69,6 +73,12 @@ export class RimDatabase extends Dexie {
       fluencyPractice: 'id, studentId, passageId, assignmentId, date, isSample',
       passageAssignments: 'id, studentId, passageId, status, isSample',
     });
+    // Version 4 (app 1.3): Quick Phonics Assessment. Adds tables only; existing data is untouched.
+    this.version(4).stores({
+      phonicsDrafts: 'id, studentId, date, isSample',
+      phonicsForms: 'id, isSample',
+      phonicsConfigs: 'id, isSample',
+    });
   }
 }
 
@@ -90,6 +100,9 @@ export const DATA_TABLES = [
   'passageFavorites',
   'passageAssignments',
   'fluencyPractice',
+  'phonicsForms',
+  'phonicsConfigs',
+  'phonicsDrafts',
 ] as const;
 
 export type DataTableName = (typeof DATA_TABLES)[number];
@@ -137,6 +150,7 @@ export function normalizeSettings(stored: Partial<AppSettings> | undefined | nul
     report: { ...d.report, ...(stored.report ?? {}) },
     importer: { ...d.importer, ...(stored.importer ?? {}) },
     fluency: { ...d.fluency, ...(stored.fluency ?? {}), rules: normalizeRules(stored.fluency?.rules) },
+    phonics: { ...d.phonics, ...(stored.phonics ?? {}), perSet: { ...(stored.phonics?.perSet ?? {}) } },
   };
   // Ensure every default rating scale exists (users may rename labels).
   const scales = Array.isArray(stored.ratingScales) ? stored.ratingScales : [];

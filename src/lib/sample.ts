@@ -25,6 +25,10 @@ import { DEFAULT_RULES, scoreReading } from './fluency/scoring';
 import { detailsFor } from './fluency/store';
 import { GRADE_LABEL, PURPOSE_LABEL } from './fluency/labels';
 import type { AssessmentPurpose, PassageAssignment, PracticeAttempt, WordMark } from './fluency/types';
+import { FORM_A, FORM_B } from './phonics/forms';
+import { detailsFrom } from './phonics/store';
+import { QPA_TEMPLATE_ID, resultValues, responseForPoints } from './phonics/scoring';
+import type { ErrorCategory, ItemResponse, PhonicsForm } from './phonics/types';
 
 function ts(date: string, hour = 15, minute = 0): string {
   const [y, m, d] = date.split('-').map(Number);
@@ -601,6 +605,68 @@ export function buildSampleData(today = todayISO()): BackupData {
     });
   formalReading(reading(theo.id, d(-21), 'flp-3-02', 60, 71, [[8, 'substitution'], [19, 'hesitation'], [33, 'omission'], [47, 'mispronunciation'], [60, 'substitution']], [25]), 'progress-monitoring', 'Fictional sample. Word-by-word on longer sentences.');
   formalReading(reading(theo.id, d(-4), 'flp-3-09', 60, 81, [[12, 'substitution'], [40, 'mispronunciation'], [66, 'teacher-supplied']], [28, 52]), 'progress-monitoring', 'Fictional sample. Better phrasing; two self-corrections.');
+
+  // Quick Phonics Assessment (1.3): fictional results. `wrong` lists item numbers (1-based) read incorrectly per task.
+  const quickPhonics = (
+    studentId: string,
+    date: string,
+    form: PhonicsForm,
+    sets: number[],
+    wrong: Record<string, (number | [number, ErrorCategory, string?])[]>,
+    configName: string | undefined,
+    notes?: string,
+  ) => {
+    const responses: Record<string, ItemResponse> = {};
+    for (const t of form.tasks.filter((x) => sets.includes(x.skillSet))) {
+      const miss = new Map((wrong[t.id] ?? []).map((w) => (Array.isArray(w) ? [w[0], w] : [w, [w, t.defaultError]])) as [number, [number, ErrorCategory, string?]][]);
+      t.items.forEach((it, i) => {
+        const m = miss.get(i + 1);
+        if (t.scoring.method === 'parts') responses[it.id] = { ...responseForPoints(t, it.id, m ? (i % 2 ? 1 : 0) : 2), ...(m ? { errorCategory: m[1], response: m[2] } : {}) };
+        else responses[it.id] = m ? { itemId: it.id, mark: 'incorrect', errorCategory: m[1], response: m[2] } : { itemId: it.id, mark: 'correct' };
+      });
+    }
+    const details = detailsFrom({ studentId, date, mode: configName ? 'selected' : 'full', skillSets: sets, configName, form, responses, stoppedSets: [], setNotes: {}, notes });
+    addA({ studentId, templateId: QPA_TEMPLATE_ID, category: 'phonics', date, assessmentType: configName ?? 'Full Phonics Assessment', values: resultValues(details.results), notes: details.notes, quickPhonics: details });
+  };
+  quickPhonics(
+    marcus.id,
+    d(-49),
+    FORM_A,
+    [1, 2, 3, 4, 5, 6],
+    {
+      s2a: [[11, 'short-vowel', '/ē/'], [16, 'short-vowel', '/ē/'], 24],
+      s3a: [[7, 'short-vowel', 'pig'], [10, 'short-vowel', 'fex'], 5],
+      s3b: [2, 4, [7, 'short-vowel', 'fip'], 8, 10],
+      s4a: [2, 5, 7, 9, 10],
+      s4b: [1, 2, 3, 5, 6, 7, 9],
+      s5a: [3, 5, 7, 8, 9, 10],
+      s5b: [1, 2, 3, 4, 5, 6, 7, 8],
+      s6a: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      s6b: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    },
+    'Beginning and short-vowel check',
+    'Fictional sample. Confuses short e and short i; reads made-up words sound by sound.',
+  );
+  quickPhonics(
+    marcus.id,
+    d(-6),
+    FORM_B,
+    [1, 2, 3, 4, 5, 6],
+    {
+      s2a: [[21, 'short-vowel', '/ĭ/']],
+      s3a: [[5, 'short-vowel', 'wit']],
+      s3b: [2, [8, 'short-vowel', 'bip']],
+      s4a: [5, 9],
+      s4b: [2, 5, 8, 10],
+      s5a: [8, 10],
+      s5b: [3, 5, 7, 9],
+      s6a: [2, 4, 5, 8, 9],
+      s6b: [1, 2, 4, 5, 6, 7, 9],
+    },
+    'Beginning and short-vowel check',
+    'Fictional sample. Blends CVC words smoothly now; silent e not yet secure.',
+  );
+  quickPhonics(lena.id, d(-20), FORM_A, [1, 2], { s1a: [3, 9, 13, 17, 20, 24], s2a: [2, 6, 9, 12, 15, 19, 22, 23, 26] }, 'Letter names and sounds', 'Fictional sample.');
 
   const practice: PracticeAttempt[] = [];
   const assignments: PassageAssignment[] = [];

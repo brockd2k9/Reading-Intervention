@@ -54,6 +54,9 @@ const LABELS: Record<DataTableName, string> = {
   passageFavorites: 'Favorite passages',
   passageAssignments: 'Passage assignments',
   fluencyPractice: 'Practice readings',
+  phonicsForms: 'Quick Phonics item sets',
+  phonicsConfigs: 'Quick Phonics custom assessments',
+  phonicsDrafts: 'Quick Phonics drafts',
 };
 
 export function tableLabel(t: DataTableName) {
@@ -102,6 +105,9 @@ const REQUIRED: Record<DataTableName, string[]> = {
   passageFavorites: ['passageId'],
   passageAssignments: ['id', 'studentId', 'passageId', 'kind', 'status'],
   fluencyPractice: ['id', 'studentId', 'passageId', 'date'],
+  phonicsForms: ['id', 'name'],
+  phonicsConfigs: ['id', 'name'],
+  phonicsDrafts: ['id', 'studentId', 'date'],
 };
 
 const DATE_FIELDS: Partial<Record<DataTableName, string[]>> = {
@@ -109,7 +115,22 @@ const DATE_FIELDS: Partial<Record<DataTableName, string[]>> = {
   skillRecords: ['date'],
   sessions: ['date'],
   fluencyPractice: ['date'],
+  phonicsDrafts: ['date'],
 };
+
+/** Structural checks for Quick Phonics data (1.3), so a damaged record is never restored. */
+function quickPhonicsProblem(t: DataTableName, rec: Record<string, unknown>): string | null {
+  const formOk = (f: unknown) => !!f && typeof f === 'object' && Array.isArray((f as { tasks?: unknown }).tasks);
+  const sessionOk = (x: Record<string, unknown>) => formOk(x.form) && !!x.responses && typeof x.responses === 'object' && Array.isArray(x.skillSets);
+  if (t === 'phonicsForms' && !formOk(rec)) return 'has no task list';
+  if (t === 'phonicsConfigs' && !Array.isArray(rec.skillSets)) return 'has no skill sets';
+  if (t === 'phonicsDrafts' && !sessionOk(rec)) return 'is not a complete Quick Phonics draft';
+  if (t === 'assessments' && rec.quickPhonics !== undefined) {
+    const q = rec.quickPhonics;
+    if (!q || typeof q !== 'object' || !sessionOk(q as Record<string, unknown>)) return 'has damaged Quick Phonics details';
+  }
+  return null;
+}
 
 /** Parse and validate a backup file's text. Never throws. */
 export function validateBackupText(text: string): ValidationResult {
@@ -178,6 +199,8 @@ export function validateBackupText(text: string): ValidationResult {
           errors.push(`${LABELS[t]} record ${i + 1} has an invalid date "${String(rec[f])}".`);
         }
       }
+      const qpaProblem = quickPhonicsProblem(t, rec);
+      if (qpaProblem) errors.push(`${LABELS[t]} record ${i + 1} ${qpaProblem}.`);
       const key = t === 'passageFavorites' ? rec.passageId : rec.id;
       if (typeof key === 'string') {
         if (seen.has(key)) errors.push(`${LABELS[t]} contains a duplicated record id.`);
@@ -201,7 +224,7 @@ export function validateBackupText(text: string): ValidationResult {
     if (orphans.length) warnings.push(`${orphans.length} ${LABELS[t].toLowerCase()} refer to a student not in this backup.`);
   };
   if (!errors.length) {
-    (['assessments', 'skillRecords', 'plans', 'sessions', 'fluencyPractice', 'passageAssignments'] as DataTableName[]).forEach(orphanCheck);
+    (['assessments', 'skillRecords', 'plans', 'sessions', 'fluencyPractice', 'passageAssignments', 'phonicsDrafts'] as DataTableName[]).forEach(orphanCheck);
     if (counts.students === 0 && DATA_TABLES.every((t) => counts[t] === 0)) {
       warnings.push('This backup contains no records.');
     }
@@ -321,6 +344,7 @@ export async function removeSampleData(): Promise<number> {
   }
   // Practice readings and passage assignments recorded for sample students go with them.
   removed += await db.fluencyPractice.filter((r) => !studentIds.has(r.studentId)).delete();
+  removed += await db.phonicsDrafts.filter((r) => !studentIds.has(r.studentId)).delete();
   removed += await db.passageAssignments.filter((r) => !studentIds.has(r.studentId)).delete();
   await setMeta('sampleLoaded', false);
   return removed;

@@ -53,7 +53,7 @@ export async function restoreStudent(id: string) {
 
 /** Permanently delete a student and every record that belongs to them. */
 export async function deleteStudentPermanently(id: string) {
-  await db.transaction('rw', [db.students, db.assessments, db.skillRecords, db.plans, db.sessions, db.groups, db.importDocuments, db.fluencyPractice, db.passageAssignments], async () => {
+  await db.transaction('rw', [db.students, db.assessments, db.skillRecords, db.plans, db.sessions, db.groups, db.importDocuments, db.fluencyPractice, db.passageAssignments, db.phonicsDrafts], async () => {
     // Stored copies of this student's imported documents go with their results.
     const ids = (await db.assessments.where('studentId').equals(id).primaryKeys()) as string[];
     if (ids.length) await db.importDocuments.where('assessmentId').anyOf(ids).delete();
@@ -63,6 +63,7 @@ export async function deleteStudentPermanently(id: string) {
     await db.sessions.where('studentId').equals(id).delete();
     await db.fluencyPractice.where('studentId').equals(id).delete();
     await db.passageAssignments.where('studentId').equals(id).delete();
+    await db.phonicsDrafts.where('studentId').equals(id).delete();
     const groups = await db.groups.toArray();
     for (const g of groups) {
       if (g.studentIds.includes(id)) {

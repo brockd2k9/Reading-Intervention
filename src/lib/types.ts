@@ -69,6 +69,8 @@ export interface AssessmentTemplate extends BaseRecord {
   order: number;
   /** Set when this type is managed by the Assessment Importer (v1.1); edited there, not here. */
   importTemplateId?: ID;
+  /** Built-in types whose results are only created on their own screens (1.3: Quick Phonics). */
+  managedBy?: 'quick-phonics';
 }
 
 export type AssessmentCategory = 'phonics' | 'spelling' | 'fluency' | 'comprehension' | 'general' | 'custom';
@@ -104,6 +106,8 @@ export interface Assessment extends BaseRecord {
   notes?: string;
   /** Question-level detail for assessments graded with the Assessment Importer (v1.1). */
   imported?: ImportedDetails;
+  /** Item-level detail for Quick Phonics Assessments (v1.3). */
+  quickPhonics?: import('./phonics/types').QuickPhonicsDetails;
 }
 
 export interface RatingScale {
@@ -281,6 +285,24 @@ export interface AppSettings {
   importer: ImporterSettings;
   /** Fluency Passage Library options (v1.2). */
   fluency: FluencySettings;
+  /** Quick Phonics Assessment options (v1.3). */
+  phonics: PhonicsSettings;
+}
+
+export interface PhonicsSettings {
+  /**
+   * The teacher's own levels (percent correct). Empty by default: the application never applies a
+   * universal mastery threshold. These are not standardized benchmarks.
+   */
+  strong: number | null;
+  developing: number | null;
+  /** Optional levels for individual skill sets, keyed by skill set number. */
+  perSet: Record<string, { strong?: number | null; developing?: number | null }>;
+  defaultFormId: string;
+  /** Item size on the student display (px). */
+  fontSize: number;
+  /** Offer optional Skill Tracker updates after finishing an assessment. */
+  skillTrackerOffer: boolean;
 }
 
 export interface FluencySettings {

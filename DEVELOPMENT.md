@@ -26,6 +26,8 @@ This file is for developers. Customers never need Node.js or any build tools. Th
 
 - **Fluency (1.2)**: the 100 built-in passages are TypeScript data in `src/lib/fluency/passages/`, so they ship inside the HTML and need no storage or migration. Only custom passages, favorites, practice readings and assignments are stored. Formal fluency readings are normal `Assessment` records (`templateId: 'tpl-fluency'`) with a `fluency.details` block, so the 1.0 charts, reports and CSVs keep working. The 1.2 HTML is about 13.3 MB.
 
+- **Quick Phonics (1.3)**: Forms A and B (original items) and the built-in configurations are TypeScript data in `src/lib/phonics/forms.ts`. Only drafts, teacher item sets and custom configurations are stored (`phonicsDrafts`, `phonicsForms`, `phonicsConfigs`, database version 4). A finished assessment is a normal `Assessment` record (`templateId: 'tpl-quick-phonics'`) with a `quickPhonics` block holding every item response and a snapshot of the form, so the 1.0 history, charts and CSVs keep working. Teacher levels live in `settings.phonics`; there are no built-in thresholds. The student window is the hash route `#/phonics/present/:draftId`, which reads the draft from IndexedDB every 300 ms (same file, same origin, no messaging). The 1.3 HTML is about 13.2 MB.
+
 ### Source layout
 
 ```
@@ -110,6 +112,8 @@ skew and rotation. They are synthetic; no real student work is in the repository
 - **Importer safety rules** are enforced in code, not only in the UI: a result cannot be finalized while any item is `uncertain`; an OCR read that disagrees with the key is always `uncertain`; auto-accept uses the stricter of the template's and the settings' threshold; no key means the teacher scores it; skill statuses change only when the teacher ticks them.
 - **Fluency readings (1.2)** are saved through `fluency/store.ts`. A formal reading stores a snapshot of the passage text, every mark, the scoring rules and the computed score; `repo.saveAssessment` recomputes WCPM and accuracy. Editing a reading updates only that record. Practice readings go to `fluencyPractice` and are never read by formal history (`history.ts: filterFormal`).
 - **Word counts** are always computed by `wordcount.ts`. After editing a passage file run `node --experimental-strip-types scripts/count-passages.mts` and `scripts/check-passages.mts <file>`; `tests/fluency/passages.test.ts` fails if a stored count differs from the counter.
+- **Quick Phonics results (1.3)** are saved through `phonics/store.ts`. Scores are always recomputed from the item responses (`phonics/scoring.ts`), never trusted from input. Finishing removes the draft and adds a new assessment; editing a result works on a draft copy and replaces only that result when finished. Built-in forms cannot be saved over; teacher item sets count their version up on each save. Suggestions (`recommend.ts`) always carry their reasons and are never applied automatically; skill statuses change only when the teacher ticks them.
+- **Database version 4** adds `phonicsDrafts`, `phonicsForms` and `phonicsConfigs`, all included in backups. 1.0, 1.1 and 1.2 backups still validate and restore with defaults.
 - **Database version 3** adds `customPassages`, `passageFavorites`, `fluencyPractice` and `passageAssignments`, all included in backups. 1.0 and 1.1 backups still validate and restore.
 - **Database version 2** adds `importTemplates` (included in backups) and `importDocuments` (stored source PDFs, never included in backups). Version 1.0 backups still validate and restore.
 

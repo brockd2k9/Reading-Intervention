@@ -8,26 +8,27 @@ This file records what is tested, how to run it, and the results of the latest r
 npm run typecheck     # TypeScript, strict
 npm test              # unit + data-layer tests (Vitest, fake-indexeddb)
 npm run package       # typecheck + tests + build + package checks (see below)
-npm run e2e -- dist/v1.2.0/Reading-Intervention-Manager/ReadingInterventionManager.html
+npm run e2e -- dist/v1.3.0/Reading-Intervention-Manager/ReadingInterventionManager.html
 RIM_ONLY='^(01|2[4-9]|30) ' node e2e/run-e2e.mjs   # quick local run of selected checks only (releases run all)
 ```
 
 `npm run e2e` with no argument tests `build/index.html`. The suite copies the file under test to a temporary folder, uses fresh persistent Chromium profiles, writes `e2e/artifacts/e2e-results.json`, and saves a screenshot for any failure. It exits non-zero if any check fails.
 
-## Latest results (2026-12-24, version 1.2.0)
+## Latest results (2026-12-24, version 1.3.0)
 
 Environment: Linux container, Node 22, Playwright's bundled headless Chromium.
 
 | Suite | Result |
 | --- | --- |
 | `npm run typecheck` | Clean |
-| `npm test` | 13 files passed, 1 skipped; **156 tests passed**, 1 skipped (the skipped file is the fixture generator, which runs only with `RIM_FIXTURES_OUT`) |
-| `scripts/check-passages.mts` on all six passage files | 100 passages, **0 problems** |
-| `npm run package` checks | All passed; HTML 13.0 MB, ZIP 8.46 MB (limit 20 MB); 15 screenshots taken with 0 console errors and 0 network requests |
-| E2E against the **packaged** `dist/v1.2.0/.../ReadingInterventionManager.html` | **31/31 passed**, 97 s, 0 external requests, 0 console errors |
-| Release guard | `node scripts/package.mjs` refuses to rebuild 1.0.0, 1.1.0, or a version whose ZIP exists (checked for 1.2.0 after packaging); `git diff` shows the 1.0 and 1.1 release files unchanged |
+| `npm test` (run inside `npm run package`) | 16 files passed, 1 skipped; **195 tests passed**, 1 skipped (the skipped file is the fixture generator, which runs only with `RIM_FIXTURES_OUT`) |
+| `npm run package` checks | All passed; HTML 13.2 MB, ZIP 9.25 MB (limit 20 MB); 21 screenshots taken with 0 console errors and 0 network requests |
+| E2E against the **packaged** `dist/v1.3.0/.../ReadingInterventionManager.html` | **38/38 passed**, 118.5 s, 0 external requests, 0 console errors |
+| Older backups into the packaged 1.3.0 (script run by hand) | The SAMPLE-DATA.json files of the 1.0.0, 1.1.0 and 1.2.0 releases restored with "Add missing records"; every table count matched the file (e.g. 1.2.0: 5 students, 30 assessments, 59 skill records, 72 sessions, 2 practice readings); the students, assessments, fluency, Quick Phonics and reports pages opened with 0 errors |
+| In-place upgrade (script run by hand) | A persistent profile with 1.2.0 sample data, then opened with the 1.3.0 file: database 30 → 40, every existing table count unchanged, the three new tables added, a Quick Phonics draft could be started, fluency progress still shown, 0 page errors |
+| Release guard | `node scripts/package.mjs` refuses to rebuild 1.3.0 after packaging, and refuses 1.0.0, 1.1.0 and 1.2.0; `git status` shows the 1.0, 1.1 and 1.2 release files unchanged |
 
-Earlier results: 1.1.0 (2026-12-21) 86 unit tests and 24/24 E2E checks; 1.0.0 (2026-12-20) 37 unit tests and 15/15 E2E checks. Those checks are all still part of the suites above.
+Earlier results: 1.2.0 (2026-12-24) 156 unit tests and 31/31 E2E checks; 1.1.0 (2026-12-21) 86 unit tests and 24/24 E2E checks; 1.0.0 (2026-12-20) 37 unit tests and 15/15 E2E checks. Those checks are all still part of the suites above.
 
 ### Unit and data tests (`tests/`)
 
@@ -95,6 +96,12 @@ These run the **real** PDF.js and Tesseract engines in Node (`@napi-rs/canvas`, 
 - **library.test.ts** (18): filters (OR within a group, AND across groups, source, favorites, other topic), search, sorting; suggestions (grade, accuracy below 90% suggests one grade lower with a reason, WCPM alone never changes the level, phonics from the Skill Tracker and plans, cautions for passages already read); comparability notes; latest change; practice excluded from formal history; 1.0 fluency assessments included; practice grouped by passage; TXT decoding and PDF layout to paragraphs.
 - **store.test.ts** (14, fake-indexeddb): a formal save keeps a snapshot (59 WCPM, 98.3%); a second reading never overwrites, edits change only that record; zero-word and zero-time readings; practice kept out of formal history with numbered readings; assignment progress, completion and limits; a formal assignment completes on save; deleting a student removes their practice and assignments; custom passage validation, editing and deletion (results kept, favorite removed); favorites; backup round trip of every fluency table, merge keeps favorites unique; a 1.1 backup restores with fluency defaults; malformed fluency records rejected; sample-data removal; CSV export.
 
+### Quick Phonics tests (`tests/phonics/`, version 1.3)
+
+- **forms.test.ts** (8): both forms cover all 13 skill sets with the required tasks and maximum points; the same task ids on every form; letter names are all 26 letters once (13 uppercase, 13 lowercase); letter sounds are 21 consonants and 5 vowels; unique item ids with something to show and an expected response; Forms A and B use different words; pattern words contain their pattern; built-in configurations name valid skill sets.
+- **scoring.test.ts** (16): full marks on all 13 skill sets and 20 tasks; every task score drops by exactly its missed items; SS1 /26; SS2 /26 with consonant /21 and vowel /5; SS3 Task A /10 and Task B /20 kept apart with a combined /30; part credit; correct and self-corrected earn 1, everything else 0; unscored items block finishing, stopping counts the rest as not attempted; skill sets not included are not scored; nothing is labelled until the teacher sets levels; teacher levels with per-skill-set overrides and validation; error categories and examples (not attempted is not an error); missed patterns; suggestions explain why, link library passages and are never made for strong results.
+- **store.test.ts** (15, fake-indexeddb): drafts are not history and resume with every response; clearing a response; refusals; finishing saves a new assessment and removes the draft; a second assessment never overwrites the first; editing works on a copy and updates only that result; deleting drafts and students; copying a built-in form leaves it unchanged, versions count up, results keep their snapshot; invalid item sets and changes to built-in forms refused; custom configurations; backup round trip of results, drafts, item sets and configurations; damaged records rejected; **1.0, 1.1 and 1.2 backups restore** with defaults; CSV exports; sample data added and removed.
+
 ### Passage review (version 1.2)
 
 - `scripts/check-passages.mts` (automated): counts, grade ranges, vocabulary, questions, missing content.
@@ -108,8 +115,8 @@ Each check stops the build if it fails:
 - The build has no remote `src`/`href` and no remote CSS `url()`.
 - A CSP with `connect-src 'none'` is present.
 - SAMPLE-DATA.json passes the app's own backup validator.
-- The version is not 1.0.0 or 1.1.0 and no ZIP exists for it yet (released versions are never rebuilt).
-- The packaged app runs through onboarding and 15 screens, including six fluency screens, with **zero console errors** and **zero non-local requests** (these screens provide the user-guide screenshots).
+- The version is not 1.0.0, 1.1.0 or 1.2.0 and no ZIP exists for it yet (released versions are never rebuilt).
+- The packaged app runs through onboarding and 21 screens, including six fluency and six Quick Phonics screens, with **zero console errors** and **zero non-local requests** (these screens provide the user-guide screenshots).
 - The folder contains exactly the 7 expected, non-empty files.
 - The ZIP is under 20 MB.
 
@@ -147,6 +154,13 @@ Each check stops the build if it fails:
 | 28 | My Passages: the live count shows 13 words in 2 paragraphs; a TXT import gives 11 words in 2 paragraphs; save, edit the title, find it in the library, delete. |
 | 29 | Student and teacher copies and a student fluency report printed to PDF; pdftotext confirms the title, the teacher-only content only on the teacher copy, the "not standardized" note and the practice section. |
 | 30 | The backup contains the 2 practice readings, the assignment, the favorite and both formal readings with their marks; the two fluency CSVs download with the right values; a scoring-rule change in Settings > Fluency is saved. |
+| 31 | Quick Phonics started from a student profile: Form A, selected skill sets 1–3; items scored with the mouse and the keys; SS1 25/26, SS2 20/26 (stopped early), SS3 Task A 8/10 + Task B 17/20 with part credit; paused and resumed with every response kept; total **70/82**. |
+| 32 | Teacher levels 90/80 set in Settings > Quick Phonics and applied (strong, developing, needs further instruction); error patterns and suggestions with their reasons; history and the student's Phonics Assessment tab. |
+| 33 | Editing item scores changes the one result without creating a second; a Form B assessment of Skill Set 3 (30/30) is compared with the first (+16.7 points) and the different-forms note appears. |
+| 34 | The full-screen student view and a second student window show only the item (no answers, scores or notes), follow the teacher's scoring and hiding, and the window says when the assessment has finished (here, after Discard). |
+| 35 | A custom assessment ("Digraphs and blends check", 2 skill sets, 40 items) is saved and used; Form A copied to "My Form A", edited to version 2 with 27 items; the built-in form is unchanged. |
+| 36 | The assessment report printed to PDF (pdftotext checks the task scores and the "not standardized … not a diagnosis" note); CSV exports with 6 task rows and 92 item rows; the backup contains the results, item sets and configurations. |
+| 37 | A paused draft (Skill Set 6, 4/10), backup, Clear all data, restore with "Add missing records": both results with item detail, the draft (resumable), the item set and the custom assessment are back. |
 
 ### Manual and visual checks performed
 

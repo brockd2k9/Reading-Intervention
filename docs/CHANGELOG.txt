@@ -1,7 +1,57 @@
 READING INTERVENTION MANAGER - CHANGELOG
 ======================================================================
 
-Version 1.2.0 ({{DATE}})
+Version 1.3.0 ({{DATE}})
+----------------------------------------------------------------------
+Adds the Quick Phonics Assessment. Everything from versions 1.0, 1.1
+and 1.2 works as before, and existing records, backups and settings
+carry over.
+
+  - Quick Phonics (new section, also on each student's profile): an
+    individual, item-by-item phonics assessment across 13 skill sets,
+    from letter names and sounds to four-syllable words, with separate
+    Task A and Task B scores (Skill Set 2 also reports consonant sounds
+    /21 and vowel sounds /5; Skill Set 3 Task B gives part credit).
+  - Two forms (A and B) of original items written for this
+    application. The assessment is informal; it is not standardized and
+    is not identical to or validated against any published assessment.
+  - Full assessment, one skill set or selected skill sets, including
+    saved custom assessments (Beginning, Short Vowel, Advanced and
+    Multisyllabic are built in; save your own).
+  - Teacher scoring screen: correct, incorrect, self-corrected, not
+    attempted and part credit; the student's response, an error
+    category (12 categories plus Other) and a note for each item;
+    keyboard scoring; stop a skill set early; notes for each skill set.
+  - Student display in a separate window or full screen, one item at a
+    time or the whole list, in large type, with no answers, scores,
+    notes or earlier results.
+  - Responses are saved as you go. Pause and resume unfinished
+    assessments; move between skill sets without losing responses.
+    Scores of a saved result can be edited before or after finishing;
+    earlier results are never overwritten.
+  - Results with every skill set and task, error patterns, missed
+    patterns, item responses, and suggested instructional focus that
+    explains why each suggestion was made and links matching passages
+    from the Fluency library. Nothing is assigned automatically; an
+    optional Skill Tracker update changes only the statuses you choose.
+    A result can be added to an intervention plan goal's progress.
+  - No built-in mastery thresholds. Set your own strong and developing
+    levels in Settings > Quick Phonics (for all or individual skill
+    sets); they are labelled as your levels, not benchmarks.
+  - Student Phonics Progress and a Phonics Assessment tab on each
+    student: latest and previous results, a 13-skill-set chart,
+    improvements, areas needing instruction, skill set history,
+    side-by-side comparison and full history.
+  - Printable assessment, progress (for parent conferences) and class
+    reports; CSV exports of results and item responses.
+  - Item Library: view every item; copy a form to make your own
+    versioned item set. Results keep a copy of the items they used.
+  - Backups include Quick Phonics results, unfinished assessments, item
+    sets and custom assessments. Backups from 1.0, 1.1 and 1.2 still
+    restore.
+  - The welcome screen now shows the current version number.
+
+Version 1.2.0 (2026-12-24)
 ----------------------------------------------------------------------
 Adds the Fluency Passage Library and fluency assessments. Everything
 from versions 1.0 and 1.1 works as before, and existing records,

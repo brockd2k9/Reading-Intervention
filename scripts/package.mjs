@@ -248,6 +248,44 @@ async function takeScreenshots(context) {
   shots.fluencyprogress = await shot('fluency/progress?student=sample-student-theo');
   shots.passageprint = await shot('fluency/passages/flp-3-05/print?layout=teacher');
 
+  // Quick Phonics Assessment (1.3)
+  shots.qpastart = await shot('phonics?student=sample-student-marcus', async () => {
+    await page.getByRole('radio', { name: 'Selected skill sets' }).click();
+  });
+  shots.qpascore = await shot('phonics?student=sample-student-marcus', async () => {
+    await page.getByRole('radio', { name: 'Selected skill sets' }).click();
+    await page.getByTestId('qpa-start').click();
+    await page.getByTestId('qpa-task-score').waitFor();
+    for (const k of ['1', '1', '1', '1', '1', '2', '1', '3', '1']) await page.keyboard.press(k);
+    await page.getByLabel('Student response for item 6').fill('p');
+    await page.getByLabel('Student response for item 6').blur();
+    await page.getByText('All responses saved').waitFor();
+    await page.evaluate(() => document.getElementById('main')?.scrollTo({ top: 0 }));
+  });
+  shots.qpastudent = await shot('phonics', async () => {
+    await page.getByTestId('qpa-draft-row').first().getByRole('button', { name: 'Resume' }).click();
+    await page.getByTestId('qpa-task-score').waitFor();
+    await page.getByRole('radio', { name: 'One item at a time' }).click();
+    await page.getByTestId('qpa-student-view').click();
+  });
+  // Example teacher levels for the remaining pictures (the application has none until the teacher sets them)
+  await shot('settings?tab=phonics', async () => {
+    await page.getByLabel('Strong at or above (%)').fill('90');
+    await page.getByLabel('Developing at or above (%)').fill('75');
+    await page.getByTestId('qpa-save-levels').click();
+  });
+  shots.qparesult = await shot('phonics/results?student=sample-student-marcus', async () => {
+    await page.getByTestId('qpa-result-link').first().click();
+    await page.getByTestId('qpa-set-table').waitFor();
+  });
+  shots.qpadash = await shot('students/sample-student-marcus?tab=phonics', async () => {
+    await page.getByTestId('qpa-dashboard').getByText('Most recent assessment').waitFor();
+  });
+  shots.qpareport = await shot('phonics/reports?type=progress&student=sample-student-marcus', async () => {
+    await page.getByTestId('report').waitFor();
+    await page.getByTestId('report').scrollIntoViewIfNeeded();
+  });
+
   // Assessment Importer: recognize a blank (synthetic) phonics check, then grade a scanned copy.
   const FX = path.join(root, 'e2e/fixtures');
   const choose = async (file) => {

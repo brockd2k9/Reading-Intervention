@@ -5,10 +5,12 @@ Version {{VERSION}}
 An offline application for organizing reading intervention records:
 students, assessments, phonics skills, intervention plans, session
 logs, reading groups, progress monitoring and printable reports.
-Version 1.1 added the Assessment Importer. Version 1.2 adds a Fluency
-Passage Library of 100 original passages, timed oral reading
-assessments with word-by-word error marking, repeated reading practice
-and fluency reports.
+Version 1.1 added the Assessment Importer. Version 1.2 added a Fluency
+Passage Library of 100 original passages with timed oral reading
+assessments. Version 1.3 adds the Quick Phonics Assessment: an
+item-by-item phonics assessment across 13 skill sets with original
+items, a student display, drafts, error analysis, progress tracking
+and printable reports.
 
 For the full guide, open USER-GUIDE.pdf. For a one-page introduction,
 open START-HERE.pdf.
@@ -123,6 +125,42 @@ Good to know:
   - Scoring rules (which marks count as errors) are in
     Settings > Fluency. Each result keeps the rules it was scored with.
   - No audio is recorded.
+
+
+QUICK PHONICS ASSESSMENT (NEW IN 1.3)
+----------------------------------------------------------------------
+Open "Quick Phonics" in the sidebar, or "Quick phonics assessment" on a
+student's profile.
+
+  - New Assessment: choose the student, date, form (A or B, or your own
+    item set) and mode (full, one skill set, or selected skill sets or
+    a saved custom assessment).
+  - Show the items in the Student window (drag it to a second screen)
+    or in Full-screen student view. The student sees only the items.
+  - Score each item: 1 correct, 2 incorrect, 3 self-corrected, 4 not
+    attempted, 5 part credit, 0 clear, arrow keys to move. Add the
+    student's response, an error category and a note where useful.
+  - Responses are saved as you go. Pause, then resume from Unfinished
+    assessments. Finish and save adds a new result; earlier results are
+    never replaced.
+  - Results, Student Phonics Progress, the student's Phonics Assessment
+    tab and Quick Phonics reports show task scores, error patterns,
+    suggestions with their reasons, comparisons and history.
+  - Item Library and Custom Assessments let you make your own item sets
+    and saved skill set choices. Built-in forms are never changed.
+
+Good to know:
+  - The items are original to this application. The assessment is
+    informal: it is NOT standardized or norm-referenced, and it is not
+    identical to or validated against any published assessment. It
+    does not diagnose a learning disability.
+  - There are no built-in mastery levels. Set your own in
+    Settings > Quick Phonics; until then, results show scores and
+    percentages only.
+  - Suggestions explain why they were made and are never assigned
+    automatically. The Skill Tracker changes only if you choose to.
+  - If the Student window does not open, allow pop-ups for the file or
+    use Full-screen student view.
 
 
 WHERE YOUR RECORDS ARE KEPT

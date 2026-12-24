@@ -55,6 +55,15 @@ Fluency passages and readings
     computer, including any text recognition of scanned pages. The file
     itself is not kept; only the text you review and save is stored.
 
+Quick Phonics assessments
+  - The Quick Phonics items are part of the application file.
+    Assessments, unfinished assessments, item responses, notes, your
+    own item sets and saved custom assessments are stored in the
+    browser on this computer and are included in backups.
+  - The student display window is opened from the same file and reads
+    from the same browser storage. Nothing is sent over a network, and
+    no audio or video is recorded.
+
 Files you create
   Backup files (.json), CSV exports and PDFs you print are saved where
   you choose and contain the information you entered. Store, share and
@@ -93,7 +102,14 @@ own. The fluency passages are original practice and
 progress-monitoring passages; they are not standardized,
 norm-referenced or equated for difficulty, and their grade labels are
 not reading-level placements. Passage suggestions are offered with
-their reasons and are never assigned automatically. Professional
+their reasons and are never assigned automatically. The Quick Phonics
+Assessment uses original items written for this application; it is an
+informal assessment, is not standardized or norm-referenced, and is
+not identical to or validated against any published assessment. It
+applies no mastery thresholds of its own (level labels use percentages
+the teacher chooses), does not diagnose a learning disability, and its
+suggestions are offered with their reasons and never assigned
+automatically. Professional
 decisions remain with
 qualified educators and teams following their school's procedures.
 

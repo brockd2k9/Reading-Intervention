@@ -11,7 +11,7 @@
   <body>
     <p class="eyebrow">Version {{VERSION}}</p>
     <h1>Reading Intervention Manager<br />User Guide</h1>
-    <p class="lede">An offline application for organizing reading intervention records: students, assessments, phonics skills, intervention plans, session logs, reading groups, progress monitoring and printable reports. Version 1.1 added the Assessment Importer. Version 1.2 adds a Fluency Passage Library of 100 original passages with timed oral reading assessments, word-by-word error marking, repeated reading practice and fluency reports.</p>
+    <p class="lede">An offline application for organizing reading intervention records: students, assessments, phonics skills, intervention plans, session logs, reading groups, progress monitoring and printable reports. Version 1.1 added the Assessment Importer. Version 1.2 added a Fluency Passage Library of 100 original passages with timed oral reading assessments. Version 1.3 adds the Quick Phonics Assessment: an item-by-item phonics assessment across 13 skill sets with original items, a student display, drafts, error analysis, progress tracking and printable reports.</p>
     <hr class="rule" />
 
     <h3>Contents</h3>
@@ -34,6 +34,7 @@
       <li>Reports and printing</li>
       <li>Assessment Importer (new in 1.1)</li>
       <li>Fluency Passage Library and fluency assessments (new in 1.2)</li>
+      <li>Quick Phonics Assessment (new in 1.3)</li>
       <li>Resources</li>
       <li>Settings</li>
       <li>Backups, restoring and exports</li>
@@ -331,24 +332,93 @@
     <h3>Fluency reports</h3>
     <p><strong>Fluency Reports</strong> prints a <em>Student fluency report</em> (summary, charts, every formal assessment, error patterns, comprehension, comments and a separate practice section, for any date range), a <em>Single assessment</em> with the marked passage, or a <em>Class fluency summary</em> with the latest result for each active student. Each report states that the passages are not standardized and that practice is reported separately.</p>
 
-    <h2>19. Resources</h2>
+    <h2>19. Quick Phonics Assessment</h2>
+    <p>Open <strong>Quick Phonics</strong> in the sidebar, or select <em>Quick phonics assessment</em> (or the <em>Phonics Assessment</em> tab) on a student's profile. Six sections are listed under the page title: New Assessment, Assessment History, Student Phonics Progress, Assessment Results, Item Library and Custom Assessments.</p>
+    <div class="box">
+      <p><strong>About the items.</strong> The letters, words and made-up words in Forms A and B were written for this application. The Quick Phonics Assessment is an informal, teacher-administered check of phonics skills. It is <strong>not</strong> standardized or norm-referenced, and it is not identical to, or validated against, any published phonics assessment. It does not diagnose a learning disability. Use the results with your own observations and judgement.</p>
+    </div>
+
+    <h3>The 13 skill sets</h3>
+    <table>
+      <tr><th style="width: 46%">Skill set</th><th>Tasks and points</th></tr>
+      <tr><td>1. Letter Names</td><td>Task A /26 (uppercase and lowercase)</td></tr>
+      <tr><td>2. Letter Sounds</td><td>Task A /26, reported as consonant sounds /21 and vowel sounds /5</td></tr>
+      <tr><td>3. VC and CVC</td><td>Task A real words /10; Task B made-up words /20 (2 points each)</td></tr>
+      <tr><td>4. Common Beginning and Ending Consonant Digraphs</td><td>Task A /10; Task B /10</td></tr>
+      <tr><td>5. CVCC and CCVC</td><td>Task A /10; Task B /10</td></tr>
+      <tr><td>6. Silent e</td><td>Task A /10; Task B /10</td></tr>
+      <tr><td>7. R-Controlled Vowels</td><td>Task A /10; Task B /10</td></tr>
+      <tr><td>8. Advanced Consonant Sounds and Silent Consonants</td><td>Task A /10; Task B /10</td></tr>
+      <tr><td>9. Vowel Digraphs, Diphthongs, and Advanced Vowel Sounds</td><td>Task A /10; Task B /10</td></tr>
+      <tr><td>10. Common Prefixes and Common Suffixes</td><td>Task A /10</td></tr>
+      <tr><td>11. Two Syllables</td><td>Task A /10</td></tr>
+      <tr><td>12. Three Syllables</td><td>Task A /10</td></tr>
+      <tr><td>13. Four Syllables</td><td>Task A /10</td></tr>
+    </table>
+
+    <h3>Starting an assessment</h3>
+    <ol class="steps">
+      <li>Choose the student (already chosen if you started from the profile), the date and the form.</li>
+      <li>Choose the mode: <strong>Full assessment</strong> (all 13 skill sets), <strong>One skill set</strong>, or <strong>Selected skill sets</strong>. With selected skill sets you can start from a saved custom assessment such as Beginning, Short Vowel, Advanced or Multisyllabic.</li>
+      <li>Check the summary of skill sets, tasks and items, then select <strong>Start assessment</strong>.</li>
+    </ol>
+    <figure>{{SHOT:qpastart}}<figcaption>Setting up an assessment. Unfinished assessments are listed beside the form.</figcaption></figure>
+
+    <h3>Scoring items</h3>
+    <p>The teacher screen shows the current skill set and task, the progress (for example <em>Skill Set 1 · 1 of 3</em> and <em>1 of 3 skill sets completed</em>), every item with what to listen for, and the running scores. Score each item as <strong>Correct</strong>, <strong>Incorrect</strong>, <strong>Self-corrected</strong> or <strong>Not attempted</strong>. Skill Set 3, Task B gives part credit: 2 points for the whole word, 1 point when every sound is correct but not blended, 0 otherwise.</p>
+    <ul>
+      <li>Keys: <span class="key">1</span> correct, <span class="key">2</span> incorrect, <span class="key">3</span> self-corrected, <span class="key">4</span> not attempted, <span class="key">5</span> part credit, <span class="key">0</span> clear, arrow keys to move. A key scores the current item and moves to the next one; clicking a score button stays on the item.</li>
+      <li>For an incorrect item you can type what the student said, choose an error category (letter confusion, incorrect letter sound, short-vowel confusion, long-vowel confusion, digraph confusion, consonant blend difficulty, silent-e pattern difficulty, r-controlled vowel difficulty, advanced or silent consonant difficulty, vowel team confusion, prefix or suffix confusion, syllable division difficulty, or other) and add a note. Each task suggests a likely category; change it as needed.</li>
+      <li><strong>Stop this skill set</strong> ends a skill set early. Items not scored count as not attempted, and the result is marked “stopped early”.</li>
+      <li>Add notes for each skill set and for the whole assessment.</li>
+    </ul>
+    <figure>{{SHOT:qpascore}}<figcaption>Scoring items on the teacher screen. Task scores are kept separately and totals update as you score.</figcaption></figure>
+
+    <h3>The student display</h3>
+    <p>The student should see only the items. Use <strong>Student window</strong> to open a separate window you can drag to a second screen or projector, or <strong>Full-screen student view</strong> on a single screen (you keep scoring with the keys). The student display never shows answers, scores, notes or earlier results. Choose <em>One item at a time</em> or <em>Whole list</em> for each task, change the item size with A− and A+, and use <em>Hide items from the student</em> (<span class="key">B</span>) while you give directions.</p>
+    <figure>{{SHOT:qpastudent}}<figcaption>The student view: one item in large type, nothing else.</figcaption></figure>
+
+    <h3>Pausing, resuming and finishing</h3>
+    <p>Every response is saved as you go. <strong>Pause</strong> keeps the assessment under <em>Unfinished assessments</em> (on the New Assessment page, in Assessment History and on the student's tab) until you <strong>Resume</strong> it. You can move between skill sets and tasks at any time without losing responses. <strong>Finish and save</strong> lists any items not yet scored; score them or stop the skill set. Every finished assessment is saved as a new result. <strong>Edit scores</strong> on a result changes that result only when you finish editing; other results are never changed.</p>
+
+    <h3>Results, levels and suggestions</h3>
+    <p>The result page shows all 13 skill sets with each task score, the combined score and percentage, the consonant and vowel subtotals for Skill Set 2, error patterns with examples, patterns with missed items, notes and every item response.</p>
+    <div class="box">
+      <p><strong>Your levels, not benchmarks.</strong> No mastery levels are built in. In Settings &gt; Quick Phonics you can choose your own percentages for <em>Strong</em> and <em>Developing</em>, for all skill sets or for individual ones; below your developing level a skill set is shown as <em>Needs further instruction</em>. Until you set levels, results show scores and percentages only. Level labels always say they are your levels. The pictures in this guide use example levels of 90% and 75%.</p>
+    </div>
+    <p><strong>Suggested instructional focus</strong> lists skill sets below your levels (or, if no levels are set, the lowest results), each with <em>why</em> it was suggested (the scores, task scores, missed patterns and errors), possible next steps and matching passages from the Fluency library. Nothing is assigned automatically. After saving, you may be offered an optional Skill Tracker update; statuses change only if you choose them. <strong>Add to plan progress</strong> records a skill set's result on a goal in one of the student's intervention plans.</p>
+    <figure>{{SHOT:qparesult}}<figcaption>Skill set results with task scores and the teacher's own levels.</figcaption></figure>
+
+    <h3>Student phonics progress</h3>
+    <p><strong>Student Phonics Progress</strong> and the student's <strong>Phonics Assessment</strong> tab show the most recent and previous assessments, a chart of all 13 skill sets (latest beside previous), each skill set's latest and previous scores and change, areas of improvement, areas needing additional instruction, a skill set's history over time, a side-by-side comparison of any two assessments and the full history. When assessments used different forms, the application says so. Phonics results imported with the Assessment Importer appear in a skill set's history labelled <em>Imported</em>, because they use different items.</p>
+    <figure>{{SHOT:qpadash}}<figcaption>The Phonics Assessment tab on a student's profile.</figcaption></figure>
+
+    <h3>Reports and exports</h3>
+    <p>Select <strong>Print report</strong> on a result, or open Quick Phonics reports from the Reports page. Choose an <em>Assessment report</em> (one result, with error patterns, suggestions and, optionally, every item response), a <em>Phonics progress report</em> (latest and previous results, changes and history; suited to parent conferences) or a <em>Class phonics summary</em>. Choose <em>Save as PDF</em> in the print dialog to make a PDF. Settings &gt; Data &amp; backups exports <em>Quick Phonics results</em> (one row per task) and <em>Quick Phonics item responses</em> (one row per item) as CSV files.</p>
+    <figure>{{SHOT:qpareport}}<figcaption>A printable phonics progress report.</figcaption></figure>
+
+    <h3>Item Library and custom assessments</h3>
+    <p><strong>Item Library</strong> shows every item in each form. The built-in forms cannot be changed. <em>Copy to a new item set</em> makes an editable copy where you can change, add, remove and reorder items and edit the directions; each save counts the version up. Every result keeps a copy of the items it used, so editing or deleting an item set never changes saved results. <strong>Custom Assessments</strong> saves a choice of skill sets (and, optionally, a form) under a name, for quick focused checks. Beginning (1–3), Short Vowel (3–5), Advanced (6–9) and Multisyllabic (10–13) are built in.</p>
+
+    <h2>20. Resources</h2>
     <p>Keep a library of reading passages, activities, intervention strategies, notes, teaching resources and links, each with a category and tags. Search and filter by type and category. Add only materials you have the right to use. Links open in your browser only when you click them; the application itself never connects to the internet.</p>
 
-    <h2>20. Settings</h2>
+    <h2>21. Settings</h2>
     <table>
       <tr><th style="width: 26%">Tab</th><th>What you can change</th></tr>
       <tr><td>General</td><td>Your name, school or organization, academic year, default grade, theme (Light, Dark or Match computer), date format, goal update and backup reminders, and the welcome tour</td></tr>
       <tr><td>Assessments &amp; scoring</td><td>Rating scale labels, custom assessment types, benchmarks, grade levels and reading concern options</td></tr>
       <tr><td>Fluency</td><td>Scoring rules (which marks count as errors, with presets), the default timed reading length and the passage text size</td></tr>
+      <tr><td>Quick Phonics</td><td>Your own strong and developing levels (for all or individual skill sets), the default form, the item size on the student display, and the optional Skill Tracker offer</td></tr>
       <tr><td>Assessment Importer</td><td>Confidence needed for automatic grading, reviewing every scanned answer, keeping copies of imported PDFs, the page limit, day-first dates, Skill Tracker offers, deleting stored documents, and a test of the document engines</td></tr>
       <tr><td>Reports</td><td>Default report options and a footer note</td></tr>
       <tr><td>Data &amp; backups</td><td>Storage status, backups, restore, CSV exports, sample data and clearing all data</td></tr>
       <tr><td>Privacy</td><td>How the application handles information</td></tr>
     </table>
 
-    <h2>21. Backups, restoring and exports</h2>
+    <h2>22. Backups, restoring and exports</h2>
     <h3>Download a backup</h3>
-    <p>Settings &gt; Data &amp; backups &gt; <strong>Download backup file</strong> saves a file named like <code>RIM-Backup-2026-09-15-1530.json</code> to your Downloads folder. It contains every student, assessment (including fluency assessments with their marks), skill record, plan, session, group, resource, practice reading, passage assignment, custom passage, favorite, custom setting and preference. Backups made with earlier versions can still be restored. Tick <em>Leave out sample data</em> to exclude sample records. Move the file to a safe location approved by your school, such as an encrypted or school-managed drive.</p>
+    <p>Settings &gt; Data &amp; backups &gt; <strong>Download backup file</strong> saves a file named like <code>RIM-Backup-2026-09-15-1530.json</code> to your Downloads folder. It contains every student, assessment (including fluency assessments with their marks), skill record, plan, session, group, resource, practice reading, passage assignment, custom passage, favorite, Quick Phonics result (with every item response), unfinished Quick Phonics assessment, item set, custom assessment, custom setting and preference. Backups made with earlier versions can still be restored. Tick <em>Leave out sample data</em> to exclude sample records. Move the file to a safe location approved by your school, such as an encrypted or school-managed drive.</p>
     <h3>Restore from a backup</h3>
     <ol>
       <li>Choose <strong>Choose backup file</strong> and select a backup.</li>
@@ -358,13 +428,13 @@
     </ol>
     <p>A restore is all or nothing: if anything goes wrong part way through, no records are changed.</p>
     <h3>CSV exports</h3>
-    <p>Export spreadsheets of students, assessments, detailed assessment results, the session log, skill status history, plans and goals, fluency assessments (with error counts by type) and fluency practice readings. CSV files open in Excel, Google Sheets or Numbers. They are for reporting and analysis; use backup files to restore records.</p>
+    <p>Export spreadsheets of students, assessments, detailed assessment results, the session log, skill status history, plans and goals, fluency assessments (with error counts by type), fluency practice readings, Quick Phonics results (one row per task) and Quick Phonics item responses (one row per item). CSV files open in Excel, Google Sheets or Numbers. They are for reporting and analysis; use backup files to restore records.</p>
     <h3>Sample data file</h3>
     <p>SAMPLE-DATA.json in the download folder is a backup file containing the fictional sample records. Its dates are fixed at the time this version was produced; sample data loaded from inside the application uses dates relative to today.</p>
     <h3>Clear all data</h3>
     <p>Clear all data permanently removes every record from this browser. You can keep your settings. It asks you to type <code>DELETE ALL</code> to confirm. Download a backup first.</p>
 
-    <h2>22. Moving to a new computer or browser</h2>
+    <h2>23. Moving to a new computer or browser</h2>
     <ol>
       <li>On the old computer, download a backup file.</li>
       <li>Copy the application folder and the backup file to the new computer, for example with a school-approved drive.</li>
@@ -372,7 +442,7 @@
       <li>Skip the welcome tour, go to Settings &gt; Data &amp; backups and restore the backup.</li>
     </ol>
 
-    <h2>23. Troubleshooting</h2>
+    <h2>24. Troubleshooting</h2>
     <table>
       <tr><th style="width: 34%">Problem</th><th>What to do</th></tr>
       <tr><td>My records are missing</td><td>Open the application in the same browser and profile you used before. Do not use a private or incognito window. If browser data was cleared, the application may offer a recovery copy when it opens; otherwise restore your most recent backup.</td></tr>
@@ -384,26 +454,29 @@
       <tr><td>The importer found the wrong structure</td><td>Correct it on the review screen before saving. PDFs created from a word processor are recognized best; scanned blank forms need more checking.</td></tr>
       <tr><td>Many answers need review on a scan</td><td>Rescan at 300 dpi in grayscale with the page straight and no shadows. Typed and filled-in PDFs are read exactly.</td></tr>
       <tr><td>"Test document engines" fails</td><td>Use the latest Chrome or Edge. Some managed computers block parts of the browser the importer needs; the rest of the application still works.</td></tr>
+      <tr><td>The Student window does not open</td><td>The browser blocked a pop-up. Allow pop-ups for this file, or use Full-screen student view instead.</td></tr>
       <tr><td>The timer seems off or stopped</td><td>The timer pauses if you leave the reading screen. Select Resume to continue, or change the reading time on the results screen before saving.</td></tr>
       <tr><td>Records disappear every time I sign out</td><td>Some managed computers clear browser data on sign-out. Restore your backup at the start of each session and download a new one before signing out, or ask your IT team.</td></tr>
     </table>
 
-    <h2>24. Privacy</h2>
+    <h2>25. Privacy</h2>
     <ul>
       <li>All records stay on your computer, in your browser. There are no accounts and no cloud storage.</li>
       <li>The application makes no network connections, and contains no analytics, tracking, advertising or third-party services.</li>
       <li>Imported PDFs and scans are read on your computer and are never uploaded. They are discarded after processing unless you choose to keep a copy. Kept copies stay in this browser, are not included in backups, and can be deleted in Settings &gt; Assessment Importer.</li>
       <li>The passage library is built into the application. Fluency readings are timed on your computer; no audio is recorded. Passage files you import are read on your computer and are not kept.</li>
+      <li>The Quick Phonics items are built into the application. Assessments, drafts, item responses and your item sets are stored in this browser and included in backups. The student window opens from the same file; nothing is sent anywhere and no audio is recorded.</li>
       <li>Backup files and CSV exports are saved where you choose, and contain the information you entered. Store and share them according to your school's policies.</li>
       <li>The application does not make claims about compliance with any privacy law or regulation. You are responsible for following your school or district's policies for student information.</li>
     </ul>
 
-    <h2>25. Keyboard use and accessibility</h2>
+    <h2>26. Keyboard use and accessibility</h2>
     <ul>
       <li>Every control can be reached with <span class="key">Tab</span> and activated with <span class="key">Enter</span> or <span class="key">Space</span>. A visible outline shows where you are.</li>
       <li><span class="key">Esc</span> closes dialogs and menus. Focus returns to where you were.</li>
       <li><span class="key">Ctrl</span> + <span class="key">Enter</span> saves the session form.</li>
       <li>On the fluency reading screen, every word is a button: use <span class="key">Tab</span> to reach it, <span class="key">Enter</span> to open its menu and the keys 1–6, S, I, L or 0 to mark it.</li>
+      <li>On the Quick Phonics scoring screen, <span class="key">1</span>–<span class="key">5</span> and <span class="key">0</span> score the current item, the arrow keys move between items, <span class="key">B</span> hides the items from the student and <span class="key">V</span> switches between one item and the whole list. Every score button can also be reached with <span class="key">Tab</span>.</li>
       <li>Status information always uses text labels as well as color. Browser zoom (<span class="key">Ctrl</span> + <span class="key">+</span>) enlarges everything.</li>
     </ul>
     <p class="small" style="margin-top: 18pt">Reading Intervention Manager version {{VERSION}}. See PRIVACY-AND-LICENSE.txt for license terms and third-party notices.</p>
